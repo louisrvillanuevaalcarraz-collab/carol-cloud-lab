@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Bruma – Cafetería de Especialidad en Miraflores</title>
+  <meta name="description" content="Café Bruma, cafetería de especialidad en Miraflores. Descubre nuestra carta de cafés filtrados, calcula el presupuesto para tu evento y haz tu pedido por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#6B4226",
+            accent: "#D4A373",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Café Bruma",
+    "image": "https://example.com/placeholder-image.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle de la Bruma 123",
+      "addressLocality": "Miraflores",
+      "addressRegion": "Lima",
+      "postalCode": "15074",
+      "addressCountry": "PE"
+    },
+    "telephone": "+51 987 654 321",
+    "url": "https://cafe-bruma.example.com",
+    "servesCuisine": "Specialty Coffee",
+    "priceRange": "$$",
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"},
+      {"@type": "OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"22:00"}
+    ]
+  }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-primary text-white py-6">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <h1 class="text-3xl font-bold">Café Bruma</h1>
+      <nav class="mt-4 md:mt-0">
+        <ul class="flex space-x-6">
+          <li><a href="#carta" class="hover:underline">Carta</a></li>
+          <li><a href="#calculadora" class="hover:underline">Presupuesto</a></li>
+          <li><a href="#contacto" class="hover:underline">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    <!-- Hero -->
+    <section class="text-center mb-12">
+      <h2 class="text-2xl md:text-4xl font-semibold mb-4">Café de origen, aromas que envuelven</h2>
+      <p class="text-lg mb-6">Disfruta de nuestra selección de cafés filtrados, preparados por baristas expertos.</p>
+      <a href="https://wa.me/51987654321?text=Hola%20Café%20Bruma%20quiero%20hacer%20un%20pedido" target="_blank" class="inline-block bg-accent text-white px-6 py-3 rounded-full hover:bg-primary transition-colors">
+        Pedir por WhatsApp
+      </a>
+    </section>
+
+    <!-- Carta de cafés -->
+    <section id="carta" class="mb-12">
+      <h3 class="text-2xl font-bold text-primary mb-6">Carta de Cafés Filtrados</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="p-4 bg-white rounded-lg shadow">
+          <h4 class="font-semibold text-lg">Ethiopia Yirgacheffe</h4>
+          <p class="text-sm text-gray-600">Notas cítricas y florales, 3.5 USD</p>
+        </article>
+        <article class="p-4 bg-white rounded-lg shadow">
+          <h4 class="font-semibold text-lg">Colombia Supremo</h4>
+          <p class="text-sm text-gray-600">Cuerpo medio, chocolate y caramelo, 3.0 USD</p>
+        </article>
+        <article class="p-4 bg-white rounded-lg shadow">
+          <h4 class="font-semibold text-lg">Guatemala Antigua</h4>
+          <p class="text-sm text-gray-600">Sabor complejo, frutos rojos, 3.2 USD</p>
+        </article>
+        <article class="p-4 bg-white rounded-lg shadow">
+          <h4 class="font-semibold text-lg">Kenya AA</h4>
+          <p class="text-sm text-gray-600">Acidez brillante, notas de bayas, 3.8 USD</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Calculadora de presupuesto -->
+    <section id="calculadora" class="mb-12 max-w-lg mx-auto bg-white p-6 rounded-lg shadow">
+      <h3 class="text-2xl font-bold text-primary mb-4 text-center">Presupuesto para Eventos</h3>
+      <form id="budget-form" class="space-y-4">
+        <div>
+          <label for="guests" class="block font-medium mb-1">Número de invitados</label>
+          <input type="number" id="guests" name="guests" min="1" value="20" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required />
+        </div>
+        <div>
+          <label for="price" class="block font-medium mb-1">Precio por taza (USD)</label>
+          <input type="number" id="price" name="price" min="0.5" step="0.01" value="3.0" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required />
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-primary text-white px-5 py-2 rounded hover:bg-accent transition-colors">Calcular</button>
+        </div>
+        <p id="result" class="text-center text-lg font-semibold text-accent"></p>
+      </form>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="text-center">
+      <h3 class="text-2xl font-bold text-primary mb-4">¿Listo para tu pedido?</h3>
+      <a href="https://wa.me/51987654321?text=Hola%20Café%20Bruma%20quiero%20hacer%20un%20pedido" target="_blank" class="inline-block bg-accent text-white px-6 py-3 rounded-full hover:bg-primary transition-colors">
+        Pedir por WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-200 py-6 mt-12">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2024 Café Bruma. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
