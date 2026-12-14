@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIX LAB — Estudio Creativo & Zapatillas Personalizadas Lima</title>
+    <meta name="description" content="Estudio boutique de zapatillas personalizadas y streetwear futurista en Lima. Configurador en tiempo real, drops limitados y diseño asimétrico nivel Awwwards.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaryBg: '#0B0F19',
+                        altBg: '#FAF8F5',
+                        accent: '#FF4E50',
+                        accentAlt: '#00C9A7',
+                        surface: 'rgba(255, 255, 255, 0.08)',
+                        surfaceBorder: 'rgba(255, 255, 255, 0.12)'
+                    },
+                    fontFamily: {
+                        heading: ['Syne', 'sans-serif'],
+                        subhead: ['Playfair Display', 'serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        micro: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-primaryBg text-white font-body selection:bg-accent selection:text-white">
+
+    <!-- NAVBAR FLOTANTE -->
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[#0B0F19]/80 border-b border-surfaceBorder transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 text-accent transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 2L38 11V29L20 38L2 29V11L20 2Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="20" cy="20" r="6" fill="#00C9A7"/>
+                </svg>
+                <span class="font-heading text-2xl font-extrabold tracking-tighter">KINETIX<span class="text-accent">.LAB</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 font-micro text-sm uppercase tracking-wider">
+                <a href="#hero" class="hover:text-accent transition-colors">Inicio</a>
+                <a href="#configurador" class="hover:text-accent transition-colors">Configurador</a>
+                <a href="#catalogo" class="hover:text-accent transition-colors">Catálogo</a>
+                <a href="#drops" class="hover:text-accent transition-colors">Drops</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-3 rounded-full bg-surface border border-surfaceBorder hover:border-accent transition-colors">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-accent text-white font-micro text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <a href="#configurador" class="hidden sm:inline-flex items-center justify-center px-6 py-3 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold tracking-widest hover:bg-accentAlt transition-all shadow-lg shadow-accent/20 hover:scale-105">
+                    Crear mi Kicks
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO EDITORIAL ASIMÉTRICO -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-16 flex items-center overflow-hidden">
+        <div class="absolute inset-0 opacity-25 pointer-events-none">
+            <div class="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-accent/20 blur-[120px]"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-accentAlt/20 blur-[120px]"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 flex flex-col justify-center">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-surface border border-surfaceBorder text-accent font-micro text-xs uppercase tracking-widest mb-6 w-max">
+                    Lima Boutique Streetwear ⚡ Est. 2021
+                </span>
+                <h1 class="font-heading text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none mb-6">
+                    FUTURISTIC <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accentAlt">KICKS LAB.</span>
+                </h1>
+                <p class="font-subhead text-2xl sm:text-3xl italic text-gray-300 font-light mb-8 max-w-xl">
+                    Transformamos el calzado clásico en piezas de arte biomecánico con acabados de alta gama.
+                </p>
+                <div class="flex flex-wrap gap-4 items-center mb-12">
+                    <a href="#configurador" class="px-8 py-4 rounded-lg bg-accent text-white font-micro text-sm uppercase font-bold tracking-widest hover:bg-accentAlt transition-all shadow-xl shadow-accent/30 hover:scale-105">
+                        Empieza a personalizar
+                    </a>
+                    <a href="#catalogo" class="px-8 py-4 rounded-lg bg-surface border border-surfaceBorder text-white font-micro text-sm uppercase font-bold tracking-widest hover:border-accent transition-all">
+                        Ver Colección
+                    </a>
+                </div>
+                <!-- Estadísticas Animadas -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-surfaceBorder">
+                    <div>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white" data-target="10000">+0</div>
+                        <div class="font-micro text-xs text-gray-400 uppercase tracking-wider mt-1">Pares diseñados</div>
+                    </div>
+                    <div>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white" data-target="5">+0</div>
+                        <div class="font-micro text-xs text-gray-400 uppercase tracking-wider mt-1">Años innovación</div>
+                    </div>
+                    <div>
+                        <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white" data-target="100000">+0</div>
+                        <div class="font-micro text-xs text-gray-400 uppercase tracking-wider mt-1">Seguidores</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual SVG Interactivo -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="w-full max-w-md aspect-square rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col items-center justify-center relative group shadow-2xl">
+                    <div class="absolute top-4 right-4 bg-accent/20 text-accent font-micro text-[10px] uppercase font-bold px-3 py-1 rounded-full">
+                        Modelo Destacado
+                    </div>
+                    <svg class="w-full h-64 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3" viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Sombra base -->
+                        <ellipse cx="250" cy="300" rx="180" ry="25" fill="#000" fill-opacity="0.4"/>
+                        <!-- Suela futurista -->
+                        <path d="M80 260C120 280 220 290 320 280C400 270 450 240 450 240L420 200C380 210 220 230 120 210L80 260Z" fill="#00C9A7"/>
+                        <path d="M90 220C150 230 350 220 420 200C430 180 400 130 350 120C280 110 200 140 140 160C100 170 90 200 90 220Z" fill="#1E293B" stroke="#FF4E50" stroke-width="4"/>
+                        <!-- Detalles Neón -->
+                        <path d="M150 150L280 130L330 170" stroke="#FF4E50" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="330" cy="170" r="8" fill="#00C9A7"/>
+                        <!-- Cordones / Estructura superior -->
+                        <path d="M200 130L230 90M240 125L270 85M280 120L310 80" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M120 180C140 150 200 120 240 115" stroke="#00C9A7" stroke-width="3" stroke-dasharray="6 6"/>
+                    </svg>
+                    <div class="mt-6 text-center">
+                        <h3 class="font-heading text-xl font-bold">KINETIX-01 "CHRONOS"</h3>
+                        <p class="font-micro text-xs text-gray-400 mt-1">Edición Coleccionista Lima</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID ASIMÉTRICO -->
+    <section class="py-24 bg-[#080B13] border-t border-surfaceBorder">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <span class="font-micro text-xs uppercase text-accent font-bold tracking-widest">Arquitectura Visual</span>
+                <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mt-2">EL UNIVERSO KINETIX</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Card Grande 2x2 -->
+                <div class="md:col-span-2 md:row-span-2 rounded-2xl bg-surface border border-surfaceBorder p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-accent/20 text-accent font-micro text-[10px] uppercase font-bold">Cyberpunk Edition</span>
+                        <h3 class="font-heading text-3xl font-bold mt-4">Ingeniería Biomecánica aplicada al Streetwear</h3>
+                    </div>
+                    <div class="my-8 flex justify-center">
+                        <svg class="w-48 h-48 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="80" stroke="#FF4E50" stroke-width="2" stroke-dasharray="10 5"/>
+                            <path d="M60 100L90 130L140 70" stroke="#00C9A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-body text-sm text-gray-300 mb-4">Cada par es fabricado artesanalmente en nuestro laboratorio de Lima con materiales importados y tecnología de impresión 3D.</p>
+                        <a href="#configurador" class="inline-flex items-center gap-2 font-micro text-xs uppercase text-accent font-bold tracking-widest hover:text-white transition-colors">
+                            Explorar laboratorio &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Pequeño 1x1 -->
+                <div class="rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col justify-between group hover:border-accent transition-all">
+                    <div class="flex justify-between items-start">
+                        <span class="font-micro text-xs text-gray-400">01 / COLECCIÓN</span>
+                        <div class="w-3 h-3 rounded-full bg-accent animate-pulse"></div>
+                    </div>
+                    <div class="py-6">
+                        <h4 class="font-heading text-2xl font-bold mb-2">MINIMAL TECH</h4>
+                        <p class="font-body text-xs text-gray-400">Pureza de líneas y monocromía absoluta.</p>
+                    </div>
+                    <a href="#catalogo" class="font-micro text-xs uppercase text-accent font-bold">Ver colección</a>
+                </div>
+
+                <!-- Card Pequeño 1x1 -->
+                <div class="rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col justify-between group hover:border-accentAlt transition-all">
+                    <div class="flex justify-between items-start">
+                        <span class="font-micro text-xs text-gray-400">02 / COLECCIÓN</span>
+                        <div class="w-3 h-3 rounded-full bg-accentAlt"></div>
+                    </div>
+                    <div class="py-6">
+                        <h4 class="font-heading text-2xl font-bold mb-2">STREET RAW</h4>
+                        <p class="font-body text-xs text-gray-400">Texturas industriales y desgaste urbano.</p>
+                    </div>
+                    <a href="#catalogo" class="font-micro text-xs uppercase text-accentAlt font-bold">Ver colección</a>
+                </div>
+
+                <!-- Card Mediano 2x1 -->
+                <div class="md:col-span-2 rounded-2xl bg-surface border border-surfaceBorder p-8 flex flex-col md:flex-row items-center justify-between gap-6 group hover:border-accent transition-all">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-accentAlt/20 text-accentAlt font-micro text-[10px] uppercase font-bold">Garantía Kinetix</span>
+                        <h3 class="font-heading text-2xl font-bold mt-3">Envíos seguros a todo el Perú</h3>
+                        <p class="font-body text-xs text-gray-300 mt-2 max-w-sm">Empaque coleccionable con certificado NFC de autenticidad integrado en la lengüeta.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-primaryBg border border-surfaceBorder">
+                        <svg class="w-16 h-16 text-accentAlt" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIGURADOR INTERACTIVO EN TIEMPO REAL -->
+    <section id="configurador" class="py-24 bg-primaryBg border-t border-surfaceBorder">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <span class="font-micro text-xs uppercase text-accent font-bold tracking-widest">Laboratorio 3D</span>
+                <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mt-2">CONFIGURADOR EN TIEMPO REAL</h2>
+                <p class="font-body text-gray-400 mt-2 max-w-xl mx-auto">Personaliza cada componente de tu zapatilla y observa el resultado instantáneo en S/.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Visualizador Izquierda -->
+                <div class="lg:col-span-7 rounded-2xl bg-surface border border-surfaceBorder p-8 flex flex-col items-center justify-center relative min-h-[450px]">
+                    <div class="absolute top-6 left-6 font-micro text-xs text-gray-400 uppercase">
+                        Renderizador Activo / <span id="conf-model-name" class="text-accent font-bold">Cyber Runner</span>
+                    </div>
+                    <div class="absolute top-6 right-6 font-heading text-2xl font-extrabold text-white">
+                        <span id="conf-price" class="text-accent">S/. 450</span>
+                    </div>
+
+                    <!-- SVG Dinámico del Configurador -->
+                    <div id="shoe-preview-container" class="w-full max-w-lg my-12 transition-all duration-300">
+                        <svg class="w-full h-72 drop-shadow-2xl" viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Suela -->
+                            <path id="svg-sole" d="M70 240C110 260 210 270 310 260C390 250 440 220 440 220L410 180C370 190 210 210 110 190L70 240Z" fill="#00C9A7" transition="all 0.3s"/>
+                            <!-- Cuerpo principal -->
+                            <path id="svg-body" d="M80 200C140 210 340 200 410 180C420 160 390 110 340 100C270 90 190 120 130 140C90 150 80 180 80 200Z" fill="#1E293B" stroke="#FF4E50" stroke-width="4"/>
+                            <!-- Acento / Acabado -->
+                            <path id="svg-accent" d="M140 130L270 110L320 150" stroke="#FF4E50" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="320" cy="150" r="10" fill="#FFFFFF"/>
+                            <!-- Cordones -->
+                            <path d="M190 110L220 70M230 105L260 65M270 100L300 60" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="w-full flex justify-between items-center pt-6 border-t border-surfaceBorder">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-accentAlt"></span>
+                            <span class="font-micro text-xs text-gray-300">Sincronizado con Lima Lab</span>
+                        </div>
+                        <button onclick="addConfiguredToCart()" class="px-6 py-3 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold tracking-widest hover:bg-accentAlt transition-all shadow-lg">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controles Derecha -->
+                <div class="lg:col-span-5 space-y-8">
+                    <!-- 1. Modelo Base -->
+                    <div class="p-6 rounded-2xl bg-surface border border-surfaceBorder">
+                        <label class="block font-micro text-xs uppercase font-bold text-gray-400 mb-3">1. Seleccionar Modelo Base</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="setShoeModel('Cyber Runner', 450, 'runner')" class="conf-btn-model p-3 rounded-xl border border-accent bg-accent/10 text-white font-micro text-xs font-bold transition-all">Runner</button>
+                            <button onclick="setShoeModel('Neo High', 520, 'high')" class="conf-btn-model p-3 rounded-xl border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">High-Top</button>
+                            <button onclick="setShoeModel('Urban Low', 390, 'low')" class="conf-btn-model p-3 rounded-xl border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">Low-Street</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Color de Suela -->
+                    <div class="p-6 rounded-2xl bg-surface border border-surfaceBorder">
+                        <label class="block font-micro text-xs uppercase font-bold text-gray-400 mb-3">2. Color de Suela (S/. +0)</label>
+                        <div class="flex gap-4">
+                            <button onclick="setSoleColor('#00C9A7', this)" class="w-10 h-10 rounded-full bg-[#00C9A7] border-2 border-white ring-2 ring-offset-2 ring-offset-primaryBg ring-transparent transition-all"></button>
+                            <button onclick="setSoleColor('#FF4E50', this)" class="w-10 h-10 rounded-full bg-[#FF4E50] border-2 border-transparent transition-all"></button>
+                            <button onclick="setSoleColor('#3B82F6', this)" class="w-10 h-10 rounded-full bg-[#3B82F6] border-2 border-transparent transition-all"></button>
+                            <button onclick="setSoleColor('#10B981', this)" class="w-10 h-10 rounded-full bg-[#10B981] border-2 border-transparent transition-all"></button>
+                            <button onclick="setSoleColor('#F59E0B', this)" class="w-10 h-10 rounded-full bg-[#F59E0B] border-2 border-transparent transition-all"></button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Acabado Superior -->
+                    <div class="p-6 rounded-2xl bg-surface border border-surfaceBorder">
+                        <label class="block font-micro text-xs uppercase font-bold text-gray-400 mb-3">3. Acabado Superior</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="setFinish('Matte Carbon', 0, '#1E293B', this)" class="conf-btn-finish p-3 rounded-xl border border-accent bg-accent/10 text-white font-micro text-xs font-bold text-left transition-all">
+                                <div class="font-bold">Matte Carbon</div>
+                                <div class="text-[10px] text-gray-400">Incluido (S/. 0)</div>
+                            </button>
+                            <button onclick="setFinish('Reflective Neo', 60, '#0F172A', this)" class="conf-btn-finish p-3 rounded-xl border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold text-left hover:border-accent transition-all">
+                                <div class="font-bold">Reflective Neo</div>
+                                <div class="text-[10px] text-accent">+ S/. 60</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Talla (US) -->
+                    <div class="p-6 rounded-2xl bg-surface border border-surfaceBorder">
+                        <label class="block font-micro text-xs uppercase font-bold text-gray-400 mb-3">4. Talla US (Hombre / Unisex)</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setSize('US 8', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 8</button>
+                            <button onclick="setSize('US 8.5', this)" class="conf-btn-size p-2 rounded-lg border border-accent bg-accent/10 text-white font-micro text-xs font-bold transition-all">US 8.5</button>
+                            <button onclick="setSize('US 9', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 9</button>
+                            <button onclick="setSize('US 9.5', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 9.5</button>
+                            <button onclick="setSize('US 10', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 10</button>
+                            <button onclick="setSize('US 10.5', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 10.5</button>
+                            <button onclick="setSize('US 11', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 11</button>
+                            <button onclick="setSize('US 12', this)" class="conf-btn-size p-2 rounded-lg border border-surfaceBorder bg-primaryBg text-gray-400 font-micro text-xs font-bold hover:border-accent transition-all">US 12</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRABLE -->
+    <section id="catalogo" class="py-24 bg-[#080B13] border-t border-surfaceBorder">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-micro text-xs uppercase text-accent font-bold tracking-widest">Ediciones Boutique</span>
+                    <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mt-2">CATÁLOGO DE COLECCIÓN</h2>
+                </div>
+                <!-- Filtros -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCatalog('all', this)" class="cat-filter-btn px-5 py-2.5 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold transition-all">Todos</button>
+                    <button onclick="filterCatalog('Cyber', this)" class="cat-filter-btn px-5 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-gray-400 font-micro text-xs uppercase font-bold hover:border-accent transition-all">Cyber</button>
+                    <button onclick="filterCatalog('Minimal', this)" class="cat-filter-btn px-5 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-gray-400 font-micro text-xs uppercase font-bold hover:border-accent transition-all">Minimal</button>
+                    <button onclick="filterCatalog('Street', this)" class="cat-filter-btn px-5 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-gray-400 font-micro text-xs uppercase font-bold hover:border-accent transition-all">Street</button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto 1 -->
+                <div class="product-card rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col justify-between group hover:border-accent transition-all" data-category="Cyber">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-accent/20 text-accent font-micro text-[10px] uppercase font-bold">Cyber</span>
+                            <span class="font-heading text-xl font-extrabold text-white">S/. 480</span>
+                        </div>
+                        <div class="w-full h-48 bg-primaryBg rounded-xl flex items-center justify-center p-4 mb-6 relative overflow-hidden">
+                            <svg class="w-36 h-36 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 300 200" fill="none">
+                                <path d="M40 140C70 160 180 170 240 150C280 140 280 100 240 90C180 80 100 110 60 120L40 140Z" fill="#00C9A7"/>
+                                <path d="M50 110C90 120 210 100 250 80C260 60 220 40 180 35C130 30 70 60 50 110Z" fill="#1E293B" stroke="#FF4E50" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-1">Neo-Tokyo X</h3>
+                        <p class="font-body text-xs text-gray-400">Diseño aerodinámico con detalles reflectivos en oscuridad.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-surfaceBorder flex justify-between items-center">
+                        <span class="font-micro text-[11px] text-gray-400">Stock Lima: 4 pares</span>
+                        <button onclick="addToCart('Neo-Tokyo X', 480, 'Cyber')" class="px-4 py-2 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold hover:bg-accentAlt transition-all">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col justify-between group hover:border-accent transition-all" data-category="Minimal">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-surfaceBorder text-white font-micro text-[10px] uppercase font-bold">Minimal</span>
+                            <span class="font-heading text-xl font-extrabold text-white">S/. 420</span>
+                        </div>
+                        <div class="w-full h-48 bg-primaryBg rounded-xl flex items-center justify-center p-4 mb-6 relative overflow-hidden">
+                            <svg class="w-36 h-36 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 300 200" fill="none">
+                                <path d="M40 140C70 160 180 170 240 150C280 140 280 100 240 90C180 80 100 110 60 120L40 140Z" fill="#3B82F6"/>
+                                <path d="M50 110C90 120 210 100 250 80C260 60 220 40 180 35C130 30 70 60 50 110Z" fill="#0F172A" stroke="#3B82F6" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-1">Monolith Mono</h3>
+                        <p class="font-body text-xs text-gray-400">Monocromía absoluta en cuero vegano de alta densidad.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-surfaceBorder flex justify-between items-center">
+                        <span class="font-micro text-[11px] text-gray-400">Stock Lima: 6 pares</span>
+                        <button onclick="addToCart('Monolith Mono', 420, 'Minimal')" class="px-4 py-2 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold hover:bg-accentAlt transition-all">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card rounded-2xl bg-surface border border-surfaceBorder p-6 flex flex-col justify-between group hover:border-accent transition-all" data-category="Street">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-accentAlt/20 text-accentAlt font-micro text-[10px] uppercase font-bold">Street</span>
+                            <span class="font-heading text-xl font-extrabold text-white">S/. 490</span>
+                        </div>
+                        <div class="w-full h-48 bg-primaryBg rounded-xl flex items-center justify-center p-4 mb-6 relative overflow-hidden">
+                            <svg class="w-36 h-36 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 300 200" fill="none">
+                                <path d="M40 140C70 160 180 170 240 150C280 140 280 100 240 90C180 80 100 110 60 120L40 140Z" fill="#F59E0B"/>
+                                <path d="M50 110C90 120 210 100 250 80C260 60 220 40 180 35C130 30 70 60 50 110Z" fill="#1E293B" stroke="#F59E0B" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-1">Barrio Concrete</h3>
+                        <p class="font-body text-xs text-gray-400">Inspirado en la textura urbana de las calles de Lima.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-surfaceBorder flex justify-between items-center">
+                        <span class="font-micro text-[11px] text-gray-400">Stock Lima: 3 pares</span>
+                        <button onclick="addToCart('Barrio Concrete', 490, 'Street')" class="px-4 py-2 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold hover:bg-accentAlt transition-all">
+                            Añadir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DROPS LIMITADOS CON CUENTA REGRESIVA -->
+    <section id="drops" class="py-24 bg-primaryBg border-t border-surfaceBorder relative overflow-hidden">
+        <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#FF4E50_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="px-3 py-1 rounded-full bg-accent/20 text-accent font-micro text-[10px] uppercase font-bold">Drop Exclusivo Nro. 08</span>
+                    <h2 class="font-heading text-4xl sm:text-6xl font-extrabold mt-4 mb-6">PROJECT "CHRONOS" OMEGA</h2>
+                    <p class="font-subhead text-xl italic text-gray-300 mb-8">Limitado a solo 20 pares numerados para todo el Perú. Acceso exclusivo con certificado NFC.</p>
+                    
+                    <!-- Cuenta Regresiva -->
+                    <div class="grid grid-cols-4 gap-4 mb-8">
+                        <div class="p-4 rounded-xl bg-surface border border-surfaceBorder text-center">
+                            <div id="drop-days" class="font-heading text-3xl font-extrabold text-accent">03</div>
+                            <div class="font-micro text-[10px] text-gray-400 uppercase mt-1">Días</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface border border-surfaceBorder text-center">
+                            <div id="drop-hours" class="font-heading text-3xl font-extrabold text-accent">14</div>
+                            <div class="font-micro text-[10px] text-gray-400 uppercase mt-1">Horas</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface border border-surfaceBorder text-center">
+                            <div id="drop-mins" class="font-heading text-3xl font-extrabold text-accent">45</div>
+                            <div class="font-micro text-[10px] text-gray-400 uppercase mt-1">Min</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface border border-surfaceBorder text-center">
+                            <div id="drop-secs" class="font-heading text-3xl font-extrabold text-accent">30</div>
+                            <div class="font-micro text-[10px] text-gray-400 uppercase mt-1">Seg</div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart('Project Chronos Omega (Drop)', 650, 'Drop')" class="px-8 py-4 rounded-lg bg-accent text-white font-micro text-xs uppercase font-bold tracking-widest hover:bg-accentAlt transition-all shadow-xl shadow-accent/20">
+                        Reservar Drop (S/. 650)
+                    </button>
+                </div>
+
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="w-full max-w-md aspect-square rounded-2xl bg-surface border border-surfaceBorder p-8 flex items-center justify-center relative shadow-2xl">
+                        <svg class="w-full h-80" viewBox="0 0 400 300" fill="none">
+                            <ellipse cx="200" cy="250" rx="140" ry="20" fill="#000" fill-opacity="0.5"/>
+                            <path d="M60 210C100 230 200 240 300 230C360 220 380 180 340 160C280 140 180 170 120 150C80 140 60 180 60 210Z" fill="#00C9A7"/>
+                            <path d="M80 170C120 180 280 160 330 140C340 120 310 80 260 75C200 70 130 90 100 110C75 125 75 155 80 170Z" fill="#1E293B" stroke="#FF4E50" stroke-width="4"/>
+                            <path d="M150 110L250 90" stroke="#FF4E50" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="250" cy="90" r="8" fill="#00C9A7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO LATERAL (DRAWER) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity" onclick="toggleCart()"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 w-full sm:w-[450px] h-full bg-[#0B0F19] border-l border-surfaceBorder z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-6 border-b border-surfaceBorder">
+                <h3 class="font-heading text-2xl font-extrabold">TUS KICKS (<span id="cart-count-title">0</span>)</h3>
+                <button onclick="toggleCart()" class="p-2 rounded-lg bg-surface text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Lista de items en el carrito -->
+            <div id="cart-items-container" class="py-6 space-y-4 max-h-[50vh] overflow-y-auto">
+                <p class="font-body text-sm text-gray-500 text-center py-8">Tu carrito está vacío.</p>
+            </div>
+        </div>
+
+        <!-- Checkout / Total -->
+        <div class="pt-6 border-t border-surfaceBorder">
+            <div class="flex justify-between items-center mb-6">
+                <span class="font-micro text-xs uppercase text-gray-400">Total Estimado:</span>
+                <span id="cart-total-price" class="font-heading text-2xl font-extrabold text-accent">S/. 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full py-4 rounded-xl bg-[#25D366] text-white font-micro text-xs uppercase font-bold tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-primaryBg border-t border-surfaceBorder text-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="font-micro text-xs text-gray-500 uppercase tracking-widest">© 2024 KINETIX LAB. Todos los derechos reservados. Lima, Perú.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
