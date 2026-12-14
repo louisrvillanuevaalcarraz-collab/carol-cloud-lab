@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIX LAB — Zapatillas Personalizadas & Streetwear Futurista en Lima</title>
+    <meta name="description" content="Estudio creativo boutique en Lima. Diseña tus zapatillas futuristas con acabados de nivel agencia, drops limitados y tecnología de punta.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'k-dark': '#0B0F19',
+                        'k-light': '#FAF8F5',
+                        'k-surface': 'rgba(255, 255, 255, 0.08)',
+                        'k-border': 'rgba(255, 255, 255, 0.12)',
+                        'k-accent': '#FF4E50',
+                        'k-accent-alt': '#00C9A7'
+                    },
+                    fontFamily: {
+                        heading: ['Syne', 'sans-serif'],
+                        subhead: ['Playfair Display', 'serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        micro: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-k-dark text-k-light font-body antialiased selection:bg-k-accent selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-k-dark/80 border-b border-k-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 text-k-accent transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 40 40" fill="none">
+                    <path d="M20 2L38 12V28L20 38L2 28V12L20 2Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="20" cy="20" r="6" fill="#00C9A7"/>
+                </svg>
+                <span class="font-heading text-2xl tracking-wider font-extrabold text-white">KINETIX<span class="text-k-accent">.LAB</span></span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-micro text-sm uppercase tracking-widest">
+                <a href="#configurador" class="hover:text-k-accent transition-colors">Configurador</a>
+                <a href="#catalogo" class="hover:text-k-accent transition-colors">Catálogo</a>
+                <a href="#drops" class="hover:text-k-accent transition-colors">Drops</a>
+                <a href="#bento" class="hover:text-k-accent transition-colors">Estudio</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="cart-btn" class="relative p-3 rounded-full bg-k-surface border border-k-border hover:border-k-accent transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-k-accent text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <a href="#configurador" class="hidden sm:inline-flex items-center px-6 py-3 rounded-lg bg-k-accent hover:bg-k-accent-alt text-white font-micro uppercase text-xs tracking-widest transition-all shadow-lg hover:shadow-k-accent/30 animate-pulse">
+                    Crear Kicks
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,78,80,0.15),transparent_50%),radial-gradient(circle_at_80%_80%,rgba(0,201,167,0.1),transparent_40%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="lg:col-span-7 flex flex-col items-start">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-k-surface border border-k-border mb-6">
+                    <span class="w-2 h-2 rounded-full bg-k-accent-alt animate-ping"></span>
+                    <span class="font-micro text-xs uppercase tracking-widest text-k-accent-alt">Boutique & Streetwear • Lima, Perú</span>
+                </div>
+                <h1 class="font-heading text-5xl sm:text-7xl font-extrabold tracking-tight leading-none mb-6">
+                    FUTURE <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-k-accent to-k-accent-alt">FOOTWEAR</span> LAB
+                </h1>
+                <p class="font-subhead text-2xl italic text-gray-300 max-w-xl mb-8">
+                    Redefinimos la silueta urbana con ingeniería personalizada y estética brutalista.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <a href="#configurador" class="px-8 py-4 rounded-lg bg-k-accent hover:bg-k-accent-alt text-white font-micro uppercase text-sm tracking-widest transition-all shadow-xl hover:-translate-y-0.5">
+                        Diseñar Ahora
+                    </a>
+                    <a href="#catalogo" class="px-8 py-4 rounded-lg bg-k-surface border border-k-border hover:border-white text-white font-micro uppercase text-sm tracking-widest transition-all">
+                        Ver Catálogo
+                    </a>
+                </div>
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-k-border w-full">
+                    <div>
+                        <div class="font-heading text-3xl font-bold text-white mb-1">+10k</div>
+                        <div class="font-micro text-xs uppercase text-gray-400">Pares Diseñados</div>
+                    </div>
+                    <div>
+                        <div class="font-heading text-3xl font-bold text-white mb-1">5 Años</div>
+                        <div class="font-micro text-xs uppercase text-gray-400">De Innovación</div>
+                    </div>
+                    <div>
+                        <div class="font-heading text-3xl font-bold text-white mb-1">100k</div>
+                        <div class="font-micro text-xs uppercase text-gray-400">Comunidad Global</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-5 relative">
+                <div class="relative w-full aspect-square rounded-3xl bg-k-surface border border-k-border p-8 flex items-center justify-center shadow-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-k-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <svg class="w-full h-full drop-shadow-[0_20px_30px_rgba(255,78,80,0.3)] transition-transform duration-700 group-hover:scale-105 group-hover:rotate-6" viewBox="0 0 500 500" fill="none">
+                        <path d="M80 320L150 200H280L380 320C400 350 370 390 330 390H120C80 390 60 350 80 320Z" fill="url(#paint0_linear)" stroke="#FF4E50" stroke-width="4"/>
+                        <path d="M150 200L210 120H320L380 200H150Z" fill="#00C9A7" fill-opacity="0.8" stroke="#00C9A7" stroke-width="4"/>
+                        <circle cx="180" cy="330" r="25" fill="#0B0F19" stroke="#FAF8F5" stroke-width="6"/>
+                        <circle cx="300" cy="330" r="25" fill="#0B0F19" stroke="#FAF8F5" stroke-width="6"/>
+                        <path d="M120 280H360" stroke="#FAF8F5" stroke-width="4" stroke-dasharray="10 10"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="80" y1="200" x2="380" y2="390" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#1E293B"/>
+                                <stop offset="1" stop-color="#0B0F19"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute bottom-6 left-6 px-4 py-2 rounded-lg bg-k-dark/80 backdrop-blur border border-k-border">
+                        <span class="font-micro text-xs text-k-accent uppercase tracking-widest font-bold">Modelo Destacado: KTX-X01</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIGURADOR INTERACTIVO -->
+    <section id="configurador" class="py-24 border-t border-k-border bg-k-dark/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mb-4">CONFIGURADOR <span class="text-k-accent">EN VIVO</span></h2>
+                <p class="font-subhead text-xl italic text-gray-400">Personaliza cada componente de tus zapatillas Kinetix Lab con actualización instantánea.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- VISUALIZADOR DE ZAPATILLA EN TIEMPO REAL -->
+                <div class="lg:col-span-7">
+                    <div class="sticky top-28 bg-k-surface border border-k-border rounded-3xl p-8 aspect-[4/3] flex flex-col items-center justify-center relative overflow-hidden shadow-2xl">
+                        <div class="absolute top-6 left-6 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full" id="preview-dot-color" style="background-color: #FF4E50;"></span>
+                            <span class="font-micro text-xs uppercase tracking-widest text-gray-300" id="preview-model-name">Cyber Runner KTX</span>
+                        </div>
+                        
+                        <!-- Zapatilla SVG Dinámica -->
+                        <div class="w-full max-w-md">
+                            <svg id="shoe-svg" class="w-full h-auto drop-shadow-2xl transition-all duration-300" viewBox="0 0 500 300" fill="none">
+                                <!-- Suela -->
+                                <path id="shoe-sole" d="M50 220C50 220 70 260 140 260H380C430 260 460 230 460 210C460 190 430 180 400 180H80C60 180 50 200 50 220Z" fill="#1E293B" stroke="#FAF8F5" stroke-width="4"/>
+                                <!-- Cuerpo -->
+                                <path id="shoe-body" d="M80 180L140 100H320L400 180H80Z" fill="#FF4E50" stroke="#FAF8F5" stroke-width="4"/>
+                                <!-- Detalles Superior -->
+                                <path d="M140 100L180 60H280L320 100H140Z" fill="#00C9A7"/>
+                                <!-- Cordones -->
+                                <path d="M160 100L200 140M200 100L240 140M240 100L280 140" stroke="#FAF8F5" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="absolute bottom-6 right-6 text-right">
+                            <div class="font-micro text-xs text-gray-400 uppercase tracking-widest">Precio Estimado</div>
+                            <div id="config-price" class="font-heading text-3xl font-extrabold text-k-accent">S/. 480</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROLES DEL CONFIGURADOR -->
+                <div class="lg:col-span-5 flex flex-col gap-8">
+                    <!-- Modelo -->
+                    <div class="bg-k-surface border border-k-border rounded-2xl p-6">
+                        <label class="block font-micro text-xs uppercase tracking-widest text-gray-400 mb-4">1. Selecciona Silueta</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="setShoeModel('Cyber Runner', 480)" class="model-btn px-4 py-3 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs uppercase hover:border-k-accent transition-all active">Cyber</button>
+                            <button onclick="setShoeModel('Minimal Tech', 450)" class="model-btn px-4 py-3 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs uppercase hover:border-k-accent transition-all">Minimal</button>
+                            <button onclick="setShoeModel('Street Brutal', 520)" class="model-btn px-4 py-3 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs uppercase hover:border-k-accent transition-all">Street</button>
+                        </div>
+                    </div>
+
+                    <!-- Color de Cuerpo -->
+                    <div class="bg-k-surface border border-k-border rounded-2xl p-6">
+                        <label class="block font-micro text-xs uppercase tracking-widest text-gray-400 mb-4">2. Color Principal</label>
+                        <div class="flex gap-4">
+                            <button onclick="setShoeColor('#FF4E50', 'Rojo Ciclón')" class="color-btn w-10 h-10 rounded-full bg-[#FF4E50] border-2 border-white ring-2 ring-transparent transition-transform hover:scale-110"></button>
+                            <button onclick="setShoeColor('#00C9A7', 'Turquesa Neo')" class="color-btn w-10 h-10 rounded-full bg-[#00C9A7] border-2 border-transparent ring-2 ring-transparent transition-transform hover:scale-110"></button>
+                            <button onclick="setShoeColor('#3B82F6', 'Azul Kinetix')" class="color-btn w-10 h-10 rounded-full bg-[#3B82F6] border-2 border-transparent ring-2 ring-transparent transition-transform hover:scale-110"></button>
+                            <button onclick="setShoeColor('#1E293B', 'Obsidiana Mat')" class="color-btn w-10 h-10 rounded-full bg-[#1E293B] border-2 border-transparent ring-2 ring-transparent transition-transform hover:scale-110"></button>
+                        </div>
+                    </div>
+
+                    <!-- Suela -->
+                    <div class="bg-k-surface border border-k-border rounded-2xl p-6">
+                        <label class="block font-micro text-xs uppercase tracking-widest text-gray-400 mb-4">3. Acabado de Suela</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="setSoleStyle('Matte Dark', '#1E293B', 0)" class="sole-btn px-4 py-3 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs uppercase hover:border-k-accent transition-all active">Matte Dark</button>
+                            <button onclick="setSoleStyle('Ice Translucent', '#475569', 30)" class="sole-btn px-4 py-3 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs uppercase hover:border-k-accent transition-all">Ice Translucida (+S/.30)</button>
+                        </div>
+                    </div>
+
+                    <!-- Talla -->
+                    <div class="bg-k-surface border border-k-border rounded-2xl p-6">
+                        <label class="block font-micro text-xs uppercase tracking-widest text-gray-400 mb-4">4. Selecciona Talla (US)</label>
+                        <div class="grid grid-cols-4 gap-3">
+                            <button onclick="setShoeSize('US 8')" class="size-btn px-3 py-2 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs hover:border-k-accent transition-all">8 US</button>
+                            <button onclick="setShoeSize('US 9')" class="size-btn px-3 py-2 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs hover:border-k-accent transition-all active">9 US</button>
+                            <button onclick="setShoeSize('US 10')" class="size-btn px-3 py-2 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs hover:border-k-accent transition-all">10 US</button>
+                            <button onclick="setShoeSize('US 11')" class="size-btn px-3 py-2 rounded-lg border border-k-border bg-k-dark text-white font-micro text-xs hover:border-k-accent transition-all">11 US</button>
+                        </div>
+                    </div>
+
+                    <button onclick="addCustomToCart()" class="w-full py-5 rounded-xl bg-k-accent hover:bg-k-accent-alt text-white font-micro uppercase text-sm tracking-widest transition-all shadow-xl font-bold flex items-center justify-center gap-2">
+                        <span>Agregar Diseño al Carrito</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRABLE -->
+    <section id="catalogo" class="py-24 border-t border-k-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mb-4">COLECCIÓN <span class="text-k-accent">KINETIX</span></h2>
+                    <p class="font-subhead text-xl italic text-gray-400">Explora siluetas listas para entrega inmediata en Lima.</p>
+                </div>
+                <!-- Filtros -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCatalog('all', this)" class="filter-btn px-6 py-2.5 rounded-full border border-k-border bg-k-accent text-white font-micro text-xs uppercase tracking-widest transition-all">Todos</button>
+                    <button onclick="filterCatalog('Cyber', this)" class="filter-btn px-6 py-2.5 rounded-full border border-k-border bg-k-surface text-gray-300 font-micro text-xs uppercase tracking-widest transition-all">Cyber</button>
+                    <button onclick="filterCatalog('Minimal', this)" class="filter-btn px-6 py-2.5 rounded-full border border-k-border bg-k-surface text-gray-300 font-micro text-xs uppercase tracking-widest transition-all">Minimal</button>
+                    <button onclick="filterCatalog('Street', this)" class="filter-btn px-6 py-2.5 rounded-full border border-k-border bg-k-surface text-gray-300 font-micro text-xs uppercase tracking-widest transition-all">Street</button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Renderizado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DROPS LIMITADOS -->
+    <section id="drops" class="py-24 border-t border-k-border bg-gradient-to-b from-k-dark to-[#05070d] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-k-surface border border-k-border rounded-3xl p-8 sm:p-16 relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-k-accent/10 rounded-full blur-3xl"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-k-accent/20 border border-k-accent/40 mb-6">
+                            <span class="font-micro text-xs uppercase tracking-widest text-k-accent font-bold">Drop Exclusivo N° 08</span>
+                        </div>
+                        <h2 class="font-heading text-4xl sm:text-6xl font-extrabold mb-6">NEXUS VORTEX <br>LIMITED EDITION</h2>
+                        <p class="font-subhead text-xl italic text-gray-300 mb-8">Silueta ultraligera con fibra de carbono reciclada y suela con amortiguación magnética. Solo 50 pares numerados para Lima.</p>
+                        
+                        <!-- Cuenta Regresiva -->
+                        <div class="grid grid-cols-4 gap-4 mb-8 max-w-md">
+                            <div class="bg-k-dark/80 border border-k-border rounded-xl p-4 text-center">
+                                <div id="countdown-days" class="font-heading text-3xl font-extrabold text-k-accent">03</div>
+                                <div class="font-micro text-[10px] uppercase text-gray-400">Días</div>
+                            </div>
+                            <div class="bg-k-dark/80 border border-k-border rounded-xl p-4 text-center">
+                                <div id="countdown-hours" class="font-heading text-3xl font-extrabold text-k-accent">14</div>
+                                <div class="font-micro text-[10px] uppercase text-gray-400">Horas</div>
+                            </div>
+                            <div class="bg-k-dark/80 border border-k-border rounded-xl p-4 text-center">
+                                <div id="countdown-mins" class="font-heading text-3xl font-extrabold text-k-accent">45</div>
+                                <div class="font-micro text-[10px] uppercase text-gray-400">Min</div>
+                            </div>
+                            <div class="bg-k-dark/80 border border-k-border rounded-xl p-4 text-center">
+                                <div id="countdown-secs" class="font-heading text-3xl font-extrabold text-k-accent">22</div>
+                                <div class="font-micro text-[10px] uppercase text-gray-400">Seg</div>
+                            </div>
+                        </div>
+
+                        <button onclick="addDropToCart()" class="px-8 py-4 rounded-xl bg-k-accent hover:bg-k-accent-alt text-white font-micro uppercase text-sm tracking-widest transition-all shadow-xl font-bold">
+                            Asegurar Mi Par (S/. 650)
+                        </button>
+                    </div>
+                    <div class="flex justify-center">
+                        <div class="w-full aspect-square max-w-md bg-k-dark/50 border border-k-border rounded-2xl flex items-center justify-center p-8 relative group">
+                            <svg class="w-full h-full drop-shadow-[0_20px_30px_rgba(0,201,167,0.3)] transition-transform duration-500 group-hover:scale-105" viewBox="0 0 500 500" fill="none">
+                                <path d="M100 350L180 180H320L400 350C420 380 380 420 340 420H160C120 420 80 380 100 350Z" fill="#1E293B" stroke="#00C9A7" stroke-width="4"/>
+                                <path d="M180 180L230 100H290L320 180H180Z" fill="#FF4E50" stroke="#FAF8F5" stroke-width="4"/>
+                                <circle cx="250" cy="340" r="30" fill="#00C9A7" fill-opacity="0.3" stroke="#00C9A7" stroke-width="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENTO GRID -->
+    <section id="bento" class="py-24 border-t border-k-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-heading text-4xl sm:text-5xl font-extrabold mb-4">ESTUDIO <span class="text-k-accent">KINETIX</span></h2>
+                <p class="font-subhead text-xl italic text-gray-400">Diseño computacional y manufactura artesanal en nuestro laboratorio de Lima.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 bg-k-surface border border-k-border rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-k-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div>
+                        <span class="font-micro text-xs uppercase tracking-widest text-k-accent font-bold mb-2 block">Tecnología 3D & AR</span>
+                        <h3 class="font-heading text-3xl font-bold mb-4">Laboratorio de Prototipado Rápido</h3>
+                        <p class="text-gray-400 max-w-lg">Cada zapatilla es procesada mediante polímeros de alta resistencia y tintas eco-futuristas, garantizando durabilidad extrema en el asfalto limeño.</p>
+                    </div>
+                    <div class="pt-8">
+                        <span class="font-micro text-xs text-k-accent-alt uppercase tracking-widest font-bold flex items-center gap-2">Explorar laboratorio &rarr;</span>
+                    </div>
+                </div>
+                
+                <div class="bg-k-surface border border-k-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-micro text-xs uppercase tracking-widest text-k-accent-alt font-bold mb-2 block">Atención VIP</span>
+                        <h3 class="font-heading text-2xl font-bold mb-4">Showroom Miraflores</h3>
+                        <p class="text-gray-400 text-sm">Visítanos con cita previa para escaneo de pie 3D y diseño personalizado en persona.</p>
+                    </div>
+                    <div class="pt-6">
+                        <span class="font-micro text-xs text-white uppercase font-bold">Av. Larco 1230, Lima</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO LATERAL (SIDEBAR) -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
+        <div id="cart-backdrop" class="absolute inset-0 bg-k-dark/80 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+        <div id="cart-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-k-dark border-l border-k-border shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 pointer-events-auto">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-k-border">
+                    <h3 class="font-heading text-2xl font-bold flex items-center gap-2">
+                        <span>TU CARRITO</span>
+                        <span id="cart-total-badge" class="text-xs px-2.5 py-1 rounded-full bg-k-surface text-k-accent font-micro">0</span>
+                    </h3>
+                    <button id="close-cart" class="p-2 rounded-lg bg-k-surface hover:bg-k-border transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                
+                <div id="cart-items-container" class="py-6 space-y-4 max-h-[calc(100vh-250px)] overflow-y-auto">
+                    <!-- Items dinámicos -->
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-k-border">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-micro text-xs uppercase tracking-widest text-gray-400">Total a Pagar</span>
+                    <span id="cart-subtotal" class="font-heading text-2xl font-extrabold text-k-accent">S/. 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-micro uppercase text-xs tracking-widest font-bold transition-all shadow-lg flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    <span>Pedir por WhatsApp (S/. <span id="whatsapp-total">0</span>)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-k-border bg-k-dark text-center font-micro text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <span class="font-heading text-lg font-bold text-white">KINETIX<span class="text-k-accent">.LAB</span></span>
+                <span>© 2025 Todos los derechos reservados. Lima, Perú.</span>
+            </div>
+            <div class="flex gap-6 uppercase tracking-widest">
+                <a href="#configurador" class="hover:text-white transition-colors">Privacidad</a>
+                <a href="#catalogo" class="hover:text-white transition-colors">Términos</a>
+                <a href="#drops" class="hover:text-white transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
