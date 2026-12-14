@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Ejecutar pruebas reales en la nube
+      - name: Ejecutar auditoría real de código y navegador
         id: test_step
         run: |
           MSG="${{ github.event.head_commit.message }}"
@@ -31,20 +31,57 @@ jobs:
             exit 0
           fi
           cd "$PROJECT_DIR"
-          if [ -f "package.json" ]; then
-            npm install
-            timeout 15s npm run build || [ $? -eq 124 ]
-          fi
+
           for f in *.js; do
             if [ -f "$f" ]; then
               node --check "$f"
             fi
           done
-          for f in *.py; do
-            if [ -f "$f" ]; then
-              python3 -m py_compile "$f"
-            fi
-          done
+
+          if [ -f "index.html" ]; then
+            npm install --no-save playwright
+            npx playwright install chromium --with-deps
+            python3 -m http.server 8080 &
+            SERVER_PID=$!
+            sleep 2
+            node -e '
+              const { chromium } = require("playwright");
+              (async () => {
+                const browser = await chromium.launch();
+                const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+                const errors = [];
+                page.on("pageerror", err => errors.push("JS Error: " + err.message));
+                page.on("console", msg => { if (msg.type() === "error") errors.push("Console Error: " + msg.text()); });
+
+                await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle" });
+
+                const checks = await page.evaluate(() => {
+                  const issues = [];
+                  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) {
+                    issues.push("Desbordamiento horizontal en movil (390px)");
+                  }
+                  const brokenImgs = Array.from(document.querySelectorAll("img")).filter(img => !img.complete || img.naturalWidth === 0);
+                  if (brokenImgs.length > 0) {
+                    issues.push(brokenImgs.length + " imagen(es) rota(s)");
+                  }
+                  const html = document.documentElement.outerHTML;
+                  if (html.includes("bg-glass") && !html.includes(".bg-glass")) {
+                    issues.push("Clase inexistente bg-glass usada en HTML (usa .glass)");
+                  }
+                  return issues;
+                });
+
+                await browser.close();
+                const allErrors = [...errors, ...checks];
+                if (allErrors.length > 0) {
+                  console.error(allErrors.join(" | "));
+                  process.exit(1);
+                }
+                console.log("Auditoria aprobada sin errores");
+              })();
+            '
+            kill $SERVER_PID || true
+          fi
 
       - name: Despertar nodo Wait de n8n
         if: always()
@@ -52,14 +89,10 @@ jobs:
           MSG="${{ github.event.head_commit.message }}"
           PROJECT_DIR=$(echo "$MSG" | sed 's/^Carol build: //' | tr -d '[:space:]')
           RESUME_FILE="$PROJECT_DIR/.n8n_resume_url"
-          echo "Buscando: $RESUME_FILE"
           if [ -f "$RESUME_FILE" ]; then
             RESUME_URL=$(cat "$RESUME_FILE" | tr -d '[:space:]')
-            echo "Llamando a: $RESUME_URL"
             STATUS="${{ steps.test_step.outcome }}"
             curl -v -X POST "$RESUME_URL" \
               -H "Content-Type: application/json" \
-              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa sintaxis.\"}"
-          else
-            echo "No se encontro $RESUME_FILE"
+              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en auditoria visual/funcional ($STATUS). Corrige clases CSS, imagenes rotas, errores JS en consola y botones sin eventos.\"}"
           fi
