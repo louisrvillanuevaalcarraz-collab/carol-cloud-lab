@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzería Artesanal Barranco</title>
+  <meta name="description" content="Disfruta de pizza artesanal en Barranco. Menú, fotos y pedidos vía WhatsApp.">
+  <meta name="keywords" content="pizzería, artesanal, Barranco, pizza, pedidos, WhatsApp">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#D1411E',
+            secondary: '#F5E1A4'
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Pizzería Artesanal Barranco",
+    "image": "https://example.com/hero.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle San Martín 123",
+      "addressLocality": "Barranco",
+      "addressRegion": "Lima",
+      "postalCode": "15063",
+      "addressCountry": "PE"
+    },
+    "telephone": "+51 987 654 321",
+    "servesCuisine": "Italian",
+    "url": "https://pizzeria-barranco.example.com",
+    "priceRange": "$$",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday","Tuesday","Wednesday","Thursday","Friday"
+        ],
+        "opens": "12:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "13:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "13:00",
+        "closes": "22:00"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  <header class="bg-primary text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-semibold">Pizzería Artesanal Barranco</h1>
+      <p class="mt-2 text-lg">Sabores auténticos, ingredientes locales.</p>
+      <a href="#menu" class="mt-4 inline-block bg-secondary text-primary font-medium py-2 px-4 rounded hover:bg-primary hover:text-white transition">Ver Menú</a>
+    </div>
+  </header>
+
+  <section id="hero" class="relative">
+    <img src="https://images.unsplash.com/photo-1601924582971-0d5c8e5c1d5a?auto=format&fit=crop&w=1600&q=80" alt="Pizza artesanal" class="w-full h-64 object-cover">
+    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+      <h2 class="text-3xl md:text-5xl text-white font-bold">¡Ordena tu pizza favorita ahora!</h2>
+    </div>
+  </section>
+
+  <section id="menu" class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-semibold text-center mb-8">Nuestro Menú</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        <!-- Pizza Margherita -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1548365328-9c8c9c5f5a6c?auto=format&fit=crop&w=800&q=80" alt="Margherita" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-medium mb-2">Margherita</h3>
+            <p class="text-gray-600 mb-4">Tomate, mozzarella fresca, albahaca y aceite de oliva virgen extra.</p>
+            <p class="text-primary font-bold text-xl">S/ 25.00</p>
+          </div>
+        </div>
+        <!-- Pizza Pepperoni -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1601924582971-0d5c8e5c1d5a?auto=format&fit=crop&w=800&q=80" alt="Pepperoni" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-medium mb-2">Pepperoni</h3>
+            <p class="text-gray-600 mb-4">Salsa de tomate, mozzarella, pepperoni artesanal y orégano.</p>
+            <p class="text-primary font-bold text-xl">S/ 30.00</p>
+          </div>
+        </div>
+        <!-- Pizza Vegetariana -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="Vegetariana" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-medium mb-2">Vegetariana</h3>
+            <p class="text-gray-600 mb-4">Pimientos, champiñones, aceitunas negras, cebolla y mozzarella.</p>
+            <p class="text-primary font-bold text-xl">S/ 28.00</p>
+          </div>
+        </div>
+        <!-- Pizza de la Casa -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80" alt="Casa" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-medium mb-2">Especial de la Casa</h3>
+            <p class="text-gray-600 mb-4">Salsa de tomate, mozzarella, jamón, champiñones, aceitunas y albahaca.</p>
+            <p class="text-primary font-bold text-xl">S/ 35.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 text-center bg-primary text-white">
+    <h2 class="text-3xl font-semibold mb-4">¡Haz tu pedido ahora!</h2>
+    <p class="mb-6">Presiona el botón y envíanos tu orden por WhatsApp.</p>
+    <a href="https://wa.me/51987654321?text=Hola%2C%20me%20gustar%C3%ADa%20ordenar%20una%20pizza%20de%20la%20casa%20para%20llevar." target="_blank" class="bg-secondary text-primary font-medium py-3 px-6 rounded-full hover:bg-white transition">Ordenar por WhatsApp</a>
+  </section>
+
+  <footer class="bg-gray-800 text-gray-300 py-6">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2024 Pizzería Artesanal Barranco. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
