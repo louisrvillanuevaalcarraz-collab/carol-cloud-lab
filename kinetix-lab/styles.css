@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos personalizados Kinetix Lab Awwwards */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0B0F19;
+    color: #FAF8F5;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Efectos Glassmorphism avanzados */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: #1E293B;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #00FFD4;
+}
+
+/* Animaciones sutiles */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.floating-element {
+    animation: float 6s ease-in-out infinite;
+}
