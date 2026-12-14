@@ -1,0 +1,52 @@
+/* Estilos adicionales y personalización de componentes Monolith Audio */
+body {
+    background-color: #0B0F19;
+    color: #FAF8F5;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Custom Radio Buttons para el Configurador */
+.config-card input[type="radio"]:checked ~ .radio-indicator {
+    background-color: #E5383B;
+    border-color: #E5383B;
+    box-shadow: 0 0 10px rgba(229, 56, 59, 0.5);
+}
+
+.config-card input[type="radio"]:checked ~ .radio-indicator::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #FFF;
+    border-radius: 50%;
+}
+
+.config-card input[type="radio"]:checked + div,
+.config-card input[type="radio"]:checked {
+    /* Estado activo */
+}
+
+input[type="radio"]:checked + * h4,
+input[type="radio"]:checked ~ div h4 {
+    color: #FFF;
+}
+
+/* Estilo seleccionado general para etiquetas de configuración */
+label.config-card:has(input[type="radio"]:checked) {
+    border-color: #E5383B;
+    background-color: rgba(229, 56, 59, 0.08);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: #1E1E1E;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #333;
+}
