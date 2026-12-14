@@ -1,0 +1,46 @@
+/* style.css – estilos personalizados para Puerto Azul */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  line-height: 1.6;
+  font-family: 'Poppins', sans-serif;
+  color: #212121; /* dark */
+  background-color: #ffffff; /* neutral */
+}
+
+/* Enlaces con buen contraste */
+a {
+  color: #006994; /* primary */
+  text-decoration: underline;
+}
+a:hover {
+  color: #FFB400; /* accent */
+}
+
+/* Mejora de accesibilidad en formularios */
+input, select, textarea {
+  border: 1px solid #cccccc;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #006994;
+  outline-offset: 2px;
+}
+
+/* Tarjetas de la carta */
+article {
+  background-color: #fafafa;
+}
+
+/* Botón de WhatsApp */
+button, .bg-accent {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
