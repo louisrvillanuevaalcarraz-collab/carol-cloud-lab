@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA NIKKEI | Alta Cocina Fusión & Omakase Bar en Barranco</title>
+    <meta name="description" content="Restaurante de alta cocina fusión peruano-japonesa y barra omakase en Barranco, Lima. Experiencia gastronómica con diseño editorial e ingredientes de precisión.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,700..900;1,700..900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0B0F19] text-[#FFFFFF] font-['DM_Sans',sans-serif] selection:bg-[#E63946] selection:text-white antialiased overflow-x-hidden">
+
+    <!-- NAVBAR FLOTANTE NIVEL AGENCIA -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5 px-6 md:px-12 bg-[#0B0F19]/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="font-['Playfair_Display'] font-black text-2xl md:text-3xl tracking-wider text-white group-hover:text-[#E63946] transition-colors">
+                    AURA<span class="text-[#E63946]">.</span>
+                </span>
+                <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.3em] text-[#D9D9D9] border-l border-white/20 pl-2">Barranco Lima</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                <a href="#experiencia" class="hover:text-[#E63946] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#E63946] hover:after:w-full after:transition-all">Experiencia</a>
+                <a href="#carta" class="hover:text-[#E63946] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#E63946] hover:after:w-full after:transition-all">Carta Interactiva</a>
+                <a href="#omakase" class="hover:text-[#E63946] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#E63946] hover:after:w-full after:transition-all">Simulador Omakase</a>
+                <a href="#reserva" class="hover:text-[#E63946] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#E63946] hover:after:w-full after:transition-all">Reservas</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="degustation-cart-btn" class="relative p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/10 text-white">
+                    <svg class="w-5 h-5 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-[#E63946] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+                <a href="#reserva" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#E63946] hover:bg-[#d52b38] text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all transform hover:scale-105 shadow-lg shadow-[#E63946]/20">
+                    Reserva Ya
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-white hover:text-[#E63946] transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-[#0B0F19]/95 backdrop-blur-xl border-b border-white/10 py-6 px-8 flex flex-col gap-4 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
+            <a href="#experiencia" class="mobile-link text-lg font-['Syne'] hover:text-[#E63946]">Experiencia</a>
+            <a href="#carta" class="mobile-link text-lg font-['Syne'] hover:text-[#E63946]">Carta Interactiva</a>
+            <a href="#omakase" class="mobile-link text-lg font-['Syne'] hover:text-[#E63946]">Simulador Omakase</a>
+            <a href="#reserva" class="mobile-link text-lg font-['Syne'] hover:text-[#E63946]">Reservas</a>
+            <a href="#reserva" class="mobile-link mt-2 py-3 rounded-full bg-[#E63946] text-center text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest">Reserva Ya</a>
+        </div>
+    </header>
+
+    <!-- HERO EDITORIAL CINEMATOGRÁFICO -->
+    <section class="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-12 overflow-hidden">
+        <!-- Elemento de fondo vectorial / gradiente dinámico -->
+        <div class="absolute inset-0 pointer-events-none opacity-40">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#E63946]/15 rounded-full blur-[140px]"></div>
+            <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-[#2A9D8F]/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md w-fit">
+                    <span class="w-2 h-2 rounded-full bg-[#E63946] animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest text-[#D9D9D9] font-['Syne']">Omakase Bar & Barra Nikkei</span>
+                </div>
+                
+                <h1 class="font-['Playfair_Display'] font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-white">
+                    Fusión <span class="italic text-[#E63946]">ancestral</span>, precisión milimétrica.
+                </h1>
+
+                <p class="text-[#D9D9D9] text-base sm:text-lg max-w-xl font-normal leading-relaxed">
+                    En el corazón de Barranco, AURA NIKKEI reinterpreta la alta cocina peruano-japonesa mediante técnicas de vanguardia, pesca del día y la intimidad de nuestra barra exclusiva.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#omakase" class="px-8 py-4 rounded-full bg-[#E63946] hover:bg-[#d52b38] text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all transform hover:scale-105 shadow-xl shadow-[#E63946]/30 flex items-center gap-3">
+                        Simular Omakase
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                    <a href="#carta" class="px-8 py-4 rounded-full bg-transparent hover:bg-white/5 border border-white/20 text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all">
+                        Explorar Carta
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bento Grid Asimétrico en el Hero -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div class="bento-tile p-6 bg-[#F4F1EB] text-[#0B0F19] rounded-tl-[4px] rounded-br-[16px] rounded-tr-[4px] rounded-bl-[4px] border border-black/5 shadow-2xl flex flex-col justify-between transform transition-all duration-300 hover:scale-[1.03]">
+                    <div class="flex justify-between items-start">
+                        <span class="text-[10px] font-['Syne'] uppercase tracking-widest text-[#E63946] font-bold">Exclusividad</span>
+                        <svg class="w-6 h-6 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="my-6">
+                        <h3 class="font-['Playfair_Display'] font-black text-4xl text-[#0B0F19]">12</h3>
+                        <p class="text-xs text-[#0B0F19]/70 font-medium mt-1">Asientos en Barra Omakase</p>
+                    </div>
+                    <span class="text-[10px] text-[#2A9D8F] font-bold">● Turno Único Noche</span>
+                </div>
+
+                <div class="bento-tile p-6 bg-[#161D2E] border border-white/10 rounded-tl-[16px] rounded-br-[4px] rounded-tr-[4px] rounded-bl-[4px] shadow-2xl flex flex-col justify-between transform transition-all duration-300 hover:scale-[1.03]">
+                    <div class="flex justify-between items-start">
+                        <span class="text-[10px] font-['Syne'] uppercase tracking-widest text-[#2A9D8F] font-bold">Maridaje</span>
+                        <svg class="w-6 h-6 text-[#2A9D8F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <div class="my-6">
+                        <h3 class="font-['Playfair_Display'] font-black text-4xl text-white">45+</h3>
+                        <p class="text-xs text-[#D9D9D9] font-medium mt-1">Etiquetas de Sake & Pisco</p>
+                    </div>
+                    <span class="text-[10px] text-[#E63946] font-bold">★ Selección del Sommelier</span>
+                </div>
+
+                <div class="col-span-2 bento-tile p-6 bg-[#F4F1EB] text-[#0B0F19] rounded-tl-[4px] rounded-br-[16px] rounded-tr-[4px] rounded-bl-[4px] border border-black/5 shadow-2xl flex items-center justify-between transform transition-all duration-300 hover:scale-[1.02]">
+                    <div>
+                        <span class="text-[10px] font-['Syne'] uppercase tracking-widest text-[#E63946] font-bold">Distinción Barranco</span>
+                        <h4 class="font-['Playfair_Display'] font-bold text-xl mt-1">Casona Restaurada s. XIX</h4>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-[#E63946] text-white flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN EXPERIENCIA / FILOSOFÍA -->
+    <section id="experiencia" class="py-24 px-6 md:px-12 bg-[#0B0F19] relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="flex flex-col gap-6">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#E63946] font-['Syne'] font-bold">Nuestra Filosofía</span>
+                    <h2 class="font-['Playfair_Display'] font-black text-4xl sm:text-5xl leading-tight">
+                        Donde el Pacífico peruano encuentra el rigor de Tokio.
+                    </h2>
+                    <p class="text-[#D9D9D9] leading-relaxed">
+                        Cada servicio en AURA NIKKEI es un performance culinario. Utilizamos la técnica milenaria del Edomae-zushi combinada con emulsiones de ajíes nativos, dashi de bonito ahumado y shoyu artesanal reposado en barricas.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                        <div>
+                            <h4 class="font-['Syne'] font-bold text-lg text-white mb-1">Pesca Artesanal</h4>
+                            <p class="text-xs text-[#D9D9D9]">Selección diaria de la costa de San José y Pucusana.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-['Syne'] font-bold text-lg text-white mb-1">Cortes Omakase</h4>
+                            <p class="text-xs text-[#D9D9D9]">Piezas con maduración exacta para potenciar el umami.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustración Vectorial Inline de Barra Omakase -->
+                <div class="relative bg-[#161D2E] p-8 rounded-2xl border border-white/10 shadow-2xl flex flex-col items-center justify-center min-h-[380px]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 to-transparent rounded-2xl pointer-events-none"></div>
+                    <svg class="w-full max-w-[320px] h-auto text-[#E63946] drop-shadow-[0_10px_20px_rgba(230,57,70,0.3)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Estilizada barra de sushi y cuchillo yanagiba -->
+                        <path d="M20 140H180" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M40 140V160H160V140" stroke="currentColor" stroke-width="2"/>
+                        <rect x="60" y="115" width="25" height="25" rx="4" fill="#F4F1EB" stroke="#0B0F19" stroke-width="2"/>
+                        <rect x="95" y="112" width="28" height="28" rx="4" fill="#E63946" stroke="#0B0F19" stroke-width="2"/>
+                        <rect x="130" y="115" width="25" height="25" rx="4" fill="#2A9D8F" stroke="#0B0F19" stroke-width="2"/>
+                        <!-- Cuchillo Yanagiba diagonal -->
+                        <path d="M30 40L150 120L155 115L35 35L30 40Z" fill="#F4F1EB" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M25 35L35 45" stroke="#E63946" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Elementos decorativos flotantes -->
+                        <circle cx="150" cy="50" r="4" fill="#2A9D8F"/>
+                        <circle cx="50" cy="80" r="3" fill="#E63946"/>
+                        <circle cx="110" cy="70" r="2" fill="#F4F1EB"/>
+                    </svg>
+                    <div class="absolute bottom-6 text-center z-10">
+                        <span class="text-[11px] uppercase tracking-[0.2em] font-['Syne'] text-[#D9D9D9]">Barra Interactiva • Chef Kenji Tanaka</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA INTERACTIVA FILTRABLE -->
+    <section id="carta" class="py-24 px-6 md:px-12 bg-[#0B0F19] border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-[#E63946] font-['Syne'] font-bold">Alta Cocina</span>
+                <h2 class="font-['Playfair_Display'] font-black text-4xl sm:text-5xl mt-2 mb-4">Carta Interactiva</h2>
+                <p class="text-[#D9D9D9]">Selecciona tus platos favoritos para armar tu experiencia de degustación personalizada o pide directamente.</p>
+            </div>
+
+            <!-- Filtros de Categoría -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button class="filter-btn active px-6 py-2.5 rounded-full border border-[#2A9D8F] bg-[#2A9D8F] text-white font-['Syne'] text-xs uppercase tracking-wider transition-all" data-category="todos">Todos</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full border border-[#2A9D8F] bg-transparent text-white font-['Syne'] text-xs uppercase tracking-wider hover:bg-[#2A9D8F]/20 transition-all" data-category="tiraditos">Tiraditos</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full border border-[#2A9D8F] bg-transparent text-white font-['Syne'] text-xs uppercase tracking-wider hover:bg-[#2A9D8F]/20 transition-all" data-category="nigiris">Nigiris</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full border border-[#2A9D8F] bg-transparent text-white font-['Syne'] text-xs uppercase tracking-wider hover:bg-[#2A9D8F]/20 transition-all" data-category="brasas">Brasas Nikkei</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full border border-[#2A9D8F] bg-transparent text-white font-['Syne'] text-xs uppercase tracking-wider hover:bg-[#2A9D8F]/20 transition-all" data-category="cocteleria">Coctelería</button>
+            </div>
+
+            <!-- Grid de Platos -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se inyecta dinámicamente o se renderiza por HTML estático funcional -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR INTERACTIVO OMAKASE -->
+    <section id="omakase" class="py-24 px-6 md:px-12 bg-[#161D2E] border-t border-white/5 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-[#E63946] font-['Syne'] font-bold">Experiencia a Medida</span>
+                <h2 class="font-['Playfair_Display'] font-black text-4xl sm:text-5xl mt-2 mb-4">Simulador Omakase</h2>
+                <p class="text-[#D9D9D9]">Configura los pasos de tu experiencia en barra, selecciona el maridaje ideal y calcula tu inversión en tiempo real.</p>
+            </div>
+
+            <div class="bg-[#0B0F19] rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Controles del Simulador -->
+                <div class="lg:col-span-7 flex flex-col gap-8">
+                    <div>
+                        <label class="block font-['Syne'] text-sm uppercase tracking-widest text-[#D9D9D9] mb-3">1. Número de Pasos (Tiempos)</label>
+                        <div class="grid grid-cols-3 gap-4">
+                            <button type="button" class="step-btn py-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#E63946] text-center font-['Syne'] font-bold transition-all active-step" data-steps="7" data-price="220">
+                                <span class="block text-xl text-white">7 Pasos</span>
+                                <span class="block text-[10px] text-[#D9D9D9] mt-1">Esencial</span>
+                            </button>
+                            <button type="button" class="step-btn py-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#E63946] text-center font-['Syne'] font-bold transition-all" data-steps="10" data-price="320">
+                                <span class="block text-xl text-white">10 Pasos</span>
+                                <span class="block text-[10px] text-[#D9D9D9] mt-1">Signature</span>
+                            </button>
+                            <button type="button" class="step-btn py-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#E63946] text-center font-['Syne'] font-bold transition-all" data-steps="14" data-price="450">
+                                <span class="block text-xl text-white">14 Pasos</span>
+                                <span class="block text-[10px] text-[#D9D9D9] mt-1">Grand Chef</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-['Syne'] text-sm uppercase tracking-widest text-[#D9D9D9] mb-3">2. Maridaje Exclusivo</label>
+                        <div class="grid grid-cols-3 gap-4">
+                            <button type="button" class="pairing-btn py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#2A9D8F] text-center font-['Syne'] text-xs font-bold transition-all active-pairing" data-pairing="ninguno" data-pairing-price="0">
+                                Sin Maridaje
+                            </button>
+                            <button type="button" class="pairing-btn py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#2A9D8F] text-center font-['Syne'] text-xs font-bold transition-all" data-pairing="sake" data-pairing-price="150">
+                                Sake Flight (+S/.150)
+                            </button>
+                            <button type="button" class="pairing-btn py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#2A9D8F] text-center font-['Syne'] text-xs font-bold transition-all" data-pairing="pisco" data-pairing-price="120">
+                                Pisco & Vinos (+S/.120)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-['Syne'] text-sm uppercase tracking-widest text-[#D9D9D9] mb-3">3. Número de Comensales</label>
+                        <div class="flex items-center gap-4">
+                            <button type="button" id="minus-guests" class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xl font-bold hover:bg-white/10 transition-all">-</button>
+                            <span id="guests-count" class="font-['Playfair_Display'] font-black text-3xl text-white w-12 text-center">2</span>
+                            <button type="button" id="plus-guests" class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xl font-bold hover:bg-white/10 transition-all">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen y Cálculo en Vivo -->
+                <div class="lg:col-span-5 bg-[#161D2E] p-8 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#E63946] font-['Syne'] font-bold">Resumen de Experiencia</span>
+                        <h3 class="font-['Playfair_Display'] font-bold text-2xl text-white mt-1 mb-6">Detalle de Inversión</h3>
+                        
+                        <ul class="space-y-4 text-sm text-[#D9D9D9] border-b border-white/10 pb-6 mb-6">
+                            <li class="flex justify-between">
+                                <span id="summary-steps-text">Omakase 7 Pasos</span>
+                                <span id="summary-base-price" class="font-bold text-white">S/. 220</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span id="summary-pairing-text">Sin Maridaje</span>
+                                <span id="summary-pairing-price" class="font-bold text-white">S/. 0</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Comensales</span>
+                                <span id="summary-guests-text" class="font-bold text-white">2 personas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="flex items-baseline justify-between mb-6">
+                            <span class="font-['Syne'] text-xs uppercase tracking-widest text-[#D9D9D9]">Total Estimado</span>
+                            <span id="total-price" class="font-['Playfair_Display'] font-black text-4xl sm:text-5xl text-[#E63946]">S/. 440</span>
+                        </div>
+                        <button type="button" id="reserve-omakase-btn" class="w-full py-4 rounded-full bg-[#E63946] hover:bg-[#d52b38] text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all shadow-xl shadow-[#E63946]/30 text-center">
+                            Reservar Este Omakase
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÓDULO DE RESERVA Y WHATSAPP -->
+    <section id="reserva" class="py-24 px-6 md:px-12 bg-[#0B0F19] border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-[#E63946] font-['Syne'] font-bold">Reserva de Mesa</span>
+                <h2 class="font-['Playfair_Display'] font-black text-4xl sm:text-5xl mt-2 mb-4">Asegura tu Experiencia</h2>
+                <p class="text-[#D9D9D9]">Completa tus datos para generar automáticamente tu solicitud de reserva directa vía WhatsApp con nuestro maître.</p>
+            </div>
+
+            <form id="reservation-form" class="bg-[#161D2E] p-8 sm:p-12 rounded-3xl border border-white/10 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label class="font-['Syne'] text-xs uppercase tracking-wider text-[#D9D9D9]">Nombre y Apellido</label>
+                    <input type="text" id="res-name" required placeholder="Ej. Camila Althaus" class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20 transition-all">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="font-['Syne'] text-xs uppercase tracking-wider text-[#D9D9D9]">Teléfono / WhatsApp</label>
+                    <input type="tel" id="res-phone" required placeholder="+51 999 999 999" class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20 transition-all">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="font-['Syne'] text-xs uppercase tracking-wider text-[#D9D9D9]">Fecha de Reserva</label>
+                    <input type="date" id="res-date" required class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20 transition-all">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="font-['Syne'] text-xs uppercase tracking-wider text-[#D9D9D9]">Turno y Horario</label>
+                    <select id="res-shift" class="px-5 py-3.5 rounded-xl bg-[#0B0F19] border border-white/10 text-white focus:outline-none focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20 transition-all">
+                        <option value="Cena - 19:30 hrs">Cena 1er Turno (19:30 hrs)</option>
+                        <option value="Cena - 21:30 hrs">Cena 2do Turno (21:30 hrs)</option>
+                        <option value="Omakase Exclusivo - 20:00 hrs">Omakase Exclusivo Barra (20:00 hrs)</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="font-['Syne'] text-xs uppercase tracking-wider text-[#D9D9D9]">Comensales y Observaciones</label>
+                    <textarea id="res-notes" rows="3" placeholder="Número exacto de personas, alergias o restricciones alimentarias..." class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#E63946] focus:ring-2 focus:ring-[#E63946]/20 transition-all"></textarea>
+                </div>
+
+                <div class="md:col-span-2 pt-4">
+                    <button type="submit" class="w-full py-4 rounded-full bg-[#E63946] hover:bg-[#d52b38] text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all transform hover:scale-[1.01] shadow-xl shadow-[#E63946]/30 flex items-center justify-center gap-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Confirmar Reserva vía WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0B0F19] border-t border-white/10 py-16 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="md:col-span-2">
+                <span class="font-['Playfair_Display'] font-black text-3xl text-white tracking-wider">
+                    AURA<span class="text-[#E63946]">.</span>
+                </span>
+                <p class="text-sm text-[#D9D9D9] mt-4 max-w-sm leading-relaxed">
+                    Alta cocina fusión peruano-japonesa y barra omakase en el distrito histórico de Barranco, Lima. Una experiencia sensorial sin concesiones.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-['Syne'] font-bold text-xs uppercase tracking-widest text-white mb-4">Ubicación</h4>
+                <p class="text-sm text-[#D9D9D9]">Av. Pedro de Osma 312<br>Barranco, Lima - Perú</p>
+                <p class="text-sm text-[#E63946] mt-2">Reservas: +51 987 654 321</p>
+            </div>
+            <div>
+                <h4 class="font-['Syne'] font-bold text-xs uppercase tracking-widest text-white mb-4">Horarios</h4>
+                <p class="text-sm text-[#D9D9D9]">Martes a Sábado<br>19:30 hrs – 23:30 hrs<br>Domingos: 13:00 hrs – 16:00 hrs</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D9D9D9]">
+            <p>&copy; 2025 AURA NIKKEI. Todos los derechos reservados.</p>
+            <div class="flex gap-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-[#E63946] transition-colors">Instagram</a>
+                <a href="#" class="hover:text-[#E63946] transition-colors">TripAdvisor</a>
+                <a href="#" class="hover:text-[#E63946] transition-colors">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL / CARRITO DE DEGUSTACIÓN FLOTANTE -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end opacity-0 pointer-events-none transition-all duration-300">
+        <div id="cart-drawer" class="w-full max-w-md bg-[#161D2E] h-full p-8 flex flex-col justify-between border-l border-white/10 transform translate-x-full transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                    <h3 class="font-['Playfair_Display'] font-bold text-2xl text-white">Tu Degustación</h3>
+                    <button id="close-cart-btn" class="p-2 text-white hover:text-[#E63946] transition-colors text-xl font-bold">&times;</button>
+                </div>
+                <div id="cart-items-container" class="py-6 space-y-4 max-h-[50vh] overflow-y-auto">
+                    <p class="text-sm text-[#D9D9D9] text-center py-8">Tu carrito de degustación está vacío.</p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-['Syne'] text-xs uppercase tracking-widest text-[#D9D9D9]">Subtotal Sugerido</span>
+                    <span id="cart-total-price" class="font-['Playfair_Display'] font-black text-2xl text-[#E63946]">S/. 0</span>
+                </div>
+                <button id="checkout-whatsapp-btn" class="w-full py-4 rounded-full bg-[#E63946] hover:bg-[#d52b38] text-white font-['Syne'] font-semibold text-xs uppercase tracking-widest transition-all text-center">
+                    Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script src="app.js"></script>
+</body>
+</html>
