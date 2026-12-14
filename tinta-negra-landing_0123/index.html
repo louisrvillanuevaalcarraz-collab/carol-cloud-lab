@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tinta Negra - Estudio de Tatuajes en Barranco</title>
+  <meta name="description" content="Tinta Negra, estudio de tatuajes en Barranco. Galería de estilos, cotizador interactivo y reserva por WhatsApp.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1A202C',
+            accent: '#E53E3E',
+            background: '#F7FAFC',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            body: ['Roboto', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <!-- JSON-LD Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Tinta Negra",
+    "image": "https://source.unsplash.com/featured/?tattoo",
+    "url": "https://tintanegra.com",
+    "telephone": "+51 999 123 456",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle San Martín 123",
+      "addressLocality": "Barranco",
+      "addressRegion": "Lima",
+      "postalCode": "15063",
+      "addressCountry": "PE"
+    },
+    "priceRange": "$$",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "20:00"
+    }
+  }
+  </script>
+</head>
+<body class="bg-background text-primary font-body">
+  <header class="text-center py-8">
+    <h1 class="font-heading text-4xl text-accent">Tinta Negra</h1>
+    <p class="mt-2 text-lg">Estudio de tatuajes en Barranco</p>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-4">
+    <h2 class="font-heading text-2xl text-primary mb-4">Galería de estilos</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <img src="https://source.unsplash.com/400x400/?tattoo,black" alt="Tatuaje estilo negro" class="w-full h-auto object-cover rounded">
+      <img src="https://source.unsplash.com/401x401/?tattoo,colorful" alt="Tatuaje colorido" class="w-full h-auto object-cover rounded">
+      <img src="https://source.unsplash.com/402x402/?tattoo,geometric" alt="Tatuaje geométrico" class="w-full h-auto object-cover rounded">
+      <img src="https://source.unsplash.com/403x403/?tattoo,tribal" alt="Tatuaje tribal" class="w-full h-auto object-cover rounded">
+      <img src="https://source.unsplash.com/404x404/?tattoo,portrait" alt="Tatuaje retrato" class="w-full h-auto object-cover rounded">
+      <img src="https://source.unsplash.com/405x405/?tattoo,watercolor" alt="Tatuaje acuarela" class="w-full h-auto object-cover rounded">
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4 py-8">
+    <h2 class="font-heading text-2xl text-primary mb-4">Cotizador interactivo</h2>
+    <form id="quoteForm" class="space-y-4">
+      <div>
+        <label class="block mb-1 font-medium" for="size">Tamaño</label>
+        <select id="size" class="w-full border rounded p-2" required>
+          <option value="" disabled selected>Selecciona tamaño</option>
+          <option value="small">Pequeño (5x5 cm)</option>
+          <option value="medium">Mediano (10x10 cm)</option>
+          <option value="large">Grande (20x20 cm)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block mb-1 font-medium" for="zone">Zona del cuerpo</label>
+        <select id="zone" class="w-full border rounded p-2" required>
+          <option value="" disabled selected>Selecciona zona</option>
+          <option value="arm">Brazo</option>
+          <option value="leg">Pierna</option>
+          <option value="back">Espalda</option>
+          <option value="chest">Pecho</option>
+        </select>
+      </div>
+      <div class="text-xl font-semibold" id="priceDisplay">Precio: -</div>
+    </form>
+  </section>
+
+  <section class="text-center py-8">
+    <a href="https://wa.me/51999123456?text=Hola%20Tinta%20Negra%2C%20quiero%20reservar%20una%20cita%20para%20un%20tatuaje." target="_blank" class="inline-block bg-accent text-white font-heading py-3 px-6 rounded hover:bg-primary transition">Reserva por WhatsApp</a>
+  </section>
+
+  <script>
+    const priceMatrix = {
+      small: { arm: 50, leg: 55, back: 70, chest: 75 },
+      medium: { arm: 90, leg: 100, back: 130, chest: 140 },
+      large: { arm: 150, leg: 160, back: 210, chest: 220 }
+    };
+
+    document.getElementById('quoteForm').addEventListener('change', () => {
+      const size = document.getElementById('size').value;
+      const zone = document.getElementById('zone').value;
+      const priceEl = document.getElementById('priceDisplay');
+      if (size && zone) {
+        const price = priceMatrix[size][zone];
+        priceEl.textContent = `Precio: S/ ${price}`;
+      } else {
+        priceEl.textContent = 'Precio: -';
+      }
+    });
+  </script>
+</body>
+</html>
