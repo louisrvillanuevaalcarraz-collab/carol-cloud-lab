@@ -1,0 +1,12 @@
+{
+  "name": "ci-correction",
+  "version": "1.0.0",
+  "description": "Proyecto mínimo para validar la compilación CI en GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "build": "node index.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
