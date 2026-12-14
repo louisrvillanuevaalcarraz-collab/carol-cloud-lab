@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KINETIC LAB | Entrenamiento Híbrido y Fisioterapia Avanzada en San Isidro, Lima</title>
+    <meta name="description" content="Estudio de entrenamiento híbrido, fisioterapia deportiva y recuperación de alto rendimiento en San Isidro, Lima. Tecnología biométrica y metodologías de élite.">
+    <meta name="keywords" content="entrenamiento híbrido San Isidro, fisioterapia deportiva Lima, crioterapia, HYROX, recuperación muscular, Kinetic Lab">
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="KINETIC LAB | Estudio de Rendimiento Humano">
+    <meta property="og:description" content="Entrenamiento híbrido, fisioterapia y recuperación en San Isidro, Lima.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN Oficial y Seguro) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        abyss: '#0B0F19',
+                        gloom: '#1E2633',
+                        solar: '#FFB800',
+                        whisper: '#EAEAEA',
+                        fog: '#A3A9B2'
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        dm: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-abyss text-fog font-jakarta antialiased selection:bg-solar selection:text-abyss overflow-x-hidden">
+
+    <!-- NAVBAR FLOTANTE -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-abyss/75 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-4 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-lg bg-solar/10 border border-solar/40 flex items-center justify-center text-solar font-syne font-extrabold text-lg transition-transform duration-300 group-hover:scale-105">
+                K
+            </div>
+            <div class="flex flex-col">
+                <span class="font-syne font-extrabold text-whisper tracking-wider text-lg sm:text-xl leading-none">KINETIC<span class="text-solar">LAB</span></span>
+                <span class="font-dm text-[10px] tracking-widest text-fog uppercase">San Isidro · Lima</span>
+            </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 font-jakarta text-sm font-medium text-whisper">
+            <a href="#hero" class="hover:text-solar transition-colors">Inicio</a>
+            <a href="#planificador" class="hover:text-solar transition-colors">Membresías</a>
+            <a href="#catalogo" class="hover:text-solar transition-colors">Programas</a>
+            <a href="#evaluacion" class="hover:text-solar transition-colors">Evaluación Gratuita</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <!-- Botón Carrito Lateral -->
+            <button id="btn-cart-toggle" class="relative p-2 rounded-lg bg-gloom/80 border border-white/10 text-whisper hover:text-solar hover:border-solar/40 transition-all" aria-label="Abrir carrito">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <span id="cart-counter" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-solar text-abyss font-bold text-xs flex items-center justify-center scale-0 transition-transform duration-200">0</span>
+            </button>
+
+            <!-- CTA Header -->
+            <a href="#evaluacion" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-solar text-abyss font-syne font-bold text-sm tracking-wide shadow-lg shadow-solar/20 hover:scale-105 transition-transform duration-300">
+                Agenda tu Evaluación
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-whisper hover:text-solar" aria-label="Menu móvil">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Modal -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-abyss/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+        <a href="#hero" class="mobile-link font-syne text-2xl text-whisper hover:text-solar">Inicio</a>
+        <a href="#planificador" class="mobile-link font-syne text-2xl text-whisper hover:text-solar">Membresías</a>
+        <a href="#catalogo" class="mobile-link font-syne text-2xl text-whisper hover:text-solar">Programas</a>
+        <a href="#evaluacion" class="mobile-link font-syne text-2xl text-whisper hover:text-solar">Evaluación Gratuita</a>
+        <button id="mobile-close" class="absolute top-6 right-6 p-2 text-whisper">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <!-- HERO EDITORIAL (ASIMÉTRICO) -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-32 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Columna Izquierda: Texto (60%) -->
+            <div class="lg:col-span-7 flex flex-col items-start z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gloom/80 border border-white/10 text-xs text-solar font-dm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-solar animate-pulse"></span>
+                    Laboratorio de Biomecánica & Rendimiento · San Isidro
+                </div>
+                
+                <h1 class="font-syne font-extrabold text-4xl sm:text-6xl lg:text-7xl text-whisper tracking-tight leading-[1.05] mb-6">
+                    EVOLUCIÓN <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-solar via-amber-200 to-white">BIOMÉTRICA</span><br>
+                    HUMANA.
+                </h1>
+                
+                <p class="font-jakarta text-base sm:text-lg text-fog max-w-xl mb-8 leading-relaxed">
+                    Fusionamos entrenamiento híbrido de alta exigencia, fisioterapia clínica y protocolos de crioterapia avanzada para transformar tu rendimiento desde la raíz.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-12">
+                    <a href="#planificador" class="px-8 py-4 rounded-xl bg-solar text-abyss font-syne font-bold text-base text-center shadow-xl shadow-solar/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Descubre tu Plan
+                    </a>
+                    <a href="#catalogo" class="px-8 py-4 rounded-xl bg-gloom/80 border border-white/12 text-whisper font-syne font-bold text-base text-center hover:border-solar/50 hover:bg-gloom transition-all">
+                        Ver Programas
+                    </a>
+                </div>
+
+                <!-- Stats Prueba Social -->
+                <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 w-full">
+                    <div>
+                        <span class="block font-syne font-extrabold text-2xl sm:text-3xl text-whisper counter" data-target="15000">0</span>
+                        <span class="font-dm text-xs text-fog">Sesiones al año</span>
+                    </div>
+                    <div>
+                        <span class="block font-syne font-extrabold text-2xl sm:text-3xl text-whisper counter" data-target="98">0</span><span class="font-syne font-extrabold text-xl text-solar">%</span>
+                        <span class="font-dm text-xs text-fog">Satisfacción</span>
+                    </div>
+                    <div>
+                        <span class="block font-syne font-extrabold text-2xl sm:text-3xl text-whisper counter" data-target="100">0</span><span class="font-syne font-extrabold text-xl text-solar">%</span>
+                        <span class="font-dm text-xs text-fog">Personalizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Ilustración Vectorial SVG Biométrica (40%) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-solar/10 to-transparent rounded-3xl blur-2xl -z-10"></div>
+                <div class="w-full max-w-md p-6 rounded-2xl bg-gloom/60 backdrop-blur-xl border border-white/10 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-3 right-3 flex items-center gap-1.5 text-[10px] font-dm text-solar bg-solar/10 px-2.5 py-1 rounded-md border border-solar/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-solar animate-ping"></span> LIVE EMG FEED
+                    </div>
+                    <div class="pt-4 pb-2">
+                        <span class="font-dm text-xs text-fog block mb-1">Análisis de Frecuencia Muscular</span>
+                        <h3 class="font-syne font-bold text-xl text-whisper">Kinetic Wave Core™</h3>
+                    </div>
+                    <!-- SVG Detallado con Animación y Gradientes -->
+                    <div class="py-6">
+                        <svg class="w-full h-48" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="waveGrad" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFB800" stop-opacity="0.2"/>
+                                    <stop offset="50%" stop-color="#FFB800" stop-opacity="1"/>
+                                    <stop offset="100%" stop-color="#FFB800" stop-opacity="0.2"/>
+                                </linearGradient>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="4" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                                </filter>
+                            </defs>
+                            <!-- Grid background -->
+                            <path d="M0 45H400 M0 90H400 M0 135H400" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                            <path d="M100 0V180 M200 0V180 M300 0V180" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                            <!-- Waves -->
+                            <path class="animate-pulse" d="M0 90 Q 50 20, 100 90 T 200 90 T 300 90 T 400 90" stroke="rgba(255,184,0,0.3)" stroke-width="2" fill="none"/>
+                            <path d="M0 90 C 70 160, 120 10, 200 90 C 280 170, 330 20, 400 90" stroke="url(#waveGrad)" stroke-width="3.5" filter="url(#glow)" fill="none"/>
+                            <!-- Data Points -->
+                            <circle cx="100" cy="90" r="4" fill="#FFB800" class="animate-ping"/>
+                            <circle cx="200" cy="90" r="5" fill="#FFB800"/>
+                            <circle cx="300" cy="90" r="4" fill="#FFB800"/>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 pt-2 border-t border-white/10 text-xs font-dm">
+                        <div>
+                            <span class="text-fog">Potencia Pico:</span>
+                            <span class="block font-syne font-bold text-whisper text-sm">840 W/kg</span>
+                        </div>
+                        <div>
+                            <span class="text-fog">Eficiencia Neuromuscular:</span>
+                            <span class="block font-syne font-bold text-solar text-sm">99.4%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENTO GRID: MÉTRICAS Y PILARES -->
+    <section class="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="mb-12 text-center max-w-2xl mx-auto">
+            <span class="text-solar font-dm text-xs uppercase tracking-widest block mb-2">Ingeniería del Movimiento</span>
+            <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-whisper">Pilares de Alto Rendimiento</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="p-8 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md shadow-xl hover:-translate-y-1.5 hover:border-solar/50 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-solar/10 border border-solar/30 flex items-center justify-center text-solar mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-2xl text-whisper mb-3">Entrenamiento Híbrido</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Combina fuerza funcional, resistencia cardiovascular y biomecánica avanzada adaptada a tus objetivos específicos.</p>
+                </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-dm text-solar">
+                    <span>Metodología HYROX & Strength</span>
+                    <span>→</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-8 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md shadow-xl hover:-translate-y-1.5 hover:border-solar/50 transition-all group flex flex-col justify-between md:translate-y-6">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-solar/10 border border-solar/30 flex items-center justify-center text-solar mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-2xl text-whisper mb-3">Fisioterapia Deportiva</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Diagnóstico clínico avanzado, terapia manual ortopédica y readaptación de lesiones con tecnología de punta.</p>
+                </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-dm text-solar">
+                    <span>Evaluación Ecográfica</span>
+                    <span>→</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="p-8 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md shadow-xl hover:-translate-y-1.5 hover:border-solar/50 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-solar/10 border border-solar/30 flex items-center justify-center text-solar mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-2xl text-whisper mb-3">Crioterapia & Sauna</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Protocolos de contraste térmico para acelerar la recuperación del sistema nervioso central y reducir la inflamación sistémica.</p>
+                </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-dm text-solar">
+                    <span>-110°C Crioterapia</span>
+                    <span>→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANIFICADOR INTERACTIVO DE MEMBRESÍA -->
+    <section id="planificador" class="py-20 px-4 sm:px-8 max-w-5xl mx-auto">
+        <div class="p-8 sm:p-12 rounded-3xl bg-gloom/70 border border-white/12 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-solar/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-solar font-dm text-xs uppercase tracking-widest block mb-2">Simulador de Membresía</span>
+                <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-whisper mb-4">Diseña tu Plan Ideal</h2>
+                <p class="font-jakarta text-sm text-fog">Selecciona tus objetivos y frecuencia semanal para calcular tu inversión mensual en tiempo real.</p>
+            </div>
+
+            <!-- Paso 1: Objetivo -->
+            <div class="mb-8">
+                <label class="block font-syne font-bold text-sm text-whisper uppercase tracking-wider mb-4">1. Selecciona tu Objetivo Principal</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="objective-chips">
+                    <button type="button" data-objective="Fuerza" data-price="350" class="objective-chip p-5 rounded-xl border border-white/15 bg-abyss/50 text-left hover:border-solar transition-all group active:scale-95">
+                        <span class="block font-syne font-bold text-whisper text-lg group-hover:text-solar transition-colors">Fuerza & Hipertrofia</span>
+                        <span class="font-dm text-xs text-fog">Enfoque en ganancia de masa y potencia.</span>
+                    </button>
+                    <button type="button" data-objective="Híbrido" data-price="420" class="objective-chip p-5 rounded-xl border border-solar bg-solar/10 text-left hover:border-solar transition-all group active:scale-95 active">
+                        <span class="block font-syne font-bold text-whisper text-lg group-hover:text-solar transition-colors">Entrenamiento Híbrido</span>
+                        <span class="font-dm text-xs text-fog">Fuerza + Resistencia (HYROX).</span>
+                    </button>
+                    <button type="button" data-objective="Recuperación" data-price="390" class="objective-chip p-5 rounded-xl border border-white/15 bg-abyss/50 text-left hover:border-solar transition-all group active:scale-95">
+                        <span class="block font-syne font-bold text-whisper text-lg group-hover:text-solar transition-colors">Fisioterapia & Recovery</span>
+                        <span class="font-dm text-xs text-fog">Rehabilitación y contraste térmico.</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso 2: Frecuencia -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <label class="font-syne font-bold text-sm text-whisper uppercase tracking-wider">2. Frecuencia Semanal</label>
+                    <span id="frequency-display" class="font-syne font-extrabold text-solar text-lg">3 Días / Semana</span>
+                </div>
+                <input type="range" id="frequency-slider" min="1" max="6" value="3" class="w-full h-2 bg-abyss rounded-lg appearance-none cursor-pointer accent-solar">
+                <div class="flex justify-between text-xs font-dm text-fog mt-2">
+                    <span>1 Día</span>
+                    <span>3 Días</span>
+                    <span>6 Días</span>
+                </div>
+            </div>
+
+            <!-- Paso 3: Extras / Crioterapia -->
+            <div class="mb-10 p-4 sm:p-6 rounded-2xl bg-abyss/60 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="block font-syne font-bold text-whisper text-base">Acceso Ilimitado a Crioterapia & Sauna</span>
+                    <span class="font-jakarta text-xs text-fog">Incluye sesiones post-entrenamiento de contraste térmico (-110°C). (+ S/. 120 / mes)</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="addon-crio" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gloom peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-solar"></div>
+                </label>
+            </div>
+
+            <!-- Resumen y Checkout del Planificador -->
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="font-dm text-xs text-fog block">Inversión Mensual Estimada</span>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-syne font-extrabold text-3xl sm:text-4xl text-whisper">S/.</span>
+                        <span id="total-price" class="font-syne font-extrabold text-4xl sm:text-5xl text-solar">540</span>
+                        <span class="font-dm text-xs text-fog">/ mes</span>
+                    </div>
+                </div>
+                <button id="btn-add-membership" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-solar text-abyss font-syne font-bold text-base shadow-xl shadow-solar/20 hover:scale-105 active:scale-95 transition-all text-center">
+                    Añadir Membresía al Carrito
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRABLE DE PROGRAMAS Y SESIONES -->
+    <section id="catalogo" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-solar font-dm text-xs uppercase tracking-widest block mb-2">Catálogo de Servicios</span>
+            <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-whisper mb-6">Programas y Sesiones Especiales</h2>
+            
+            <!-- Filtros -->
+            <div class="flex flex-wrap items-center justify-center gap-2" id="filter-buttons">
+                <button type="button" data-filter="all" class="filter-btn px-5 py-2 rounded-full font-dm text-xs font-semibold bg-solar text-abyss transition-all">Todos</button>
+                <button type="button" data-filter="hyrox" class="filter-btn px-5 py-2 rounded-full font-dm text-xs font-semibold bg-gloom/80 border border-white/15 text-whisper hover:border-solar transition-all">HYROX</button>
+                <button type="button" data-filter="movilidad" class="filter-btn px-5 py-2 rounded-full font-dm text-xs font-semibold bg-gloom/80 border border-white/15 text-whisper hover:border-solar transition-all">Movilidad</button>
+                <button type="button" data-filter="crioterapia" class="filter-btn px-5 py-2 rounded-full font-dm text-xs font-semibold bg-gloom/80 border border-white/15 text-whisper hover:border-solar transition-all">Crioterapia</button>
+                <button type="button" data-filter="fisioterapia" class="filter-btn px-5 py-2 rounded-full font-dm text-xs font-semibold bg-gloom/80 border border-white/15 text-whisper hover:border-solar transition-all">Fisioterapia</button>
+            </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="catalog-grid">
+            
+            <!-- Card 1 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="hyrox">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">HYROX</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 90 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">HYROX Race Simulation</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Entrenamiento oficial de simulación de carrera combinando estaciones de fuerza y resistencia cardiovascular.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="HYROX Race Simulation" data-price="90">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="movilidad">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">Movilidad</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 75 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">Kinetic Mobility & Flow</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Liberación miofascial, rangos articulares avanzados y prevención de lesiones para atletas de alta demanda.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="Kinetic Mobility & Flow" data-price="75">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="crioterapia">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">Crioterapia</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 110 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">Crioterapia System -110°C</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Exposición al frío extremo para optimizar la recuperación muscular, reducir inflamación y mejorar el sueño.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="Crioterapia System -110°C" data-price="110">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="fisioterapia">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">Fisioterapia</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 180 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">Fisioterapia Deportiva Clínica</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Evaluación biomecánica personalizada, terapia manual avanzada y readaptación física con especialista.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="Fisioterapia Deportiva Clínica" data-price="180">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="hyrox">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">HYROX</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 85 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">Engine & Conditioning</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Trabajo aeróbico de alta intensidad enfocado en el desarrollo de la capacidad pulmonar y umbral láctico.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="Engine & Conditioning" data-price="85">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="catalog-card p-6 rounded-2xl bg-gloom/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-solar/50 transition-all group" data-category="fisioterapia">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 rounded-md bg-solar/10 text-solar text-xs font-dm border border-solar/20">Fisioterapia</span>
+                        <span class="font-syne font-bold text-whisper text-lg">S/. 150 <span class="text-xs text-fog font-normal">/ sesión</span></span>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-whisper mb-2 group-hover:text-solar transition-colors">Punción Seca & Neuromodulación</h3>
+                    <p class="font-jakarta text-sm text-fog mb-6">Técnicas invasivas avanzadas para el tratamiento rápido de puntos gatillo y dolor miofascial crónico.</p>
+                </div>
+                <button type="button" class="btn-add-item w-full py-3 rounded-xl bg-abyss border border-white/20 text-whisper font-syne font-bold text-sm hover:bg-solar hover:text-abyss hover:border-solar transition-all" data-name="Punción Seca & Neuromodulación" data-price="150">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE EVALUACIÓN FÍSICA GRATUITA -->
+    <section id="evaluacion" class="py-20 px-4 sm:px-8 max-w-4xl mx-auto">
+        <div class="p-8 sm:p-12 rounded-3xl bg-gloom/80 border border-solar/30 backdrop-blur-2xl shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-solar/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-solar font-dm text-xs uppercase tracking-widest block mb-2">Cortesía Kinetic Lab</span>
+                <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-whisper mb-3">Agenda tu Evaluación Física</h2>
+                <p class="font-jakarta text-sm text-fog">Evaluación biomecánica inicial de 45 minutos en nuestro laboratorio de San Isidro sin costo.</p>
+            </div>
+
+            <form id="eval-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-syne font-bold text-xs text-whisper uppercase tracking-wider mb-2">Nombre Completo *</label>
+                        <input type="text" id="eval-name" required placeholder="Ej. Mateo Silva" class="w-full px-4 py-3 rounded-xl bg-abyss border border-white/15 text-whisper placeholder-fog/50 focus:border-solar focus:outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block font-syne font-bold text-xs text-whisper uppercase tracking-wider mb-2">WhatsApp / Teléfono *</label>
+                        <input type="tel" id="eval-phone" required placeholder="Ej. +51 999 888 777" class="w-full px-4 py-3 rounded-xl bg-abyss border border-white/15 text-whisper placeholder-fog/50 focus:border-solar focus:outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-syne font-bold text-xs text-whisper uppercase tracking-wider mb-2">Fecha Preferida *</label>
+                        <input type="date" id="eval-date" required class="w-full px-4 py-3 rounded-xl bg-abyss border border-white/15 text-whisper focus:border-solar focus:outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block font-syne font-bold text-xs text-whisper uppercase tracking-wider mb-2">Horario *</label>
+                        <select id="eval-time" required class="w-full px-4 py-3 rounded-xl bg-abyss border border-white/15 text-whisper focus:border-solar focus:outline-none transition-colors">
+                            <option value="08:00 AM">08:00 AM - Mañana</option>
+                            <option value="10:00 AM">10:00 AM - Mañana</option>
+                            <option value="04:00 PM">04:00 PM - Tarde</option>
+                            <option value="07:00 PM">07:00 PM - Noche</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-syne font-bold text-xs text-whisper uppercase tracking-wider mb-2">Objetivo Principal / Lesión a tratar</label>
+                    <textarea id="eval-notes" rows="3" placeholder="Cuéntanos brevemente tus metas o molestias físicas..." class="w-full px-4 py-3 rounded-xl bg-abyss border border-white/15 text-whisper placeholder-fog/50 focus:border-solar focus:outline-none transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-solar text-abyss font-syne font-bold text-base shadow-xl shadow-solar/20 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Confirmar Reserva vía WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CARRITO LATERAL (DRAWER) -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-abyss border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-solar" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <h3 class="font-syne font-bold text-xl text-whisper">Tu Carrito Kinetic</h3>
+            </div>
+            <button id="cart-close" class="p-2 text-whisper hover:text-solar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Items dinámicos -->
+            <div class="text-center text-fog py-12" id="cart-empty-state">
+                <p class="font-jakarta text-sm">Tu carrito está vacío.</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-white/10 bg-gloom/50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-jakarta text-sm text-fog">Total General:</span>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-syne font-bold text-whisper text-lg">S/.</span>
+                    <span id="cart-total-price" class="font-syne font-extrabold text-2xl text-solar">0</span>
+                </div>
+            </div>
+            <button id="cart-whatsapp-checkout" class="w-full py-4 rounded-xl bg-solar text-abyss font-syne font-bold text-base shadow-lg shadow-solar/20 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                Enviar Pedido a WhatsApp
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10 px-4 sm:px-8 bg-abyss text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-solar/10 border border-solar/40 flex items-center justify-center text-solar font-syne font-extrabold text-sm">
+                    K
+                </div>
+                <span class="font-syne font-extrabold text-whisper tracking-wider">KINETIC LAB</span>
+            </div>
+            <p class="font-jakarta text-xs text-fog">Av. Conquistadores 450, San Isidro, Lima - Perú. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-4 text-xs font-dm text-solar">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:underline">Instagram</a>
+                <a href="https://whatsapp.com" target="_blank" rel="noopener" class="hover:underline">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de lógica modular -->
+    <script src="app.js"></script>
+</body>
+</html>
