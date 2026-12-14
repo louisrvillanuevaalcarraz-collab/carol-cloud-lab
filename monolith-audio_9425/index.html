@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH AUDIO | Estudio de Sonido Hi-Fi y Acústica Artesanal | Miraflores, Lima</title>
+    <meta name="description" content="Estudio de sonido de alta fidelidad, parlantes artesanales y diseño acústico de precisión en Miraflores, Lima. Experiencias sonoras únicas y configurador de sistemas Hi-Fi.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nocturne: '#0B0F19',
+                        cream: '#FAF8F5',
+                        glass: 'rgba(255, 255, 255, 0.07)',
+                        metal: '#1E1E1E',
+                        carmine: '#E5383B',
+                        carmineHover: '#C12D30',
+                        gold: '#FFB400',
+                        slateGray: '#A6A9B2'
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        sans: ['DM Sans', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0B0F19] text-[#FAF8F5] font-sans antialiased overflow-x-hidden selection:bg-[#E5383B] selection:text-white">
+
+    <!-- NAVBAR FLOTANTE -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#0B0F19]/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#E5383B] to-[#1E1E1E] flex items-center justify-center border border-white/20 shadow-lg group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-syne font-extrabold text-xl tracking-wider text-white">MONOLITH</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#A6A9B2]">Audio Lab • Miraflores</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#A6A9B2]">
+                <a href="#hero" class="hover:text-white transition-colors">Estudio</a>
+                <a href="#configurador" class="hover:text-white transition-colors">Configurador</a>
+                <a href="#catalogo" class="hover:text-white transition-colors">Catálogo Hi-Fi</a>
+                <a href="#sesiones" class="hover:text-white transition-colors">Sesiones Privadas</a>
+            </nav>
+
+            <!-- Acciones Header -->
+            <div class="flex items-center gap-4">
+                <!-- Botón Carrito -->
+                <button id="cart-toggle-btn" aria-label="Abrir carrito" class="relative p-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-[#E5383B] text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+
+                <!-- CTA WhatsApp Header -->
+                <a href="https://wa.me/51999999999?text=Hola%20Monolith%20Audio,%20deseo%20asesoría%20sobre%20sus%20sistemas%20hi-fi." target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 bg-[#E5383B] hover:bg-[#C12D30] text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-lg hover:shadow-[#E5383B]/20">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú de navegación" class="md:hidden p-2 text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0B0F19] border-b border-white/10 px-6 py-4 flex flex-col gap-4">
+            <a href="#hero" class="mobile-link text-[#A6A9B2] hover:text-white">Estudio</a>
+            <a href="#configurador" class="mobile-link text-[#A6A9B2] hover:text-white">Configurador</a>
+            <a href="#catalogo" class="mobile-link text-[#A6A9B2] hover:text-white">Catálogo Hi-Fi</a>
+            <a href="#sesiones" class="mobile-link text-[#A6A9B2] hover:text-white">Sesiones Privadas</a>
+            <a href="https://wa.me/51999999999?text=Hola%20Monolith%20Audio" target="_blank" rel="noopener noreferrer" class="bg-[#E5383B] text-white text-center py-2.5 rounded-full font-semibold">Contactar por WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- HERO EDITORIAL ASIMÉTRICO (Bento Grid) -->
+    <section id="hero" class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            <!-- Columna Izquierda: Titulares Gigantes (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 w-fit">
+                    <span class="w-2 h-2 rounded-full bg-[#E5383B] animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest text-[#A6A9B2]">Acústica de Precisión • Hecho en Lima</span>
+                </div>
+                
+                <h1 class="font-syne font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05]">
+                    LA RESONANCIA <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#A6A9B2] to-[#E5383B]">PERFECTA.</span>
+                </h1>
+                
+                <p class="text-[#A6A9B2] text-lg sm:text-xl max-w-xl font-normal leading-relaxed">
+                    Diseñamos y fabricamos parlantes artesanales y sistemas de alta fidelidad. Cada pieza es una obra de arte acústica calibrada para transformar tu espacio en una sala de conciertos en Miraflores.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#configurador" class="bg-[#E5383B] hover:bg-[#C12D30] text-white px-8 py-4 rounded-full font-semibold transition-all shadow-xl shadow-[#E5383B]/20 flex items-center gap-3">
+                        <span>Configura tu Sonido</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <a href="#sesiones" class="border border-white/20 hover:bg-white/5 text-white px-8 py-4 rounded-full font-semibold transition-all">
+                        Reserva Sesión de Escucha
+                    </a>
+                </div>
+
+                <!-- Métricas rápidas estilo Bento -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 mt-6">
+                    <div>
+                        <div class="font-syne font-bold text-3xl text-white">38Hz</div>
+                        <div class="text-xs text-[#A6A9B2] tracking-wider uppercase">Graves Profundos</div>
+                    </div>
+                    <div>
+                        <div class="font-syne font-bold text-3xl text-white">99.8%</div>
+                        <div class="text-xs text-[#A6A9B2] tracking-wider uppercase">Pureza de Onda</div>
+                    </div>
+                    <div>
+                        <div class="font-syne font-bold text-3xl text-white">100%</div>
+                        <div class="text-xs text-[#A6A9B2] tracking-wider uppercase">Madera Nativa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Ilustración SVG Detallada y Bento Card (5 cols) -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl p-8 bg-[#1E1E1E]/80 border border-white/12 shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-xl overflow-hidden group">
+                    <!-- Glow decorativo -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#E5383B]/20 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#FFB400]">Modelo Insignia v2.4</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[11px] text-white border border-white/10">Edición Limitada</span>
+                    </div>
+
+                    <!-- Ilustración SVG Detallada del Monitor de Estudio -->
+                    <div class="w-full flex justify-center py-6">
+                        <svg class="w-full max-w-[280px] h-auto drop-shadow-2xl transition-transform duration-500 group-hover:scale-105" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gabinete de madera -->
+                            <rect x="25" y="20" width="250" height="360" rx="20" fill="url(#wood-grad)" stroke="#2D231E" stroke-width="4"/>
+                            <rect x="35" y="30" width="230" height="340" rx="14" fill="#0E0B0A" stroke="#1A1513" stroke-width="2"/>
+                            
+                            <!-- Panel frontal metálico (baffling) -->
+                            <rect x="50" y="45" width="200" height="310" rx="10" fill="url(#metal-grad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                            
+                            <!-- Tweeter (Agudos) -->
+                            <circle cx="150" cy="110" r="35" fill="#111" stroke="#333" stroke-width="3"/>
+                            <circle cx="150" cy="110" r="28" fill="url(#tweeter-cone)"/>
+                            <circle cx="150" cy="110" r="10" fill="#E5383B" opacity="0.8"/>
+                            
+                            <!-- Woofer (Graves/Medios) -->
+                            <circle cx="150" cy="240" r="65" fill="#111" stroke="#333" stroke-width="4"/>
+                            <circle cx="150" cy="240" r="55" fill="url(#woofer-cone)"/>
+                            <circle cx="150" cy="240" r="25" fill="#0B0F19" stroke="#E5383B" stroke-width="2"/>
+                            <circle cx="150" cy="240" r="8" fill="#FFB400"/>
+                            
+                            <!-- Puerto de reflejo de graves -->
+                            <rect x="130" y="325" width="40" height="12" rx="6" fill="#050505" stroke="#222" stroke-width="2"/>
+                            
+                            <!-- Placa de Marca Monolith -->
+                            <rect x="110" y="60" width="80" height="10" rx="3" fill="#1E1E1E" stroke="#333"/>
+                            <circle cx="115" cy="65" r="2" fill="#E5383B"/>
+                            <circle cx="123" cy="65" r="2" fill="#FAF8F5"/>
+                            
+                            <!-- Definición de Gradientes -->
+                            <defs>
+                                <linearGradient id="wood-grad" x1="25" y1="20" x2="275" y2="380" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#4A2E1B"/>
+                                    <stop offset="50%" stop-color="#2D1A0E"/>
+                                    <stop offset="100%" stop-color="#1A0F08"/>
+                                </linearGradient>
+                                <linearGradient id="metal-grad" x1="50" y1="45" x2="250" y2="355" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#222733"/>
+                                    <stop offset="50%" stop-color="#141721"/>
+                                    <stop offset="100%" stop-color="#0B0F19"/>
+                                </linearGradient>
+                                <radialGradient id="tweeter-cone" cx="150" cy="110" r="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#333"/>
+                                    <stop offset="70%" stop-color="#151515"/>
+                                    <stop offset="100%" stop-color="#000"/>
+                                </radialGradient>
+                                <radialGradient id="woofer-cone" cx="150" cy="240" r="55" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#2A2A2A"/>
+                                    <stop offset="60%" stop-color="#151515"/>
+                                    <stop offset="100%" stop-color="#080808"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-[#A6A9B2]">Precio Base Referencial</span>
+                            <div class="font-syne font-bold text-xl text-white">S/. 3,850</div>
+                        </div>
+                        <a href="#configurador" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors">
+                            Personalizar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONFIGURADOR ACÚSTICO INTERACTIVO EN TIEMPO REAL -->
+    <section id="configurador" class="py-24 px-6 bg-[#141824] border-y border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-[#E5383B]">Simulador Acústico v3.0</span>
+                <h2 class="font-syne font-extrabold text-4xl sm:text-5xl mt-3 tracking-tight">CONFIGURA TU SISTEMA</h2>
+                <p class="text-[#A6A9B2] mt-4 text-base sm:text-lg">Selecciona componentes, acabados y potencia. El cálculo en soles (S/.) se actualiza instantáneamente para tu sala.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Panel de Opciones (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col gap-8">
+                    
+                    <!-- 1. Modelo de Parlante -->
+                    <div class="bg-[#1E1E1E]/60 p-6 rounded-3xl border border-white/10">
+                        <h3 class="font-syne font-bold text-xl mb-4 flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-[#E5383B] text-white flex items-center justify-center text-xs">1</span>
+                            Modelo de Parlante
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="speaker-models">
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between active-option" data-price="3850" data-name="Monolith M1 Studio Monitor">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="font-syne font-bold text-white">M1 Studio Monitor</span>
+                                    <input type="radio" name="speaker" value="3850" checked class="accent-[#E5383B]">
+                                </div>
+                                <p class="text-xs text-[#A6A9B2]">Monitores activos de campo cercano. Ideal para estudios y salas compactas.</p>
+                                <span class="mt-4 font-syne font-bold text-[#FFB400]">S/. 3,850</span>
+                            </label>
+
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between" data-price="6900" data-name="Titan Tower Hi-Fi Floorstander">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="font-syne font-bold text-white">Titan Tower Hi-Fi</span>
+                                    <input type="radio" name="speaker" value="6900" class="accent-[#E5383B]">
+                                </div>
+                                <p class="text-xs text-[#A6A9B2]">Torres acústicas de 3 vías. Escenario sonoro masivo y graves profundos.</p>
+                                <span class="mt-4 font-syne font-bold text-[#FFB400]">S/. 6,900</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Acabado de Madera / Metal -->
+                    <div class="bg-[#1E1E1E]/60 p-6 rounded-3xl border border-white/10">
+                        <h3 class="font-syne font-bold text-xl mb-4 flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-[#E5383B] text-white flex items-center justify-center text-xs">2</span>
+                            Acabado Artesanal
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="wood-finishes">
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between active-option" data-price="0" data-name="Roble Andino Natural">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-syne font-bold text-sm text-white">Roble Andino</span>
+                                    <input type="radio" name="finish" value="0" checked class="accent-[#E5383B]">
+                                </div>
+                                <span class="text-xs text-[#A6A9B2]">Veta natural cálida</span>
+                                <span class="mt-3 font-syne font-bold text-xs text-white">Incluido</span>
+                            </label>
+
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between" data-price="450" data-name="Nogal Negro Oscuro">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-syne font-bold text-sm text-white">Nogal Oscuro</span>
+                                    <input type="radio" name="finish" value="450" class="accent-[#E5383B]">
+                                </div>
+                                <span class="text-xs text-[#A6A9B2]">Elegancia profunda</span>
+                                <span class="mt-3 font-syne font-bold text-xs text-[#FFB400]">+ S/. 450</span>
+                            </label>
+
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between" data-price="680" data-name="Aluminio Cepillado Grafito">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-syne font-bold text-sm text-white">Aluminio Grafito</span>
+                                    <input type="radio" name="finish" value="680" class="accent-[#E5383B]">
+                                </div>
+                                <span class="text-xs text-[#A6A9B2]">Industrial minimalista</span>
+                                <span class="mt-3 font-syne font-bold text-xs text-[#FFB400]">+ S/. 680</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Potencia y Amplificación -->
+                    <div class="bg-[#1E1E1E]/60 p-6 rounded-3xl border border-white/10">
+                        <h3 class="font-syne font-bold text-xl mb-4 flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-[#E5383B] text-white flex items-center justify-center text-xs">3</span>
+                            Módulo de Amplificación
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="amp-options">
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between active-option" data-price="0" data-name="Amplificador Clase AB Integrado (120W)">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="font-syne font-bold text-white">Clase AB (120W)</span>
+                                    <input type="radio" name="amp" value="0" checked class="accent-[#E5383B]">
+                                </div>
+                                <p class="text-xs text-[#A6A9B2]">Sonido analógico cálido, respuesta transitoria ultra rápida.</p>
+                                <span class="mt-4 font-syne font-bold text-xs text-white">Incluido</span>
+                            </label>
+
+                            <label class="config-option cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#E5383B] transition-all flex flex-col justify-between" data-price="1200" data-name="Monolith Tube Hybrid Amp con DAC 32-bit">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="font-syne font-bold text-white">Tube Hybrid + DAC 32-bit</span>
+                                    <input type="radio" name="amp" value="1200" class="accent-[#E5383B]">
+                                </div>
+                                <p class="text-xs text-[#A6A9B2]">Válvulas真空管 rusas NOS con etapa digital de alta resolución.</p>
+                                <span class="mt-4 font-syne font-bold text-xs text-[#FFB400]">+ S/. 1,200</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Tamaño de Sala -->
+                    <div class="bg-[#1E1E1E]/60 p-6 rounded-3xl border border-white/10">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-syne font-bold text-xl flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-full bg-[#E5383B] text-white flex items-center justify-center text-xs">4</span>
+                                Tamaño de Sala (Calibración DSP)
+                            </h3>
+                            <span id="room-size-display" class="font-syne font-bold text-white text-lg">25 m²</span>
+                        </div>
+                        <input type="range" id="room-size-slider" min="10" max="80" value="25" class="w-full accent-[#E5383B] cursor-pointer bg-white/10 h-2 rounded-lg">
+                        <div class="flex justify-between text-xs text-[#A6A9B2] mt-2">
+                            <span>10 m² (Estudio íntimo)</span>
+                            <span>45 m² (Sala de estar)</span>
+                            <span>80 m² (Auditorio / Loft)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Panel de Resumen Flotante en Vivo (5 cols) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="bg-gradient-to-b from-[#1E1E1E] to-[#0E121D] p-8 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-[#E5383B]/10 rounded-full blur-2xl pointer-events-none"></div>
+                        
+                        <h3 class="font-syne font-bold text-2xl mb-6 pb-4 border-b border-white/10 flex items-center justify-between">
+                            <span>Resumen de Configuración</span>
+                            <span class="text-xs uppercase tracking-widest text-[#FFB400] font-mono">Personalizado</span>
+                        </h3>
+
+                        <ul class="space-y-4 text-sm mb-8" id="config-summary-list">
+                            <li class="flex justify-between">
+                                <span class="text-[#A6A9B2]">Modelo:</span>
+                                <span id="summary-model" class="font-medium text-white text-right">Monolith M1 Studio Monitor</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="text-[#A6A9B2]">Acabado:</span>
+                                <span id="summary-finish" class="font-medium text-white text-right">Roble Andino Natural</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="text-[#A6A9B2]">Amplificación:</span>
+                                <span id="summary-amp" class="font-medium text-white text-right">Clase AB Integrado (120W)</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="text-[#A6A9B2]">Calibración Sala:</span>
+                                <span id="summary-room" class="font-medium text-white text-right">25 m² (DSP Activado)</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10 mb-8 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-[#A6A9B2]">Inversión Total</span>
+                                <div class="font-syne font-extrabold text-3xl sm:text-4xl text-white mt-1" id="config-total-price">S/. 3,850</div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-[#FFB400] block">Incluye IGV</span>
+                                <span class="text-[10px] text-[#A6A9B2]">Garantía 5 años</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-order-config" class="w-full bg-[#E5383B] hover:bg-[#C12D30] text-white py-4 rounded-2xl font-bold transition-all shadow-xl shadow-[#E5383B]/30 flex items-center justify-center gap-3">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                            <span>Solicitar Configuración por WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRABLE POR LÍNEA -->
+    <section id="catalogo" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-[#E5383B]">Colección Hi-Fi 2025</span>
+                <h2 class="font-syne font-extrabold text-4xl sm:text-5xl mt-3 tracking-tight">CATÁLOGO ARTESANAL</h2>
+            </div>
+            
+            <!-- Filtros de Categoría -->
+            <div class="flex flex-wrap gap-2" id="catalog-filters">
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-[#E5383B] text-white transition-all shadow-md" data-filter="all">Todos</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-[#A6A9B2] hover:text-white transition-all" data-filter="monitores">Monitores</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-[#A6A9B2] hover:text-white transition-all" data-filter="amplificadores">Amplificadores</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-[#A6A9B2] hover:text-white transition-all" data-filter="acustica">Acústica</button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-[#A6A9B2] hover:text-white transition-all" data-filter="vinilos">Vinilos & Accesorios</button>
+            </div>
+        </div>
+
+        <!-- Grid de Productos (Bento Asimétrico) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+            
+            <!-- Producto 1 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="monitores" data-id="1" data-name="Monolith M1 Studio Monitor" data-price="3850">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Monitores</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Activo</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="4" y="2" width="16" height="20" rx="3"></rect>
+                            <circle cx="12" cy="8" r="3"></circle>
+                            <circle cx="12" cy="16" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Monolith M1 Studio Monitor</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Monitores de campo cercano con respuesta plana de 40Hz a 20kHz. Gabinete en Roble Andino.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 3,850</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="amplificadores" data-id="2" data-name="Valved Reference Amp V-100" data-price="5200">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Amplificadores</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Valvular</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            <circle cx="7" cy="12" r="2"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <circle cx="17" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Valved Reference Amp V-100</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Amplificador integrado híbrido con tubos rusos 6SN7 y transformadores toroidales de alta pureza.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 5,200</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="acustica" data-id="3" data-name="Diffusor Panel 2D QRD" data-price="1450">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Acústica</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Difusor</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Diffusor Panel 2D QRD</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Panel difusor cuadrático de raíces múltiples en madera de cedro para control de reflexiones.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 1,450</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="vinilos" data-id="4" data-name="Monolith Turntable MK-II" data-price="4800">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Vinilos</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Giradiscos</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 12l6-6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Monolith Turntable MK-II</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Giradiscos con tracción por correa, brazo de fibra de carbono y cápsula ortofon de alta gama.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 4,800</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="monitores" data-id="5" data-name="Titan Tower Hi-Fi Floorstander" data-price="6900">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Monitores</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Torre 3 Vías</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                            <circle cx="12" cy="6" r="1.5"></circle>
+                            <circle cx="12" cy="11" r="2.5"></circle>
+                            <circle cx="12" cy="17" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Titan Tower Hi-Fi Floorstander</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Torres acústicas de 3 vías con transductores de última generación y crossovers de grado audiófilo.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 6,900</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="product-card bg-[#1E1E1E]/80 border border-white/12 rounded-3xl p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.6)] group hover:border-[#E5383B]/50 transition-all" data-category="acustica" data-id="6" data-name="Bass Trap Master Cylinder" data-price="980">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-widest font-mono text-[#FFB400]">Acústica</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-[#A6A9B2] border border-white/10">Trampa de Graves</span>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-br from-[#141824] to-[#0B0F19] mb-6 flex items-center justify-center border border-white/5 relative overflow-hidden group-hover:scale-[1.02] transition-transform">
+                        <div class="absolute inset-0 bg-[#E5383B]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <svg class="w-24 h-24 text-[#A6A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                            <path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-syne font-bold text-xl text-white group-hover:text-[#E5383B] transition-colors">Bass Trap Master Cylinder</h3>
+                    <p class="text-xs text-[#A6A9B2] mt-2">Trampa cilíndrica de alta densidad revestida en lino acústico para absorción modal en esquinas.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <span class="font-syne font-bold text-2xl text-white">S/. 980</span>
+                    <button class="add-to-cart bg-white/10 hover:bg-[#E5383B] text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE SESIONES DE ESCUCHA PRIVADA -->
+    <section id="sesiones" class="py-24 px-6 bg-[#141824] border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Sala de Escucha (5 cols) -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-[#E5383B]">Experiencia Inmersiva</span>
+                    <h2 class="font-syne font-extrabold text-4xl sm:text-5xl mt-3 tracking-tight">SALA DE ESCUCHA PRIVADA</h2>
+                    <p class="text-[#A6A9B2] mt-4 text-base sm:text-lg leading-relaxed">
+                        Visita nuestro estudio acústicamente tratado en Miraflores. Disfruta de una sesión de escucha privada de 45 minutos con tus vinilos favoritos o nuestra selección audiófila de referencia.
+                    </p>
+                    
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-[#E5383B]/20 text-[#E5383B] flex items-center justify-center font-bold">📍</div>
+                            <div>
+                                <h4 class="font-syne font-bold text-white">Ubicación</h4>
+                                <p class="text-xs text-[#A6A9B2]">Av. La Mar 850, Miraflores, Lima</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFB400]/20 text-[#FFB400] flex items-center justify-center font-bold">🎧</div>
+                            <div>
+                                <h4 class="font-syne font-bold text-white">Equipo en Demostración</h4>
+                                <p class="text-xs text-[#A6A9B2]">Titan Towers + Tube Hybrid Amp + Turntable MK-II</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Reserva (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-[#1E1E1E] p-8 sm:p-10 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-[#E5383B]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <h3 class="font-syne font-bold text-2xl mb-6 text-white">Reserva tu Horario</h3>
+                        
+                        <form id="booking-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-[#A6A9B2] mb-2 font-mono">Nombre Completo</label>
+                                    <input type="text" id="book-name" required placeholder="Ej. Sebastián Valdés" class="w-full bg-[#141824] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#E5383B] transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-[#A6A9B2] mb-2 font-mono">Teléfono / WhatsApp</label>
+                                    <input type="tel" id="book-phone" required placeholder="Ej. +51 987 654 321" class="w-full bg-[#141824] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#E5383B] transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-[#A6A9B2] mb-2 font-mono">Fecha de Sesión</label>
+                                    <input type="date" id="book-date" required class="w-full bg-[#141824] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#E5383B] transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-[#A6A9B2] mb-2 font-mono">Horario Disponible</label>
+                                    <select id="book-time" required class="w-full bg-[#141824] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#E5383B] transition-colors">
+                                        <option value="" disabled selected>Selecciona un horario</option>
+                                        <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                        <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                                        <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                                        <option value="06:00 PM - 07:00 PM">06:00 PM - 07:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-[#A6A9B2] mb-2 font-mono">Género Musical de Preferencia</label>
+                                <select id="book-genre" class="w-full bg-[#141824] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#E5383B] transition-colors">
+                                    <option value="Jazz & Blues">Jazz & Blues</option>
+                                    <option value="Rock Clásico & Prog">Rock Clásico & Prog</option>
+                                    <option value="Música Clásica / Orquestal">Música Clásica / Orquestal</option>
+                                    <option value="Electronica / Ambient">Electrónica / Ambient</option>
+                                    <option value="Nuestra Selección Audiófila">Nuestra Selección Audiófila</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full bg-[#E5383B] hover:bg-[#C12D30] text-white py-4 rounded-2xl font-bold transition-all shadow-xl shadow-[#E5383B]/30 flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                                <span>Confirmar Reserva por WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO LATERAL (SIDEBAR) -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity pointer-events-none"></div>
+        
+        <!-- Drawer -->
+        <div id="cart-drawer" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#0B0F19] border-l border-white/10 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 pointer-events-auto shadow-2xl">
+            
+            <!-- Header Cart -->
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-6 h-6 text-[#E5383B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <h3 class="font-syne font-bold text-xl text-white">Tu Carrito Hi-Fi</h3>
+                    </div>
+                    <button id="cart-close-btn" aria-label="Cerrar carrito" class="p-2 text-[#A6A9B2] hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Lista de Ítems -->
+                <div id="cart-items-container" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto pr-2">
+                    <!-- Dinámico por JS -->
+                    <div class="text-center py-12 text-[#A6A9B2] text-sm" id="cart-empty-msg">
+                        Tu carrito está vacío. Explora nuestro catálogo o configurador.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Cart -->
+            <div class="pt-4 border-t border-white/10">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[#A6A9B2] text-sm">Subtotal</span>
+                    <span id="cart-total-price" class="font-syne font-bold text-2xl text-white">S/. 0</span>
+                </div>
+                <button id="cart-whatsapp-btn" class="w-full bg-[#E5383B] hover:bg-[#C12D30] text-white py-4 rounded-2xl font-bold transition-all shadow-xl shadow-[#E5383B]/30 flex items-center justify-center gap-3 opacity-50 cursor-not-allowed" disabled>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    <span>Generar Pedido por WhatsApp</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#070911] border-t border-white/10 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-[#E5383B] flex items-center justify-center text-white font-bold">M</div>
+                    <span class="font-syne font-extrabold text-lg text-white">MONOLITH AUDIO</span>
+                </div>
+                <p class="text-xs text-[#A6A9B2] leading-relaxed">
+                    Estudio de sonido Hi-Fi y diseño acústico artesanal en Miraflores, Lima. Creando experiencias sonoras que trascienden el tiempo.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-syne font-bold text-white text-sm mb-4 uppercase tracking-wider">Navegación</h4>
+                <ul class="space-y-2 text-xs text-[#A6A9B2]">
+                    <li><a href="#hero" class="hover:text-white transition-colors">Estudio e Historia</a></li>
+                    <li><a href="#configurador" class="hover:text-white transition-colors">Configurador Acústico</a></li>
+                    <li><a href="#catalogo" class="hover:text-white transition-colors">Catálogo Audiófilo</a></li>
+                    <li><a href="#sesiones" class="hover:text-white transition-colors">Sesiones de Escucha</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-syne font-bold text-white text-sm mb-4 uppercase tracking-wider">Ubicación & Contacto</h4>
+                <ul class="space-y-2 text-xs text-[#A6A9B2]">
+                    <li>Av. La Mar 850, Miraflores, Lima</li>
+                    <li>WhatsApp: +51 999 999 999</li>
+                    <li>contacto@monolithaudio.pe</li>
+                    <li>Lun - Sáb: 10:00 AM - 7:00 PM</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-syne font-bold text-white text-sm mb-4 uppercase tracking-wider">Boletín Audiófilo</h4>
+                <p class="text-xs text-[#A6A9B2] mb-4">Recibe lanzamientos de ediciones limitadas y eventos de escucha privada.</p>
+                <form onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte al boletín de Monolith Audio!');" class="flex gap-2">
+                    <input type="email" placeholder="Tu correo electrónico" required class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white flex-1 focus:outline-none focus:border-[#E5383B]">
+                    <button type="submit" class="bg-[#E5383B] hover:bg-[#C12D30] text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors">Unirme</button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-[#A6A9B2]">
+            <p>&copy; 2025 Monolith Audio Lab. Todos los derechos reservados.</p>
+            <p class="mt-4 sm:mt-0">Diseño acústico nivel Awwwards • Hecho en Perú</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
