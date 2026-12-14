@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería San Isidro – Cortes, Precios y Reserva por WhatsApp</title>
+  <meta name="description" content="Descubre los mejores cortes de cabello en San Isidro. Precios claros y reserva tu cita al instante por WhatsApp." />
+  <meta name="theme-color" content="#1F2937" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1F2937',
+            accent: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Barbershop",
+    "name": "Barbería San Isidro",
+    "image": "https://example.com/placeholder.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. San Isidro 123",
+      "addressLocality": "San Isidro",
+      "addressRegion": "Lima",
+      "postalCode": "15073",
+      "addressCountry": "PE"
+    },
+    "telephone": "+511234567",
+    "url": "https://barberiasanisidro.example.com",
+    "priceRange": "$$",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "20:00"
+    }]
+  }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-primary text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-semibold">Barbería San Isidro</h1>
+      <p class="mt-2 text-lg">Cortes modernos, estilo clásico y atención personalizada.</p>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10">
+    <section class="mb-12">
+      <h2 class="text-3xl font-semibold text-center mb-6">Nuestro Catálogo</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Corte Clásico</h3>
+          <p class="flex-1 mb-4 text-gray-600">Un corte tradicional, limpio y elegante.</p>
+          <span class="text-primary font-bold text-lg">S/ 25.00</span>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Corte Moderno</h3>
+          <p class="flex-1 mb-4 text-gray-600">Tendencias actuales con textura y forma.</p>
+          <span class="text-primary font-bold text-lg">S/ 30.00</span>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Corte con Degradado</h3>
+          <p class="flex-1 mb-4 text-gray-600">Degradado suave de corto a largo.</p>
+          <span class="text-primary font-bold text-lg">S/ 35.00</span>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Afeitado Clásico</h3>
+          <p class="flex-1 mb-4 text-gray-600">Afeitado a navaja con toalla caliente.</p>
+          <span class="text-primary font-bold text-lg">S/ 20.00</span>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Corte + Afeitado</h3>
+          <p class="flex-1 mb-4 text-gray-600">Combo completo para un look impecable.</p>
+          <span class="text-primary font-bold text-lg">S/ 45.00</span>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+          <h3 class="text-xl font-medium mb-2">Corte Infantil</h3>
+          <p class="flex-1 mb-4 text-gray-600">Corte amigable y rápido para los más pequeños.</p>
+          <span class="text-primary font-bold text-lg">S/ 15.00</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="text-center">
+      <h2 class="text-3xl font-semibold mb-4">Reserva tu Cita</h2>
+      <p class="mb-6 text-gray-700">Haz clic en el botón y envíanos un mensaje por WhatsApp.</p>
+      <button id="whatsappBtn" class="bg-accent hover:bg-accent-dark text-white font-medium py-3 px-6 rounded-full shadow-lg transition-colors duration-300">
+        Reservar por WhatsApp
+      </button>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2024 Barbería San Isidro. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
