@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', () => {\n  const waBtn = document.querySelector('.whatsapp-btn');\n  if (waBtn) {\n    waBtn.addEventListener('click', () => {\n      console.log('Usuario dirige a WhatsApp para hacer pedido');\n    });\n  }\n});
