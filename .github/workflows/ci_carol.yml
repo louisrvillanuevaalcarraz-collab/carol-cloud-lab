@@ -36,11 +36,13 @@ jobs:
       - name: Despertar nodo Wait de n8n
         if: always()
         run: |
-          RESUME_FILE=$(git diff-tree --no-commit-id --name-only -r HEAD | grep "\.n8n_resume_url" | head -n 1)
+          RESUME_FILE=$(find . -name ".n8n_resume_url" -printf "%T@ %p\n" | sort -n | tail -1 | cut -d' ' -f2-)
+          echo "Archivo encontrado: $RESUME_FILE"
           if [ -n "$RESUME_FILE" ] && [ -f "$RESUME_FILE" ]; then
             RESUME_URL=$(cat "$RESUME_FILE")
+            echo "Llamando a: $RESUME_URL"
             STATUS="${{ steps.test_step.outcome }}"
-            curl -s -X POST "$RESUME_URL" \
+            curl -v -X POST "$RESUME_URL" \
               -H "Content-Type: application/json" \
               -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa dependencias o sintaxis.\"}"
           fi
