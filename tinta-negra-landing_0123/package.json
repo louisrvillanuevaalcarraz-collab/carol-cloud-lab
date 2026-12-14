@@ -1,0 +1,9 @@
+{
+  "name": "tinta-negra-landing",
+  "version": "1.0.0",
+  "description": "Landing page para estudio de tatuajes Tinta Negra",
+  "scripts": {
+    "build": "node -e \"console.log('Build completed')\""
+  },
+  "private": true
+}
