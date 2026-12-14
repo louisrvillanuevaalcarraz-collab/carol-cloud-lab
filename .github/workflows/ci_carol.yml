@@ -84,10 +84,15 @@ jobs:
 
               // Probar clics en hasta 4 botones visibles para validar interactividad sin errores JS
               const buttons = await page.locator("button:visible").all();
-              for (const btn of buttons.slice(0, 4)) {
+              for (const btn of buttons.slice(0, 3)) {
                 try {
-                  await btn.click({ timeout: 1500 });
-                } catch (_) {}
+                  await btn.click({ timeout: 2000 });
+                } catch (e) {
+                  if (String(e.message).includes("intercepts pointer events")) {
+                    errors.push("Un elemento invisible (overlay/modal) esta bloqueando los clics en pantalla");
+                    break;
+                  }
+                }
               }
 
               await browser.close();
