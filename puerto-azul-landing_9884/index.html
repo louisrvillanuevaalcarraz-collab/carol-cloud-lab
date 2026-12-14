@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puerto Azul – Cevichería en Chorrillos</title>
+  <meta name="description" content="Descubre la mejor carta de platos marinos en Puerto Azul, Chorrillos. Reserva tu mesa por WhatsApp y usa nuestra calculadora de pedido grupal." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Puerto Azul – Cevichería en Chorrillos" />
+  <meta property="og:description" content="Disfruta de ceviche, tiraditos y más. Reserva ya por WhatsApp." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:url" content="https://puertoazul.example.com" />
+  <meta property="og:image" content="https://puertoazul.example.com/og-image.jpg" />
+  <!-- Tailwind CDN (Mobile‑First) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#006994",   // azul marino
+            accent: "#FFB400",    // amarillo dorado
+            neutral: "#FFFFFF",
+            dark: "#212121"
+          },
+          fontFamily: {
+            sans: ["Poppins", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Puerto Azul",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Chorrillos 1234",
+      "addressLocality": "Chorrillos",
+      "addressRegion": "Lima",
+      "postalCode": "15038",
+      "addressCountry": "PE"
+    },
+    "telephone": "+51 1 234 5678",
+    "servesCuisine": ["Peruvian", "Seafood"],
+    "url": "https://puertoazul.example.com",
+    "priceRange": "$$",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "12:00",
+      "closes": "23:00"
+    }]
+  }
+  </script>
+</head>
+<body class="font-sans text-dark bg-neutral">
+  <header class="bg-primary text-neutral py-6 text-center">
+    <h1 class="text-4xl font-bold">Puerto Azul</h1>
+    <p class="text-lg mt-2">Cevichería &amp; Mariscos en Chorrillos</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4">
+    <!-- Carta -->
+    <section id="carta" class="my-8">
+      <h2 class="text-2xl font-semibold text-primary mb-4">Carta de Platos Marinos</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-medium text-accent">Ceviche Clásico</h3>
+          <p class="mt-2 text-sm">Pescado fresco, limón, ají limo, cebolla morada y cilantro.</p>
+          <p class="mt-2 font-bold">S/. 35.00</p>
+        </article>
+        <article class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-medium text-accent">Tiradito de Pulpo</h3>
+          <p class="mt-2 text-sm">Pulpo a la talla, salsa de maracuyá y ají amarillo.</p>
+          <p class="mt-2 font-bold">S/. 42.00</p>
+        </article>
+        <article class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-medium text-accent">Arroz con Mariscos</h3>
+          <p class="mt-2 text-sm">Arroz jazmín, camarón, calamar, mejillón y pescado.</p>
+          <p class="mt-2 font-bold">S/. 55.00</p>
+        </article>
+        <article class="border rounded-lg p-4 hover:shadow-lg transition-shadow">
+          <h3 class="text-xl font-medium text-accent">Chupe de Jaiba</h3>
+          <p class="mt-2 text-sm">Sopa cremosa con jaiba, papa, choclo y queso fresco.</p>
+          <p class="mt-2 font-bold">S/. 48.00</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Calculadora de Pedido Grupal -->
+    <section id="calculadora" class="my-12 bg-gray-50 p-6 rounded-lg shadow-inner">
+      <h2 class="text-2xl font-semibold text-primary mb-4">Calculadora de Pedido Grupal</h2>
+      <form id="calcForm" class="grid gap-4 max-w-lg">
+        <label class="block">
+          <span class="text-sm font-medium">Número de personas</span>
+          <input type="number" id="personas" min="1" value="1" class="mt-1 block w-full rounded border-gray-300 focus:border-primary focus:ring-primary" required />
+        </label>
+        <fieldset class="border p-4 rounded">
+          <legend class="text-sm font-medium">Selecciona los platos (puedes elegir varios)</legend>
+          <div class="grid gap-2 mt-2">
+            <label class="inline-flex items-center"><input type="checkbox" class="form-checkbox" data-precio="35" value="Ceviche Clásico" /> Ceviche Clásico (S/. 35)</label>
+            <label class="inline-flex items-center"><input type="checkbox" class="form-checkbox" data-precio="42" value="Tiradito de Pulpo" /> Tiradito de Pulpo (S/. 42)</label>
+            <label class="inline-flex items-center"><input type="checkbox" class="form-checkbox" data-precio="55" value="Arroz con Mariscos" /> Arroz con Mariscos (S/. 55)</label>
+            <label class="inline-flex items-center"><input type="checkbox" class="form-checkbox" data-precio="48" value="Chupe de Jaiba" /> Chupe de Jaiba (S/. 48)</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="bg-accent text-dark font-semibold py-2 px-4 rounded hover:bg-primary hover:text-white transition-colors">Calcular</button>
+        <output id="resultado" class="mt-4 text-lg font-medium"></output>
+      </form>
+    </section>
+
+    <!-- Botón de Reserva por WhatsApp -->
+    <section id="reserva" class="my-8 text-center">
+      <h2 class="text-2xl font-semibold text-primary mb-4">Reserva tu mesa</h2>
+      <a href="https://wa.me/5112345678?text=Hola%20Puerto%20Azul%2C%20me%20gustar%C3%ADa%20reservar%20una%20mesa%20para%20hoy%20por%20favor." target="_blank" class="inline-flex items-center bg-green-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-green-700 transition-colors">
+        <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 .01 5.37.01 12c0 2.12.55 4.14 1.53 5.92L0 24l6.31-1.64c1.71.93 3.66 1.47 5.69 1.47 6.63 0 12-5.37 12-12 0-3.2-1.25-6.1-3.48-8.35zM12 22c-1.84 0-3.6-.48-5.12-1.31l-.37-.21-3.75.98.99-3.66-.23-.39A9.94 9.94 0 012 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10z"/></svg>
+        Reservar por WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-neutral py-4 text-center text-sm">
+    © 2024 Puerto Azul – Chorrillos. Todos los derechos reservados.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
