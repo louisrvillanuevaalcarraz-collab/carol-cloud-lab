@@ -1,0 +1,14 @@
+/* Custom styles for Barbería San Isidro landing */
+@layer utilities {
+  .bg-accent {
+    background-color: #F59E0B;
+  }
+  .bg-accent-dark {
+    background-color: #D97706;
+  }
+}
+
+/* Ensure sufficient contrast for WCAG AA */
+body {
+  line-height: 1.6;
+}
