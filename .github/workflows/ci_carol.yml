@@ -53,9 +53,14 @@ jobs:
               page.on("console", msg => {
                 if (msg.type() === "error") errors.push("Console Error: " + msg.text());
               });
+              page.on("response", res => {
+                if (res.status() >= 400 && res.url().includes("localhost")) {
+                  errors.push("Archivo faltante (404): " + res.url().split("/").pop());
+                }
+              });
 
               await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle", timeout: 25000 });
-              await page.waitForTimeout(1000);
+              await page.waitForTimeout(800);
 
               const checks = await page.evaluate(() => {
                 const issues = [];
@@ -64,35 +69,40 @@ jobs:
                 if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 2) {
                   issues.push("Desbordamiento horizontal en movil (390px)");
                 }
-
-                const brokenImgs = Array.from(document.querySelectorAll("img"))
-                  .filter(img => !img.complete || img.naturalWidth === 0);
-                if (brokenImgs.length > 0) {
-                  issues.push(brokenImgs.length + " imagen(es) rota(s)");
-                }
-
                 if (html.includes("bg-[#") && !html.includes("cdn.tailwindcss.com")) {
-                  issues.push("Falta <script src=\"https://cdn.tailwindcss.com\"></script> en el <head>");
+                  issues.push("Falta <script src=\"https://cdn.tailwindcss.com\"></script> en <head>");
                 }
-
-                if (html.includes("bg-glass") && !html.includes(".bg-glass")) {
-                  issues.push("Clase inexistente bg-glass usada en HTML");
+                const emptyGrids = Array.from(document.querySelectorAll("[id*=\"grid\"], [id*=\"catalog\"], [id*=\"products\"], [id*=\"carta\"]"))
+                  .filter(el => el.children.length === 0);
+                if (emptyGrids.length > 0) {
+                  issues.push("Contenedor dinamico vacio (app.js no renderizo tarjetas)");
                 }
-
                 return issues;
               });
 
-              // Probar clics en hasta 4 botones visibles para validar interactividad sin errores JS
+              // Probar que al hacer clic en botones realmente cambie el DOM o abra popup/WhatsApp
+              let popupOpened = false;
+              page.on("popup", () => { popupOpened = true; });
               const buttons = await page.locator("button:visible").all();
-              for (const btn of buttons.slice(0, 3)) {
+              let interactiveChanges = 0;
+
+              for (const btn of buttons.slice(0, 6)) {
                 try {
-                  await btn.click({ timeout: 2000 });
+                  const before = await page.evaluate(() => document.body.innerHTML.length + "|" + document.body.className);
+                  await btn.click({ timeout: 1500 });
+                  await page.waitForTimeout(200);
+                  const after = await page.evaluate(() => document.body.innerHTML.length + "|" + document.body.className);
+                  if (before !== after || popupOpened) interactiveChanges++;
                 } catch (e) {
                   if (String(e.message).includes("intercepts pointer events")) {
-                    errors.push("Un elemento invisible (overlay/modal) esta bloqueando los clics en pantalla");
+                    errors.push("Overlay o modal invisible esta bloqueando los clics");
                     break;
                   }
                 }
+              }
+
+              if (buttons.length >= 3 && interactiveChanges === 0) {
+                errors.push("Los botones no tienen funcionalidad real en app.js (ninguno cambio la interfaz al hacer clic)");
               }
 
               await browser.close();
