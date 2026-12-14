@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERDE & GRANO | Cafetería de Especialidad y Tostaduría en Barranco</title>
+    <meta name="description" content="Café de especialidad peruano tostado artesanalmente en Barranco, Lima. Suscripciones a medida, métodos filtrados y catas privadas.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0B0F19',
+                        lightBg: '#FAF8F5',
+                        primary: '#E67E22',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        syne: ['Syne', 'sans-serif'],
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        dmsans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-darkBg text-lightBg font-jakarta antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+
+    <!-- NAVBAR FLOTANTE -->
+    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#0B0F19]/70 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-amber-700 flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-lightBg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-playfair font-black text-lg tracking-wider text-lightBg">VERDE & GRANO</span>
+                    <span class="font-dmsans text-[10px] tracking-widest text-primary uppercase">Barranco · Lima</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-jakarta text-sm font-semibold">
+                <a href="#origenes" class="hover:text-primary transition-colors">Orígenes</a>
+                <a href="#suscripcion" class="hover:text-primary transition-colors">Suscripción</a>
+                <a href="#carta" class="hover:text-primary transition-colors">Carta Bar</a>
+                <a href="#catas" class="hover:text-primary transition-colors">Catas Privadas</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="cart-btn" class="relative p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-primary transition-colors group">
+                    <svg class="w-5 h-5 text-lightBg group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-primary text-white text-xs font-dmsans font-bold rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+                <a href="#suscripcion" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-primary text-white font-dmsans font-medium text-sm shadow-lg shadow-primary/25 hover:bg-amber-600 hover:scale-[1.03] active:scale-95 transition-all">
+                    Pide tu Suscripción
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO EDITORIAL -->
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Texto Hero (2/3 aprox en lg) -->
+            <div class="lg:col-span-7 space-y-8 z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-dmsans text-primary tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Tostaduría Artesanal & Café de Especialidad
+                </div>
+
+                <h1 class="font-playfair font-black text-5xl sm:text-7xl leading-[1.05] tracking-tight text-lightBg">
+                    El arte del café peruano, <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-200 italic">tostado en Barranco</span>.
+                </h1>
+
+                <p class="font-jakarta text-lightBg/80 text-lg sm:text-xl max-w-xl font-normal leading-relaxed">
+                    Seleccionamos los mejores granos de altura de Chanchamayo, Cajamarca y Cusco para entregarte una experiencia sensorial inigualable directo a tu taza.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#carta" class="px-8 py-4 rounded-xl bg-primary text-white font-dmsans font-medium text-base shadow-xl shadow-primary/30 hover:bg-amber-600 hover:scale-[1.02] active:scale-95 transition-all">
+                        Explorar la Carta
+                    </a>
+                    <a href="#suscripcion" class="px-8 py-4 rounded-xl bg-white/5 border border-white/15 text-lightBg font-dmsans font-medium text-base hover:bg-white/10 transition-all">
+                        Configurar Suscripción
+                    </a>
+                </div>
+
+                <!-- Bento Grid Mini Métricas -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10">
+                    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="block font-syne font-bold text-2xl text-primary">+88</span>
+                        <span class="font-jakarta text-xs text-lightBg/60">Puntaje SCAA</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="block font-syne font-bold text-2xl text-primary">100%</span>
+                        <span class="font-jakarta text-xs text-lightBg/60">Orgánico Peruano</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                        <span class="block font-syne font-bold text-2xl text-primary">24h</span>
+                        <span class="font-jakarta text-xs text-lightBg/60">Tostado Fresco</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ilustración Vectorial SVG Chemex Detallada (1/3 aprox en lg) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="relative w-full max-w-[420px] aspect-square rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.01] border border-white/10 backdrop-blur-xl p-8 flex items-center justify-center shadow-2xl">
+                    
+                    <!-- SVG Vectorial Chemex -->
+                    <svg class="w-full h-auto drop-shadow-[0_15px_25px_rgba(230,126,34,0.25)] animate-float" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cuello de madera y correa de cuero -->
+                        <path d="M110 170H190V220H110V170Z" fill="url(#woodGrad)"/>
+                        <path d="M105 190H195V200H105V190Z" fill="#78350F" opacity="0.8"/>
+                        <!-- Lazo de cuero -->
+                        <path d="M140 185C140 185 150 195 160 185" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Embudo Superior -->
+                        <path d="M75 80H225L185 195H115L75 80Z" fill="url(#glassGrad)" stroke="#FAF8F5" stroke-width="2" stroke-opacity="0.4"/>
+                        <!-- Filtro de papel -->
+                        <path d="M95 90H205L165 185H135L95 90Z" fill="url(#filterGrad)" opacity="0.9"/>
+                        <!-- Café molido dentro del filtro -->
+                        <path d="M115 110H185L165 140H135L115 110Z" fill="#381D0A"/>
+                        
+                        <!-- Goteo de café -->
+                        <ellipse cx="150" cy="225" rx="4" ry="6" fill="#D97706" opacity="0.8"/>
+
+                        <!-- Recipiente Inferior -->
+                        <path d="M115 220H185L215 320H85L115 220Z" fill="url(#glassGrad)" stroke="#FAF8F5" stroke-width="2" stroke-opacity="0.4"/>
+                        
+                        <!-- Líquido de café en la base -->
+                        <path d="M92 295H208L215 320H85L92 295Z" fill="url(#coffeeLiquid)" opacity="0.85"/>
+                        
+                        <!-- Base de apoyo -->
+                        <path d="M85 320H215V328H85V320Z" fill="#FAF8F5" fill-opacity="0.2"/>
+
+                        <!-- Gradientes SVG -->
+                        <defs>
+                            <linearGradient id="glassGrad" x1="75" y1="80" x2="225" y2="320" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.15"/>
+                                <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.03"/>
+                            </linearGradient>
+                            <linearGradient id="woodGrad" x1="110" y1="170" x2="190" y2="220" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#B45309"/>
+                                <stop offset="50%" stop-color="#D97706"/>
+                                <stop offset="100%" stop-color="#92400E"/>
+                            </linearGradient>
+                            <linearGradient id="filterGrad" x1="95" y1="90" x2="205" y2="185" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FEF3C7"/>
+                                <stop offset="100%" stop-color="#D97706" stop-opacity="0.4"/>
+                            </linearGradient>
+                            <linearGradient id="coffeeLiquid" x1="85" y1="295" x2="215" y2="320" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#78350F"/>
+                                <stop offset="100%" stop-color="#451A03"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Etiqueta flotante decorativa -->
+                    <div class="absolute -bottom-6 -left-6 bg-[#0B0F19]/90 border border-white/15 p-4 rounded-2xl backdrop-blur-md shadow-2xl flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="block font-syne font-bold text-sm text-lightBg">Extracción V60</span>
+                            <span class="font-jakarta text-xs text-lightBg/60">Notas florales y cítricas</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENTO GRID - ORÍGENES DE ESPECIALIDAD -->
+    <section id="origenes" class="py-24 bg-[#070A10] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div class="space-y-4">
+                    <span class="font-dmsans text-xs tracking-widest text-primary uppercase">Trazabilidad & Origen</span>
+                    <h2 class="font-playfair font-black text-4xl sm:text-5xl text-lightBg">Nuestros Orígenes de Altura</h2>
+                </div>
+                <p class="font-jakarta text-lightBg/70 max-w-md mt-4 md:mt-0 text-sm">
+                    Trabajamos directamente con caficultores peruanos en micro-lotes seleccionados bajo comercio justo y prácticas sostenibles.
+                </p>
+            </div>
+
+            <!-- Bento Grid asimétrico -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Tarjeta 1: Chanchamayo (2 cols) -->
+                <div class="md:col-span-2 group relative rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 p-8 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(230,126,34,0.15)] flex flex-col justify-between min-h-[320px]">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all pointer-events-none"></div>
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-primary/20 text-primary font-dmsans text-xs font-medium">Junín, Perú</span>
+                        <span class="font-syne font-bold text-2xl text-lightBg/30">01</span>
+                    </div>
+                    <div class="z-10 space-y-3">
+                        <h3 class="font-playfair font-bold text-3xl text-lightBg group-hover:text-primary transition-colors">Chanchamayo Valle Sagrado</h3>
+                        <p class="font-jakarta text-lightBg/70 text-sm leading-relaxed">
+                            Notas prominentes a chocolate negro, frutos secos y un cuerpo sedoso con baja acidez. Altitud: 1,650 m s. n. m.
+                        </p>
+                        <div class="pt-2 flex items-center gap-3 text-xs font-dmsans text-primary font-semibold">
+                            <span>Tueste Medio</span>
+                            <span>•</span>
+                            <span>Puntuación: 88.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Cajamarca (1 col) -->
+                <div class="md:col-span-1 lg:col-span-2 group relative rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 p-8 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(230,126,34,0.15)] flex flex-col justify-between min-h-[320px]">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl group-hover:bg-amber-500/20 transition-all pointer-events-none"></div>
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-primary/20 text-primary font-dmsans text-xs font-medium">Jaén, Cajamarca</span>
+                        <span class="font-syne font-bold text-2xl text-lightBg/30">02</span>
+                    </div>
+                    <div class="z-10 space-y-3">
+                        <h3 class="font-playfair font-bold text-3xl text-lightBg group-hover:text-primary transition-colors">Cajamarca Alto</h3>
+                        <p class="font-jakarta text-lightBg/70 text-sm leading-relaxed">
+                            Perfil brillante con notas a jazmín, manzana verde y panela dulce. Altitud: 1,800 m s. n. m.
+                        </p>
+                        <div class="pt-2 flex items-center gap-3 text-xs font-dmsans text-primary font-semibold">
+                            <span>Tueste Claro</span>
+                            <span>•</span>
+                            <span>Puntuación: 89.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Cusco (1 col) -->
+                <div class="md:col-span-1 lg:col-span-2 group relative rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 p-8 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(230,126,34,0.15)] flex flex-col justify-between min-h-[320px]">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl group-hover:bg-amber-600/20 transition-all pointer-events-none"></div>
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-primary/20 text-primary font-dmsans text-xs font-medium">Santa Teresa, Cusco</span>
+                        <span class="font-syne font-bold text-2xl text-lightBg/30">03</span>
+                    </div>
+                    <div class="z-10 space-y-3">
+                        <h3 class="font-playfair font-bold text-3xl text-lightBg group-hover:text-primary transition-colors">Cusco Machupicchu</h3>
+                        <p class="font-jakarta text-lightBg/70 text-sm leading-relaxed">
+                            Complejo y exótico. Notas a frutos rojos, caramelo y sutil toque floral a azahar. Altitud: 1,950 m s. n. m.
+                        </p>
+                        <div class="pt-2 flex items-center gap-3 text-xs font-dmsans text-primary font-semibold">
+                            <span>Tueste Medio-Claro</span>
+                            <span>•</span>
+                            <span>Puntuación: 90.2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Procesamiento Artesanal (2 cols) -->
+                <div class="md:col-span-2 group relative rounded-3xl bg-gradient-to-br from-primary/15 via-white/[0.04] to-white/[0.01] border border-primary/30 p-8 overflow-hidden hover:border-primary transition-all duration-300 flex flex-col justify-between min-h-[320px]">
+                    <div class="flex justify-between items-start z-10">
+                        <span class="px-3 py-1 rounded-full bg-primary text-white font-dmsans text-xs font-bold uppercase tracking-wider">Tostaduría Barranco</span>
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <div class="z-10 space-y-3">
+                        <h3 class="font-playfair font-bold text-3xl text-lightBg">Tostado por Maestros Q-Graders</h3>
+                        <p class="font-jakarta text-lightBg/80 text-sm leading-relaxed">
+                            Cada batch se tuesta en nuestra roaster Probat en Barranco, calibrando curvas de temperatura exactas para resaltar la acidez natural, dulzor y notas aromáticas de cada origen.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONFIGURADOR INTERACTIVO DE SUSCRIPCIÓN -->
+    <section id="suscripcion" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="font-dmsans text-xs tracking-widest text-primary uppercase">Club Verde & Grano</span>
+                <h2 class="font-playfair font-black text-4xl sm:text-5xl text-lightBg">Configura tu Suscripción de Café</h2>
+                <p class="font-jakarta text-lightBg/70 text-sm">
+                    Recibe café recién tostado en la puerta de tu casa u oficina con la frecuencia y molienda perfecta.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Panel de Opciones (7 cols) -->
+                <div class="lg:col-span-7 bg-[#131B2E] border border-white/10 rounded-3xl p-8 space-y-8 shadow-2xl">
+                    
+                    <!-- 1. Origen -->
+                    <div class="space-y-4">
+                        <label class="block font-syne font-bold text-lg text-lightBg">1. Selecciona tu Origen</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="config-origen">
+                            <button type="button" data-val="Chanchamayo" data-price="42" class="config-chip p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95 group selected">
+                                <span class="block font-playfair font-bold text-base text-lightGroup group-hover:text-primary">Chanchamayo</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Chocolate & Nuez</span>
+                            </button>
+                            <button type="button" data-val="Cajamarca" data-price="45" class="config-chip p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95 group">
+                                <span class="block font-playfair font-bold text-base text-lightGroup group-hover:text-primary">Cajamarca</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Jazmín & Panela</span>
+                            </button>
+                            <button type="button" data-val="Cusco" data-price="48" class="config-chip p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95 group">
+                                <span class="block font-playfair font-bold text-base text-lightGroup group-hover:text-primary">Cusco</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Frutos Rojos</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Molienda -->
+                    <div class="space-y-4">
+                        <label class="block font-syne font-bold text-lg text-lightBg">2. Tipo de Molienda</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="config-molienda">
+                            <button type="button" data-val="Grano Entero" class="config-chip-molienda p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95 selected">
+                                <span class="block font-playfair font-bold text-base text-lightBg">Grano Entero</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Máxima frescura</span>
+                            </button>
+                            <button type="button" data-val="Espresso" class="config-chip-molienda p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95">
+                                <span class="block font-playfair font-bold text-base text-lightBg">Espresso</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Molienda fina</span>
+                            </button>
+                            <button type="button" data-val="V60 / Chemex" class="config-chip-molienda p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95">
+                                <span class="block font-playfair font-bold text-base text-lightBg">V60 / Chemex</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Molienda media</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Peso -->
+                    <div class="space-y-4">
+                        <label class="block font-syne font-bold text-lg text-lightBg">3. Presentación (Peso)</label>
+                        <div class="grid grid-cols-3 gap-4" id="config-peso">
+                            <button type="button" data-val="250g" data-multiplier="1" class="config-chip-peso p-4 rounded-2xl border border-white/10 bg-white/5 text-center transition-all hover:border-primary active:scale-95 selected">
+                                <span class="block font-playfair font-bold text-lg text-lightBg">250g</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Personal</span>
+                            </button>
+                            <button type="button" data-val="500g" data-multiplier="1.85" class="config-chip-peso p-4 rounded-2xl border border-white/10 bg-white/5 text-center transition-all hover:border-primary active:scale-95">
+                                <span class="block font-playfair font-bold text-lg text-lightBg">500g</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Ideal Dúo</span>
+                            </button>
+                            <button type="button" data-val="1kg" data-multiplier="3.4" class="config-chip-peso p-4 rounded-2xl border border-white/10 bg-white/5 text-center transition-all hover:border-primary active:scale-95">
+                                <span class="block font-playfair font-bold text-lg text-lightBg">1kg</span>
+                                <span class="font-jakarta text-xs text-lightBg/60">Office / Lover</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Frecuencia -->
+                    <div class="space-y-4">
+                        <label class="block font-syne font-bold text-lg text-lightBg">4. Frecuencia de Entrega</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="config-frecuencia">
+                            <button type="button" data-val="Cada 2 semanas" data-discount="0.9" class="config-chip-freq p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95 selected">
+                                <span class="block font-playfair font-bold text-base text-lightBg">Cada 2 Semanas</span>
+                                <span class="font-jakarta text-xs text-primary font-semibold">10% de descuento</span>
+                            </button>
+                            <button type="button" data-val="Mensual" data-discount="0.95" class="config-chip-freq p-4 rounded-2xl border border-white/10 bg-white/5 text-left transition-all hover:border-primary active:scale-95">
+                                <span class="block font-playfair font-bold text-base text-lightBg">Mensual</span>
+                                <span class="font-jakarta text-xs text-primary font-semibold">5% de descuento</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Resumen y Checkout Suscripción (5 cols) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 bg-gradient-to-br from-[#1B263B] to-[#0F172A] border border-primary/30 rounded-3xl p-8 space-y-6 shadow-2xl">
+                    <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                        <h3 class="font-playfair font-bold text-2xl text-lightBg">Resumen de Suscripción</h3>
+                        <span class="px-3 py-1 rounded-full bg-primary/20 text-primary font-dmsans text-xs font-bold uppercase">Activa</span>
+                    </div>
+
+                    <div class="space-y-4 font-jakarta text-sm">
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span class="text-lightBg/60">Origen seleccionado:</span>
+                            <span id="res-origen" class="font-semibold text-lightBg">Chanchamayo</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span class="text-lightBg/60">Molienda:</span>
+                            <span id="res-molienda" class="font-semibold text-lightBg">Grano Entero</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span class="text-lightBg/60">Presentación:</span>
+                            <span id="res-peso" class="font-semibold text-lightBg">250g</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/5">
+                            <span class="text-lightBg/60">Frecuencia:</span>
+                            <span id="res-frecuencia" class="font-semibold text-lightBg">Cada 2 semanas</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex items-center justify-between">
+                        <div>
+                            <span class="block font-jakarta text-xs text-lightBg/60">Precio Total por Entrega</span>
+                            <span id="res-precio" class="font-syne font-black text-4xl text-primary">S/. 38</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-dmsans text-xs font-semibold">Envío gratis Lima</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-suscribir-whatsapp" class="w-full py-4 rounded-2xl bg-primary text-white font-dmsans font-bold text-base shadow-xl shadow-primary/30 hover:bg-amber-600 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Suscribirme vía WhatsApp
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CARTA FILTRABLE POR CATEGORÍA -->
+    <section id="carta" class="py-24 bg-[#070A10] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <span class="font-dmsans text-xs tracking-widest text-primary uppercase">Nuestra Barra & Obrador</span>
+                <h2 class="font-playfair font-black text-4xl sm:text-5xl text-lightBg">Carta de Especialidad</h2>
+                <p class="font-jakarta text-lightBg/70 text-sm">
+                    Disfruta en nuestro local de Barranco o pide para llevar en delivery propio.
+                </p>
+            </div>
+
+            <!-- Tabs de Filtro -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button data-filter="todos" class="filter-tab px-6 py-3 rounded-full bg-primary text-white font-dmsans text-sm font-semibold transition-all shadow-lg shadow-primary/20 active">Todos</button>
+                <button data-filter="Filtrados" class="filter-tab px-6 py-3 rounded-full bg-white/5 border border-white/10 text-lightBg font-dmsans text-sm font-semibold hover:border-primary transition-all">Métodos Filtrados</button>
+                <button data-filter="Espresso" class="filter-tab px-6 py-3 rounded-full bg-white/5 border border-white/10 text-lightBg font-dmsans text-sm font-semibold hover:border-primary transition-all">Espresso Bar</button>
+                <button data-filter="Cold Brew" class="filter-tab px-6 py-3 rounded-full bg-white/5 border border-white/10 text-lightBg font-dmsans text-sm font-semibold hover:border-primary transition-all">Cold Brew</button>
+                <button data-filter="Pasteleria" class="filter-tab px-6 py-3 rounded-full bg-white/5 border border-white/10 text-lightBg font-dmsans text-sm font-semibold hover:border-primary transition-all">Pastelería</button>
+            </div>
+
+            <!-- Grid de Productos de la Carta -->
+            <div id="carta-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se inyecta dinámicamente desde app.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE RESERVA DE CATA PRIVADA -->
+    <section id="catas" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#070A10] to-[#0B0F19] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            
+            <div class="bg-gradient-to-br from-[#131B2E] to-[#0B0F19] border border-white/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                <div class="text-center max-w-xl mx-auto mb-10 space-y-4">
+                    <span class="font-dmsans text-xs tracking-widest text-primary uppercase">Experiencias Sensoriales</span>
+                    <h2 class="font-playfair font-black text-3xl sm:text-4xl text-lightBg">Reserva una Cata Privada en Barranco</h2>
+                    <p class="font-jakarta text-lightBg/70 text-sm">
+                        Sumérgete en el mundo del café de especialidad con nuestros baristas Q-Graders. Incluye cata de 4 métodos y 3 orígenes.
+                    </p>
+                </div>
+
+                <form id="form-cata" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block font-dmsans text-xs uppercase tracking-wider text-lightBg/70">Nombre Completo</label>
+                            <input type="text" id="cata-nombre" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-lightBg font-jakarta focus:outline-none focus:border-primary transition-colors" placeholder="Ej. Lucía Mendoza">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block font-dmsans text-xs uppercase tracking-wider text-lightBg/70">Teléfono / WhatsApp</label>
+                            <input type="tel" id="cata-telefono" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-lightBg font-jakarta focus:outline-none focus:border-primary transition-colors" placeholder="+51 987 654 321">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="space-y-2">
+                            <label class="block font-dmsans text-xs uppercase tracking-wider text-lightBg/70">Fecha de Cata</label>
+                            <input type="date" id="cata-fecha" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-lightBg font-jakarta focus:outline-none focus:border-primary transition-colors">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block font-dmsans text-xs uppercase tracking-wider text-lightBg/70">Turno</label>
+                            <select id="cata-turno" class="w-full px-4 py-3 rounded-xl bg-[#0B0F19] border border-white/10 text-lightBg font-jakarta focus:outline-none focus:border-primary transition-colors">
+                                <option value="Mañana (11:00 AM)">Mañana (11:00 AM)</option>
+                                <option value="Tarde (04:00 PM)">Tarde (04:00 PM)</option>
+                                <option value="Noche (06:30 PM)">Noche (06:30 PM)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block font-dmsans text-xs uppercase tracking-wider text-lightBg/70">Número de Personas</label>
+                            <select id="cata-personas" class="w-full px-4 py-3 rounded-xl bg-[#0B0F19] border border-white/10 text-lightBg font-jakarta focus:outline-none focus:border-primary transition-colors">
+                                <option value="1 persona (S/. 60)">1 persona (S/. 60)</option>
+                                <option value="2 personas (S/. 110)">2 personas (S/. 110)</option>
+                                <option value="4 personas (S/. 200)">4 personas (S/. 200)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-primary text-white font-dmsans font-bold text-base shadow-xl shadow-primary/30 hover:bg-amber-600 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Confirmar Reserva por WhatsApp
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CARRITO LATERAL (DRAWER) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-none transition-opacity"></div>
+        
+        <!-- Panel lateral -->
+        <div id="cart-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#FAF8F5] text-darkBg shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 pointer-events-auto">
+            
+            <!-- Cabecera carrito -->
+            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <h3 class="font-playfair font-bold text-xl text-darkBg">Tu Pedido</h3>
+                </div>
+                <button id="cart-close" class="p-2 rounded-xl hover:bg-gray-200 text-darkBg transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Lista de items del carrito (Scrollable) -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Se inyecta por JS -->
+            </div>
+
+            <!-- Footer Carrito y Checkout WhatsApp -->
+            <div class="p-6 border-t border-gray-200 bg-white space-y-4">
+                <div class="flex items-center justify-between font-jakarta">
+                    <span class="text-gray-600">Total a Pagar:</span>
+                    <span id="cart-total" class="font-syne font-black text-2xl text-primary">S/. 0.00</span>
+                </div>
+                <button id="cart-checkout" class="w-full py-4 rounded-xl bg-emerald-600 text-white font-dmsans font-bold text-base shadow-xl shadow-emerald-600/25 hover:bg-emerald-700 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Pedir por WhatsApp
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#05070C] border-t border-white/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div class="space-y-4 md:col-span-1">
+                <span class="font-playfair font-black text-xl text-lightBg">VERDE & GRANO</span>
+                <p class="font-jakarta text-lightBg/60 text-sm">
+                    Cafetería de especialidad y tostaduría artesanal en el corazón de Barranco, Lima.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-syne font-bold text-sm text-lightBg uppercase tracking-wider">Ubicación</h4>
+                <p class="font-jakarta text-lightBg/60 text-sm">
+                    Av. San Martín 450, Barranco<br>Lima, Perú
+                </p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-syne font-bold text-sm text-lightBg uppercase tracking-wider">Horarios</h4>
+                <p class="font-jakarta text-lightBg/60 text-sm">
+                    Lunes a Domingo<br>08:00 AM – 09:00 PM
+                </p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-syne font-bold text-sm text-lightBg uppercase tracking-wider">Contacto</h4>
+                <p class="font-jakarta text-lightBg/60 text-sm">
+                    Hola@verdeygrano.pe<br>+51 912 345 678
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs font-jakarta text-lightBg/40">
+            <p>&copy; 2025 Verde & Grano. Todos los derechos reservados.</p>
+            <p class="mt-2 sm:mt-0">Diseñado con excelencia Awwwards para Barranco.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
