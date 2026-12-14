@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Café Bruma - Cafetería de especialidad en Miraflores</title>
+<meta name="description" content="Café Bruma, cafetería de especialidad en Miraflores, ofrece una carta de cafés filtrados, calculadora de presupuesto para eventos y pedidos vía WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#6B4F4F',
+          accent: '#D1A054',
+          background: '#FAF5F0',
+          text: '#3E2723'
+        },
+        fontFamily: {
+          sans: ['Poppins', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Café Bruma",
+  "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle de las Flores 123",
+    "addressLocality": "Miraflores",
+    "addressRegion": "Lima",
+    "postalCode": "15074",
+    "addressCountry": "PE"
+  },
+  "telephone": "+51 987 654 321",
+  "url": "https://cafebrumamiraflores.com",
+  "servesCuisine": ["Coffee", "Espresso", "Specialty Coffee"],
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "18:00"}
+  ]
+}
+</script>
+</head>
+<body class="bg-background text-text font-sans">
+<header class="bg-primary text-white p-6 text-center">
+  <h1 class="text-4xl font-semibold">Café Bruma</h1>
+  <p class="text-lg mt-2">Cafetería de especialidad en Miraflores</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-4">
+  <section class="my-8">
+    <h2 class="text-2xl font-semibold mb-4 text-primary">Carta de cafés filtrados</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-lg shadow p-4 flex">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=200&q=80" alt="Café V60" class="w-24 h-24 rounded mr-4 object-cover">
+        <div>
+          <h3 class="font-semibold text-accent">V60 - Cereza</h3>
+          <p class="text-sm">Notas frutales, cuerpo medio.</p>
+          <p class="text-sm font-medium">S/ 12.00</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 flex">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=200&q=80" alt="Café Chemex" class="w-24 h-24 rounded mr-4 object-cover">
+        <div>
+          <h3 class="font-semibold text-accent">Chemex - Etiopía</h3>
+          <p class="text-sm">Cítrico, alta acidez.</p>
+          <p class="text-sm font-medium">S/ 13.50</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 flex">
+        <img src="https://images.unsplash.com/photo-1547516508-5b0d1d5c8d0b?auto=format&fit=crop&w=200&q=80" alt="Café Kalita" class="w-24 h-24 rounded mr-4 object-cover">
+        <div>
+          <h3 class="font-semibold text-accent">Kalita - Colombia</h3>
+          <p class="text-sm">Chocolate y nuez.</p>
+          <p class="text-sm font-medium">S/ 11.00</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 flex">
+        <img src="https://images.unsplash.com/photo-1551022377-1c6c3c9e5b6f?auto=format&fit=crop&w=200&q=80" alt="Café Aeropress" class="w-24 h-24 rounded mr-4 object-cover">
+        <div>
+          <h3 class="font-semibold text-accent">Aeropress - Guatemala</h3>
+          <p class="text-sm">Dulce, cuerpo ligero.</p>
+          <p class="text-sm font-medium">S/ 12.50</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="my-8">
+    <h2 class="text-2xl font-semibold mb-4 text-primary">Calculadora de presupuesto para eventos</h2>
+    <div class="bg-white rounded-lg shadow p-6">
+      <label class="block mb-2 font-medium">Número de invitados:</label>
+      <input id="guests" type="number" min="1" value="10" class="w-full border rounded p-2 mb-4">
+      <label class="block mb-2 font-medium">Tipo de café (por persona):</label>
+      <select id="coffeeType" class="w-full border rounded p-2 mb-4">
+        <option value="12">V60 - Cereza (S/12)</option>
+        <option value="13.5">Chemex - Etiopía (S/13.5)</option>
+        <option value="11">Kalita - Colombia (S/11)</option>
+        <option value="12.5">Aeropress - Guatemala (S/12.5)</option>
+      </select>
+      <button id="calcBtn" class="bg-accent text-white px-4 py-2 rounded hover:bg-primary transition">Calcular</button>
+      <p id="result" class="mt-4 text-lg font-semibold"></p>
+    </div>
+  </section>
+
+  <section class="my-8 text-center">
+    <h2 class="text-2xl font-semibold mb-4 text-primary">Haz tu pedido vía WhatsApp</h2>
+    <a href="https://wa.me/51987654321?text=Hola%20Caf%C3%A9%20Bruma%2C%20quiero%20hacer%20un%20pedido%20de..." class="inline-block bg-primary text-white px-6 py-3 rounded-full hover:bg-accent transition">Ordenar ahora</a>
+  </section>
+</main>
+
+<footer class="bg-primary text-white p-4 text-center">
+  <p>&copy; 2024 Café Bruma. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  document.getElementById('calcBtn').addEventListener('click', function() {
+    const guests = parseInt(document.getElementById('guests').value) || 0;
+    const price = parseFloat(document.getElementById('coffeeType').value) || 0;
+    const total = guests * price;
+    const resultEl = document.getElementById('result');
+    if (guests > 0 && price > 0) {
+      resultEl.textContent = `Presupuesto total: S/ ${total.toFixed(2)}`;
+    } else {
+      resultEl.textContent = 'Por favor ingrese valores válidos.';
+    }
+  });
+</script>
+</body>
+</html>
