@@ -23,10 +23,11 @@ jobs:
       - name: Ejecutar pruebas reales en la nube
         id: test_step
         run: |
-          PROJECT_DIR=$(git log -1 --name-only --pretty=format:"" | grep "/" | grep -v "^\.github/" | head -n 1 | cut -d'/' -f1)
+          MSG="${{ github.event.head_commit.message }}"
+          PROJECT_DIR=$(echo "$MSG" | sed 's/^Carol build: //' | tr -d '[:space:]')
           echo "Validando carpeta: $PROJECT_DIR"
           if [ -z "$PROJECT_DIR" ] || [ ! -d "$PROJECT_DIR" ]; then
-            echo "No se detecto carpeta de proyecto."
+            echo "Carpeta no encontrada: $PROJECT_DIR"
             exit 0
           fi
           cd "$PROJECT_DIR"
@@ -35,16 +36,21 @@ jobs:
             timeout 15s npm run build || [ $? -eq 124 ]
           fi
           for f in *.js; do
-            [ -f "$f" ] && node --check "$f"
+            if [ -f "$f" ]; then
+              node --check "$f"
+            fi
           done
           for f in *.py; do
-            [ -f "$f" ] && python3 -m py_compile "$f"
+            if [ -f "$f" ]; then
+              python3 -m py_compile "$f"
+            fi
           done
 
       - name: Despertar nodo Wait de n8n
         if: always()
         run: |
-          PROJECT_DIR=$(git log -1 --name-only --pretty=format:"" | grep "/" | grep -v "^\.github/" | head -n 1 | cut -d'/' -f1)
+          MSG="${{ github.event.head_commit.message }}"
+          PROJECT_DIR=$(echo "$MSG" | sed 's/^Carol build: //' | tr -d '[:space:]')
           RESUME_FILE="$PROJECT_DIR/.n8n_resume_url"
           echo "Buscando: $RESUME_FILE"
           if [ -f "$RESUME_FILE" ]; then
