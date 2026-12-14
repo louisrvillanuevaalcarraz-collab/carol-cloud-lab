@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Veterinaria Lima - Cuidado y Amor para tu Mascota</title>
+  <meta name="description" content="Clínica veterinaria en Lima con atención integral, servicios de salud, grooming y reserva de citas vía WhatsApp." />
+  <meta name="keywords" content="veterinaria, Lima, cita, WhatsApp, servicios veterinarios, grooming" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#2C7A7B",
+            secondary: "#38B2AC",
+          },
+          fontFamily: {
+            sans: ["Montserrat", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script defer src="script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VeterinaryCare",
+    "name": "Clínica Veterinaria Lima",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.svg",
+    "image": "https://example.com/hero.jpg",
+    "description": "Atención integral para perros, gatos y otras mascotas en Lima. Reserva tu cita vía WhatsApp.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Los Próceres 123",
+      "addressLocality": "Lima",
+      "postalCode": "15001",
+      "addressCountry": "PE"
+    },
+    "telephone": "+51 987 654 321",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+  <!-- Header -->
+  <header class="bg-primary text-white py-4 shadow-md">
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between px-4">
+      <h1 class="text-2xl md:text-3xl font-semibold">Clínica Veterinaria Lima</h1>
+      <nav class="mt-3 md:mt-0">
+        <ul class="flex flex-col md:flex-row gap-4">
+          <li><a href="#servicios" class="hover:underline">Servicios</a></li>
+          <li><a href="#contacto" class="hover:underline">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-white py-12" id="hero">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Cuidamos a tu mejor amigo</h2>
+      <p class="text-lg mb-6">Atención médica, grooming y vacunas con profesionales certificados.</p>
+      <a href="https://wa.me/51987654321?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita%20para%20mi%20mascota" target="_blank" class="inline-block bg-secondary text-white font-medium py-3 px-6 rounded-full hover:bg-primary transition-colors">
+        Reservar cita por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-12" id="servicios">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-semibold text-center text-primary mb-8">Nuestros Servicios</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <h4 class="text-xl font-medium mb-2">Consulta General</h4>
+          <p class="text-gray-600">Examen completo, diagnóstico y tratamiento para cualquier condición.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <h4 class="text-xl font-medium mb-2">Vacunación</h4>
+          <p class="text-gray-600">Calendario de vacunas actualizado para perros y gatos.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <h4 class="text-xl font-medium mb-2">Grooming</h4>
+          <p class="text-gray-600">Baño, corte de pelo y cuidado estético profesional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-primary text-white py-12" id="contacto">
+    <div class="container mx-auto px-4 text-center">
+      <h3 class="text-2xl font-semibold mb-4">¿Listo para una cita?</h3>
+      <p class="mb-6">Llámanos o escríbenos por WhatsApp y agenda tu visita.</p>
+      <a href="tel:+51987654321" class="inline-block bg-secondary py-2 px-4 rounded-full mr-4 hover:bg-white hover:text-primary transition-colors">+51 987 654 321</a>
+      <a href="https://wa.me/51987654321?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" class="inline-block bg-white text-primary py-2 px-4 rounded-full hover:bg-secondary hover:text-white transition-colors">WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-gray-300 py-6">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2024 Clínica Veterinaria Lima. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
