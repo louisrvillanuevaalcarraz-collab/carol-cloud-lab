@@ -1,0 +1,1 @@
+export default function Footer() {\n  return (\n    <footer className="bg-primary text-neutral py-4 mt-12">\n      <div className="container mx-auto text-center">\n        <p>© {new Date().getFullYear()} Clínica Veterinaria Lima. Todos los derechos reservados.</p>\n      </div>\n    </footer>\n  )\n}
