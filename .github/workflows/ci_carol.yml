@@ -68,6 +68,9 @@ jobs:
                   if (html.includes("bg-glass") && !html.includes(".bg-glass")) {
                     issues.push("Clase inexistente bg-glass usada en HTML (usa .glass)");
                   }
+                  if (html.includes('class="') && html.includes("bg-[#") && !html.includes("cdn.tailwindcss.com")) {
+                    issues.push("Falta incluir <script src='https://cdn.tailwindcss.com'></script> en el <head>");
+                  }
                   return issues;
                 });
 
