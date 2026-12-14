@@ -1,0 +1,13 @@
+{
+  "name": "ci-corrector",
+  "version": "1.0.0",
+  "description": "Proyecto minimalista para demostrar una compilación CI sin errores",
+  "main": "index.js",
+  "scripts": {
+    "build": "node index.js",
+    "test": "node test.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
