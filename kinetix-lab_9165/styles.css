@@ -1,0 +1,36 @@
+/* Variables de tema */
+:root {
+  --clr-primary: #00E5FF;
+  --clr-bg-dark: #0B0F19;
+  --clr-bg-light: #FAF8F5;
+}
+[data-theme="dark"] {
+  --clr-bg: var(--clr-bg-dark);
+  --clr-surface: rgba(255,255,255,0.12);
+}
+[data-theme="light"] {
+  --clr-bg: var(--clr-bg-light);
+  --clr-surface: rgba(0,0,0,0.07);
+}
+body {
+  background-color: var(--clr-bg);
+}
+/* Chip activo */
+.chip.active {
+  background-color: var(--clr-primary);
+  color: #000;
+}
+/* Animación "fly to cart" */
+@keyframes flyToCart {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  100% { transform: translate(300px,-300px) scale(0.2); opacity:0; }
+}
+/* Card hover 3D tilt */
+.card:hover {
+  transform: perspective(600px) rotateY(5deg) rotateX(3deg);
+  box-shadow: 0 8px 20px var(--clr-primary);
+}
+/* Scrollbar minimal */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--clr-primary); border-radius: 3px; }
