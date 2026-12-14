@@ -36,7 +36,7 @@ jobs:
       - name: Despertar nodo Wait de n8n
         if: always()
         run: |
-          PROJECT_DIR=$(git show --pretty="" --name-only HEAD | head -n 1 | cut -d'/' -f1)
+          PROJECT_DIR=$(git log -1 --name-only --pretty=format:"" | grep "/" | grep -v "^\.github/" | head -n 1 | cut -d'/' -f1)
           RESUME_FILE="$PROJECT_DIR/.n8n_resume_url"
           echo "Buscando: $RESUME_FILE"
           if [ -f "$RESUME_FILE" ]; then
