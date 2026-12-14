@@ -43,72 +43,81 @@ jobs:
 
           set +e
           ERROR_MSG=$(node -e '
+            const fs = require("fs");
             const { chromium } = require("playwright");
             (async () => {
-              const browser = await chromium.launch();
-              const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
               const errors = [];
+              const html = fs.readFileSync(process.env.PROYECTO + "/index.html", "utf8");
+              const js = fs.existsSync(process.env.PROYECTO + "/app.js") ? fs.readFileSync(process.env.PROYECTO + "/app.js", "utf8") : "";
 
-              page.on("pageerror", err => errors.push("JS Error: " + err.message));
+              // 1. Verificar que todo getElementById("...") en app.js exista en index.html
+              const idCalls = [...js.matchAll(/getElementById\s*\(\s*["\x27]([^"\x27]+)["\x27]\s*\)/g)].map(m => m[1]);
+              for (const id of new Set(idCalls)) {
+                if (!html.includes(`id="${id}"`) && !html.includes(`id=\x27${id}\x27`)) {
+                  errors.push(`ID roto: app.js busca #${id} pero no existe en index.html`);
+                }
+              }
+
+              const browser = await chromium.launch();
+              const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+
+              page.on("pageerror", err => errors.push("Error JS en ejecucion: " + err.message));
               page.on("console", msg => {
                 if (msg.type() === "error") errors.push("Console Error: " + msg.text());
               });
               page.on("response", res => {
                 if (res.status() >= 400 && res.url().includes("localhost")) {
-                  errors.push("Archivo faltante (404): " + res.url().split("/").pop());
+                  errors.push("Archivo no encontrado: " + res.url().split("/").pop());
                 }
               });
 
               await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle", timeout: 25000 });
               await page.waitForTimeout(800);
 
-              const checks = await page.evaluate(() => {
-                const issues = [];
-                const html = document.documentElement.outerHTML;
+              // 2. Probar sliders (simulador de precios)
+              const sliders = await page.locator("input[type=\"range\"]:visible").all();
+              for (const slider of sliders) {
+                const beforeBody = await page.evaluate(() => document.body.innerText);
+                await slider.fill("50").catch(() => {});
+                await slider.dispatchEvent("input");
+                await page.waitForTimeout(150);
+                const afterBody = await page.evaluate(() => document.body.innerText);
+                if (beforeBody === afterBody) {
+                  errors.push("El slider interactivo no actualiza ningun valor en pantalla");
+                }
+              }
 
-                if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 2) {
-                  issues.push("Desbordamiento horizontal en movil (390px)");
-                }
-                if (html.includes("bg-[#") && !html.includes("cdn.tailwindcss.com")) {
-                  issues.push("Falta <script src=\"https://cdn.tailwindcss.com\"></script> en <head>");
-                }
-                const emptyGrids = Array.from(document.querySelectorAll("[id*=\"grid\"], [id*=\"catalog\"], [id*=\"products\"], [id*=\"carta\"]"))
-                  .filter(el => el.children.length === 0);
-                if (emptyGrids.length > 0) {
-                  issues.push("Contenedor dinamico vacio (app.js no renderizo tarjetas)");
-                }
-                return issues;
-              });
-
-              // Probar que al hacer clic en botones realmente cambie el DOM o abra popup/WhatsApp
-              let popupOpened = false;
-              page.on("popup", () => { popupOpened = true; });
+              // 3. Probar clics en botones visibles (filtros, opciones, carrito)
               const buttons = await page.locator("button:visible").all();
-              let interactiveChanges = 0;
-
-              for (const btn of buttons.slice(0, 6)) {
+              let workingButtons = 0;
+              for (const btn of buttons.slice(0, 8)) {
                 try {
-                  const before = await page.evaluate(() => document.body.innerHTML.length + "|" + document.body.className);
+                  const before = await page.evaluate(() => document.body.innerHTML);
                   await btn.click({ timeout: 1500 });
-                  await page.waitForTimeout(200);
-                  const after = await page.evaluate(() => document.body.innerHTML.length + "|" + document.body.className);
-                  if (before !== after || popupOpened) interactiveChanges++;
+                  await page.waitForTimeout(150);
+                  const after = await page.evaluate(() => document.body.innerHTML);
+                  if (before !== after) workingButtons++;
                 } catch (e) {
                   if (String(e.message).includes("intercepts pointer events")) {
-                    errors.push("Overlay o modal invisible esta bloqueando los clics");
+                    errors.push("Un overlay o modal invisible esta bloqueando los clics");
                     break;
                   }
                 }
               }
 
-              if (buttons.length >= 3 && interactiveChanges === 0) {
-                errors.push("Los botones no tienen funcionalidad real en app.js (ninguno cambio la interfaz al hacer clic)");
+              if (buttons.length >= 3 && workingButtons < 2) {
+                errors.push("Faltan eventos funcionales en botones (menos de 2 botones responden al clic)");
               }
 
+              // 4. Validar vista movil 390px
+              await page.setViewportSize({ width: 390, height: 844 });
+              await page.waitForTimeout(300);
+              const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2);
+              if (overflow) errors.push("Desbordamiento horizontal en movil (390px)");
+
               await browser.close();
-              const allErrors = [...errors, ...checks];
-              if (allErrors.length > 0) {
-                console.log(allErrors.join(" | "));
+              if (errors.length > 0) {
+                console.log(errors.join(" | "));
                 process.exit(1);
               }
               process.exit(0);
