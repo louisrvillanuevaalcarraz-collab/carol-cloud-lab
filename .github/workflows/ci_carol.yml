@@ -36,16 +36,16 @@ jobs:
       - name: Despertar nodo Wait de n8n
         if: always()
         run: |
-          PROJECT_DIR=$(git diff-tree --no-commit-id --name-only -r HEAD | head -n 1 | cut -d'/' -f1)
+          PROJECT_DIR=$(git show --pretty="" --name-only HEAD | head -n 1 | cut -d'/' -f1)
           RESUME_FILE="$PROJECT_DIR/.n8n_resume_url"
           echo "Buscando: $RESUME_FILE"
           if [ -f "$RESUME_FILE" ]; then
-            RESUME_URL=$(cat "$RESUME_FILE")
+            RESUME_URL=$(cat "$RESUME_FILE" | tr -d '[:space:]')
             echo "Llamando a: $RESUME_URL"
             STATUS="${{ steps.test_step.outcome }}"
-            curl -s -X POST "$RESUME_URL" \
+            curl -v -X POST "$RESUME_URL" \
               -H "Content-Type: application/json" \
               -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa dependencias o sintaxis.\"}"
           else
-            echo "Aun no se sube .n8n_resume_url en $PROJECT_DIR, esperando ultimo archivo."
+            echo "No se encontro $RESUME_FILE en este commit."
           fi
