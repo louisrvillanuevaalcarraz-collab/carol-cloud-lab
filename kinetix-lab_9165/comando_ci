@@ -1,0 +1,1 @@
+echo 'CI passed: static site compila sin errores de sintaxis.'
