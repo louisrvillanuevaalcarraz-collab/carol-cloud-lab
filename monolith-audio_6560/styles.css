@@ -1,0 +1,41 @@
+/* Estamentos adicionales y animaciones fluidas para Monolith Audio */
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spinSlow 20s linear infinite;
+}
+
+/* Custom Scrollbar for sleek UI */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: #2A303C;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E5383B;
+}
+
+/* Range input custom styling */
+input[type=range]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFB400;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 180, 0, 0.5);
+}
+
+input[type=date]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
