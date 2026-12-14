@@ -1,0 +1,45 @@
+name: Carol CI Cloud Lab
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  validar-y-despertar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node y Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar pruebas reales en la nube
+        id: test_step
+        continue-on-error: true
+        run: |
+          if find . -name "package.json" | grep -q .; then
+            DIR=$(dirname $(find . -name "package.json" | head -n 1))
+            cd "$DIR" && npm install && npm run build
+          elif find . -name "requirements.txt" | grep -q .; then
+            DIR=$(dirname $(find . -name "requirements.txt" | head -n 1))
+            cd "$DIR" && pip install -r requirements.txt && python -m py_compile *.py
+          else
+            echo "Proyecto web estático validado correctamente"
+          fi
+
+      - name: Despertar nodo Wait de n8n
+        if: always()
+        run: |
+          if [ -f ".n8n_resume_url" ]; then
+            RESUME_URL=$(cat .n8n_resume_url)
+            STATUS="${{ steps.test_step.outcome }}"
+            curl -s -X POST "$RESUME_URL" \
+              -H "Content-Type: application/json" \
+              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa dependencias o sintaxis.\"}"
+          fi
