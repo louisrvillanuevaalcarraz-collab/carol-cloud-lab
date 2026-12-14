@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Veterinaria Lima - Cuidado y Amor para tu Mascota</title>
+  <meta name="description" content="Clínica veterinaria en Lima con reserva de citas vía WhatsApp y catálogo de servicios para perros, gatos y más." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E3A8A', // azul oscuro
+            accent: '#F59E0B'   // amarillo
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VeterinaryCare",
+    "name": "Clínica Veterinaria Lima",
+    "image": "https://via.placeholder.com/1200x630.png?text=Cl%C3%ADnica+Veterinaria+Lima",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Javier Prado Este 1234",
+      "addressLocality": "Lima",
+      "addressRegion": "Lima",
+      "postalCode": "15000",
+      "addressCountry": "PE"
+    },
+    "telephone": "+51 912 345 678",
+    "url": "https://example.com",
+    "priceRange": "$$",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-primary text-white py-6">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <h1 class="text-3xl font-bold">Clínica Veterinaria Lima</h1>
+      <nav class="mt-4 md:mt-0">
+        <a href="#servicios" class="mx-2 hover:underline">Servicios</a>
+        <a href="#reserva" class="mx-2 hover:underline">Reserva</a>
+        <a href="https://wa.me/51912345678" target="_blank" class="mx-2 bg-accent text-white px-3 py-1 rounded hover:bg-yellow-600 transition">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+    <!-- Hero -->
+    <section class="text-center mb-16">
+      <h2 class="text-2xl md:text-4xl font-semibold mb-4">Cuidado y Amor para tu Mascota</h2>
+      <p class="text-lg mb-6">Atención profesional, tecnología de punta y un equipo apasionado por la salud animal.</p>
+      <a href="#reserva" class="bg-primary text-white px-6 py-3 rounded hover:bg-blue-800 transition">Reserva tu Cita</a>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="mb-16">
+      <h3 class="text-2xl font-bold mb-8 text-center">Nuestros Servicios</h3>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Consulta General</h4>
+          <p class="text-gray-600">Evaluación completa de la salud de tu mascota.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Vacunación</h4>
+          <p class="text-gray-600">Calendario de vacunas actualizado y seguro.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Cirugía</h4>
+          <p class="text-gray-600">Procedimientos quirúrgicos con anestesia moderna.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Dental</h4>
+          <p class="text-gray-600">Limpieza y cuidados dentales para prevenir enfermedades.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Urgencias 24h</h4>
+          <p class="text-gray-600">Atención inmediata para emergencias.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+          <h4 class="text-xl font-semibold mb-2">Laboratorio</h4>
+          <p class="text-gray-600">Análisis clínicos con resultados rápidos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reserva -->
+    <section id="reserva" class="bg-primary text-white p-8 rounded-lg max-w-2xl mx-auto">
+      <h3 class="text-2xl font-bold mb-6 text-center">Reserva tu Cita vía WhatsApp</h3>
+      <form id="citaForm" class="space-y-4">
+        <div>
+          <label class="block mb-1" for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required class="w-full px-3 py-2 rounded text-gray-800" />
+        </div>
+        <div>
+          <label class="block mb-1" for="email">Correo Electrónico</label>
+          <input type="email" id="email" name="email" required class="w-full px-3 py-2 rounded text-gray-800" />
+        </div>
+        <div>
+          <label class="block mb-1" for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required class="w-full px-3 py-2 rounded text-gray-800" />
+        </div>
+        <div>
+          <label class="block mb-1" for="hora">Hora</label>
+          <input type="time" id="hora" name="hora" required class="w-full px-3 py-2 rounded text-gray-800" />
+        </div>
+        <div>
+          <label class="block mb-1" for="servicio">Servicio</label>
+          <select id="servicio" name="servicio" required class="w-full px-3 py-2 rounded text-gray-800">
+            <option value="" disabled selected>Selecciona un servicio</option>
+            <option>Consulta General</option>
+            <option>Vacunación</option>
+            <option>Cirugía</option>
+            <option>Dental</option>
+            <option>Urgencias 24h</option>
+            <option>Laboratorio</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-accent text-white py-2 rounded hover:bg-yellow-600 transition">Enviar a WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2024 Clínica Veterinaria Lima. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
