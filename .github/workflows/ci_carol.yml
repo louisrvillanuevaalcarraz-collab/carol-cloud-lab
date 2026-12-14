@@ -36,8 +36,9 @@ jobs:
       - name: Despertar nodo Wait de n8n
         if: always()
         run: |
-          if [ -f ".n8n_resume_url" ]; then
-            RESUME_URL=$(cat .n8n_resume_url)
+          RESUME_FILE=$(git diff-tree --no-commit-id --name-only -r HEAD | grep "\.n8n_resume_url" | head -n 1)
+          if [ -n "$RESUME_FILE" ] && [ -f "$RESUME_FILE" ]; then
+            RESUME_URL=$(cat "$RESUME_FILE")
             STATUS="${{ steps.test_step.outcome }}"
             curl -s -X POST "$RESUME_URL" \
               -H "Content-Type: application/json" \
