@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIX LAB – Custom Sneakers & Streetwear</title>
+  <meta name="description" content="Plataforma Awwwards‑level para KINETIX LAB, estudio boutique de zapatillas personalizadas. Configurador 3D, catálogo filtrable y carrito que envía pedidos a WhatsApp." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="KINETIX LAB – Custom Sneakers" />
+  <meta property="og:description" content="Diseña tu sneaker futurista en tiempo real y compra vía WhatsApp." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600180758895-1d6c9c5f6e2c?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:url" content="https://kinetixlab.example.com" />
+  <meta property="og:type" content="website" />
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "KINETIX LAB",
+    "url": "https://kinetixlab.example.com",
+    "logo": "https://images.unsplash.com/photo-1600180758895-1d6c9c5f6e2c?auto=format&fit=crop&w=200&q=80",
+    "sameAs": [
+      "https://instagram.com/kinetixlab",
+      "https://twitter.com/kinetixlab"
+    ]
+  }
+  </script>
+  <!-- Tailwind CDN (JIT) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0B0F19',
+            surface: 'rgba(255,255,255,0.12)',
+            accent: '#00E5FF',
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            subhead: ['Playfair Display', 'serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            micro: ['DM Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800;900&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600&family=DM+Sans:wght@300;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clr-bg: #0B0F19;
+      --clr-surface: rgba(255,255,255,0.12);
+      --clr-accent: #00E5FF;
+    }
+    [data-theme='light'] {
+      --clr-bg: #FAF8F5;
+      --clr-surface: rgba(0,0,0,0.07);
+    }
+    body {
+      background: var(--clr-bg);
+      color: #fff;
+      font-family: var(--font-body);
+    }
+    .glass {
+      background: var(--clr-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .cta-primary {
+      @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-200;
+      background: rgba(0,229,255,0.12);
+      border: 1px solid var(--clr-accent);
+      color: var(--clr-accent);
+    }
+    .cta-primary:hover {
+      background: var(--clr-accent);
+      color: #000;
+    }
+    .cta-primary:active {
+      transform: scale(0.97);
+    }
+    .nav-backdrop {
+      background: rgba(0,0,0,0.32);
+      backdrop-filter: blur(14px);
+    }
+    .countdown {
+      font-family: 'Syne', sans-serif;
+      color: var(--clr-accent);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3 nav-backdrop">
+    <a href="#" class="text-2xl font-heading text-white">KINETIX LAB</a>
+    <div class="flex items-center space-x-4">
+      <button id="themeToggle" class="cta-primary text-sm">Modo Light</button>
+      <button id="cartBtn" class="cta-primary text-sm">🛒 Carrito</button>
+    </div>
+  </nav>
+
+  <main class="pt-16 flex-1">
+    <!-- Hero -->
+    <section class="grid grid-cols-2 md:grid-cols-8 gap-4 p-4 md:p-12">
+      <div class="col-span-2 md:col-span-5 flex flex-col justify-center space-y-4">
+        <h1 class="font-heading text-5xl md:text-7xl leading-tight" style="font-family: 'Syne', sans-serif;">Re‑imagina tu paso.</h1>
+        <p class="font-body text-lg md:text-xl max-w-lg" style="font-family: 'Plus Jakarta Sans', sans-serif;">Zapatillas personalizadas, streetwear futurista. Diseña, visualiza y compra en tiempo real.</p>
+        <div class="flex space-x-4">
+          <a href="#configurator" class="cta-primary">Comenzar Configurador</a>
+          <a href="#drops" class="cta-primary bg-transparent border border-white hover:bg-white hover:text-black">Ver Drops</a>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center mt-6">
+          <div><span class="text-3xl font-heading" id="statClients">0</span><br><small>Clientes</small></div>
+          <div><span class="text-3xl font-heading" id="statModels">0</span><br><small>Modelos</small></div>
+          <div><span class="text-3xl font-heading" id="statDrops">0</span><br><small>Drops</small></div>
+        </div>
+      </div>
+      <div class="col-span-2 md:col-span-3 flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1600180758895-1d6c9c5f6e2c?auto=format&fit=crop&w=600&q=80" alt="Sneaker model" class="rounded-xl shadow-2xl w-full max-w-sm object-cover" />
+      </div>
+    </section>
+
+    <!-- Configurador -->
+    <section id="configurator" class="my-12 p-4 md:p-12">
+      <h2 class="font-subhead text-3xl text-center mb-8" style="font-family: 'Playfair Display', serif;">Configurador en Tiempo Real</h2>
+      <div class="grid grid-cols-1 md:grid-cols-8 gap-6">
+        <div class="md:col-span-5 glass rounded-xl p-4">
+          <div class="relative" style="aspect-ratio:1/1;">
+            <img id="sneakerPreview" src="https://images.unsplash.com/photo-1600180758895-1d6c9c5f6e2c?auto=format&fit=crop&w=800&q=80" alt="Vista previa" class="w-full h-full object-cover rounded-lg" />
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-4">
+          <div class="glass rounded-lg p-3">
+            <label class="block mb-1 font-micro" style="font-family:'DM Sans',sans-serif;">Modelo</label>
+            <select id="modelSelect" class="w-full p-2 rounded bg-transparent border border-white focus:outline-none">
+              <option value="classic" data-img="https://images.unsplash.com/photo-1600180758895-1d6c9c5f6e2c?auto=format&fit=crop&w=800&q=80" data-price="250">Classic</option>
+              <option value="neon" data-img="https://images.unsplash.com/photo-1616627786734-0d2a9d2c7c8c?auto=format&fit=crop&w=800&q=80" data-price="300">Neon</option>
+              <option value="minimal" data-img="https://images.unsplash.com/photo-1580894908361-6c4b7c5c0c0a?auto=format&fit=crop&w=800&q=80" data-price="275">Minimal</option>
+            </select>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <label class="block mb-1 font-micro" style="font-family:'DM Sans',sans-serif;">Color de suela</label>
+            <select id="soleSelect" class="w-full p-2 rounded bg-transparent border border-white focus:outline-none">
+              <option value="black" data-price="0">Negro</option>
+              <option value="white" data-price="15">Blanco (+S/.)</option>
+              <option value="neon" data-price="25">Neón (+S/.)</option>
+            </select>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <label class="block mb-1 font-micro" style="font-family:'DM Sans',sans-serif;">Acabado</label>
+            <select id="finishSelect" class="w-full p-2 rounded bg-transparent border border-white focus:outline-none">
+              <option value="matte" data-price="0">Mate</option>
+              <option value="gloss" data-price="20">Brillo (+S/.)</option>
+              <option value="metallic" data-price="40">Metálico (+S/.)</option>
+            </select>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <label class="block mb-1 font-micro" style="font-family:'DM Sans',sans-serif;">Talla</label>
+            <select id="sizeSelect" class="w-full p-2 rounded bg-transparent border border-white focus:outline-none">
+              <option value="38">38</option>
+              <option value="39">39</option>
+              <option value="40">40</option>
+              <option value="41">41</option>
+              <option value="42">42</option>
+            </select>
+          </div>
+          <div class="text-center mt-4">
+            <p class="font-body text-2xl" style="font-family:'Plus Jakarta Sans',sans-serif;">Precio: <span id="priceDisplay" class="font-heading">S/. 250</span></p>
+            <button id="addToCart" class="cta-primary mt-2">Añadir al Carrito</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalog" class="my-12 p-4 md:p-12">
+      <h2 class="font-subhead text-3xl text-center mb-6" style="font-family: 'Playfair Display', serif;">Catálogo</h2>
+      <div class="flex flex-wrap gap-2 justify-center mb-6">
+        <button class="filter-chip cta-primary" data-collection="all">Todas</button>
+        <button class="filter-chip cta-primary" data-collection="cyber">Cyber</button>
+        <button class="filter-chip cta-primary" data-collection="minimal">Minimal</button>
+        <button class="filter-chip cta-primary" data-collection="street">Street</button>
+      </div>
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Products will be injected by JS -->
+      </div>
+    </section>
+
+    <!-- Drops limitados -->
+    <section id="drops" class="my-12 p-4 md:p-12 text-center">
+      <h2 class="font-subhead text-3xl mb-4" style="font-family: 'Playfair Display', serif;">Drop Limitado</h2>
+      <div class="countdown text-4xl font-heading mb-6" id="countdownTimer">00d 00h 00m 00s</div>
+      <button class="cta-primary" id="reserveDrop">Reservar vía WhatsApp</button>
+    </section>
+  </main>
+
+  <!-- Carrito lateral -->
+  <aside id="cartDrawer" class="fixed inset-y-0 right-[-100%] w-80 bg-gray-900 bg-opacity-90 backdrop-filter backdrop-blur-3xl transition-transform duration-300 transform translate-x-full z-40">
+    <div class="p-4 h-full flex flex-col">
+      <h3 class="font-subhead text-xl mb-4" style="font-family:'Playfair Display',serif;">Carrito</h3>
+      <ul id="cartItems" class="flex-1 overflow-y-auto space-y-2"></ul>
+      <div class="mt-4">
+        <p class="font-body mb-2">Total: <span id="cartTotal" class="font-heading">S/. 0</span></p>
+        <a href="https://wa.me/51999999999" target="_blank" id="whatsappLink" class="cta-primary w-full text-center block">Enviar a WhatsApp</a>
+        <button id="closeCart" class="mt-2 cta-primary w-full">Cerrar</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // ---------- Theme Toggle ----------
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      if (html.dataset.theme === 'dark') {
+        html.dataset.theme = 'light';
+        themeBtn.textContent = 'Modo Dark';
+      } else {
+        html.dataset.theme = 'dark';
+        themeBtn.textContent = 'Modo Light';
+      }
+    });
+
+    // ---------- Animated Stats ----------
+    const animateStat = (el, target) => {
+      let start = 0;
+      const inc = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        start += inc;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        el.textContent = start;
+      }, 30);
+    };
+    animateStat(document.getElementById('statClients'), 1280);
+    animateStat(document.getElementById('statModels'), 84);
+    animateStat(document.getElementById('statDrops'), 12);
+
+    // ---------- Configurador Logic ----------
+    const modelSelect = document.getElementById('modelSelect');
+    const soleSelect = document.getElementById('soleSelect');
+    const finishSelect = document.getElementById('finishSelect');
+    const sizeSelect = document.getElementById('sizeSelect');
+    const previewImg = document.getElementById('sneakerPreview');
+    const priceDisplay = document.getElementById('priceDisplay');
+    const addToCartBtn = document.getElementById('addToCart');
+
+    const calculatePrice = () => {
+      const base = parseInt(modelSelect.selectedOptions[0].dataset.price);
+      const sole = parseInt(soleSelect.selectedOptions[0].dataset.price);
+      const finish = parseInt(finishSelect.selectedOptions[0].dataset.price);
+      const total = base + sole + finish;
+      priceDisplay.textContent = `S/. ${total}`;
+      return total;
+    };
+
+    const updatePreview = () => {
+      const img = modelSelect.selectedOptions[0].dataset.img;
+      previewImg.src = img;
+    };
+
+    modelSelect.addEventListener('change', () => { updatePreview(); calculatePrice(); });
+    soleSelect.addEventListener('change', calculatePrice);
+    finishSelect.addEventListener('change', calculatePrice);
+
+    // Initialize
+    updatePreview();
+    calculatePrice();
+
+    // ---------- Cart Management ----------
+    const cart = [];
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBtn = document.getElementById('cartBtn');
+    const closeCartBtn = document.getElementById('closeCart');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const whatsappLink = document.getElementById('whatsappLink');
+
+    const renderCart = () => {
+      cartItemsEl.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex justify-between items-center glass p-2 rounded';
+        li.innerHTML = `
+          <span>${item.model} (T${item.size})</span>
+          <span>S/. ${item.price}</span>
+          <button data-index="${idx}" class="text-red-400 hover:text-red-600">✕</button>
+        `;
+        cartItemsEl.appendChild(li);
+        total += item.price;
+      });
+      cartTotalEl.textContent = `S/. ${total}`;
+      // Build WhatsApp message
+      if (cart.length) {
+        const lines = cart.map(i => `- ${i.model} talla ${i.size}: S/. ${i.price}`).join('%0A');
+        const msg = encodeURIComponent(`Hola, me gustaría comprar los siguientes productos:%0A${lines}%0ATotal: S/. ${total}`);
+        whatsappLink.href = `https://wa.me/51999999999?text=${msg}`;
+      } else {
+        whatsappLink.href = 'https://wa.me/51999999999';
+      }
+    };
+
+    addToCartBtn.addEventListener('click', () => {
+      const item = {
+        model: modelSelect.value.charAt(0).toUpperCase() + modelSelect.value.slice(1),
+        size: sizeSelect.value,
+        price: calculatePrice()
+      };
+      cart.push(item);
+      renderCart();
+      // Fly‑to‑cart animation (simple)
+      addToCartBtn.classList.add('animate-bounce');
+      setTimeout(() => addToCartBtn.classList.remove('animate-bounce'), 600);
+    });
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.style.transform = 'translateX(0)';
+    });
+    closeCartBtn.addEventListener('click', () => {
+      cartDrawer.style.transform = 'translateX(100%)';
+    });
+    cartItemsEl.addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') {
+        const idx = e.target.dataset.index;
+        cart.splice(idx, 1);
+        renderCart();
+      }
+    });
+
+    // ---------- Catalog ----------
+    const products = [
+      {id:1, name:'Cyber Pulse', collection:'cyber', img:'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=400&q=80', price:320},
+      {id:2, name:'Minimal Void', collection:'minimal', img:'https://images.unsplash.com/photo-1598300052876-3b5c6d8c0a7f?auto=format&fit=crop&w=400&q=80', price:295},
+      {id:3, name:'Street Rebel', collection:'street', img:'https://images.unsplash.com/photo-1581291519195-ef11498d1cf5?auto=format&fit=crop&w=400&q=80', price:340},
+      {id:4, name:'Cyber Neon', collection:'cyber', img:'https://images.unsplash.com/photo-1580910051075-9c8e6d6c6a0e?auto=format&fit=crop&w=400&q=80', price:350},
+      {id:5, name:'Minimal Slate', collection:'minimal', img:'https://images.unsplash.com/photo-1602524201470-2c4c6d0e4d5a?auto=format&fit=crop&w=400&q=80', price:310},
+      {id:6, name:'Street Graff', collection:'street', img:'https://images.unsplash.com/photo-1589923188900-8c6c2f7c6c2b?auto=format&fit=crop&w=400&q=80', price:330},
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const renderProducts = (filter='all') => {
+      productGrid.innerHTML = '';
+      const filtered = filter==='all' ? products : products.filter(p=>p.collection===filter);
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'glass rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="w-full h-32 object-cover" />
+          <div class="p-2">
+            <h4 class="font-heading text-lg">${p.name}</h4>
+            <p class="font-body">S/. ${p.price}</p>
+            <button class="add-to-cart cta-primary mt-2 w-full" data-id="${p.id}">Añadir</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    };
+    renderProducts();
+
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const col = btn.dataset.collection;
+        renderProducts(col);
+        // Highlight active chip
+        document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('bg-white','text-black'));
+        btn.classList.add('bg-white','text-black');
+      });
+    });
+
+    productGrid.addEventListener('click', e => {
+      if (e.target.classList.contains('add-to-cart')) {
+        const id = parseInt(e.target.dataset.id);
+        const prod = products.find(p=>p.id===id);
+        cart.push({model: prod.name, size: '40', price: prod.price});
+        renderCart();
+        e.target.textContent = 'Añadido!';
+        setTimeout(()=>{e.target.textContent='Añadir';},1500);
+      }
+    });
+
+    // ---------- Countdown ----------
+    const countdownEl = document.getElementById('countdownTimer');
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 3); // 3 days from now
+    const updateCountdown = () => {
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        countdownEl.textContent = '¡Drop finalizado!';
+        clearInterval(interval);
+        return;
+      }
+      const d = Math.floor(diff/1000/60/60/24);
+      const h = Math.floor(diff/1000/60/60)%24;
+      const m = Math.floor(diff/1000/60)%60;
+      const s = Math.floor(diff/1000)%60;
+      countdownEl.textContent = `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+    };
+    const interval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Reserve button opens WhatsApp with pre‑filled message
+    document.getElementById('reserveDrop').addEventListener('click', () => {
+      const msg = encodeURIComponent('Hola, quiero reservar el Drop limitado.');
+      window.open(`https://wa.me/51999999999?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
