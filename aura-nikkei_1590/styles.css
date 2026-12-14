@@ -1,0 +1,63 @@
+/* Reset & Box Sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0B0F19;
+    color: #F4F1EB;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Tipografías Custom */
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-syne {
+    font-family: 'Syne', sans-serif;
+}
+
+.font-dm {
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Navbar Shrink on Scroll */
+header#navbar {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header#navbar.scrolled {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background-color: rgba(11, 15, 25, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animaciones de Entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: #2A9D8F;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E63946;
+}
