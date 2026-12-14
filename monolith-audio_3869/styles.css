@@ -1,0 +1,46 @@
+/* Estilos globales y micro-interacciones nivel agencia */
+
+:root {
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --easing: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --duration-enter: 300ms;
+    --duration-leave: 250ms;
+    --shadow-depth: 0 12px 32px rgba(0,0,0,0.24);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: #2A2E38;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D1495B;
+}
+
+/* Efectos Glassmorphism avanzados */
+.bg-glass {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Animaciones suaves */
+.config-card, .finish-chip, .filter-btn {
+    transition: all var(--duration-enter) var(--easing);
+}
+
+/* Navbar scroll effect */
+header.scrolled {
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
