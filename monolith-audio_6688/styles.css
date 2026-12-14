@@ -1,0 +1,59 @@
+/* Estilos adicionales y transiciones para Monolith Audio */
+::selection {
+    background-color: #E5383B;
+    color: #FFFFFF;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Transiciones suaves para botones y tarjetas */
+.config-option, .finish-option, .amp-option, .filter-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.config-option.active, .finish-option.active, .amp-option.active {
+    border-color: #E5383B !important;
+    background-color: rgba(229, 56, 59, 0.1) !important;
+    box-shadow: 0 0 20px rgba(229, 56, 59, 0.15);
+}
+
+/* Range Slider Customization */
+input[type="range"] {
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    height: 8px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: #E5383B;
+    border: 3px solid #FAF8F5;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(229, 56, 59, 0.5);
+    transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
