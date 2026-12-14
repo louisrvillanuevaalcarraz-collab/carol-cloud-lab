@@ -1,0 +1,46 @@
+/* KINETIX LAB - Estilos adicionales y animaciones Awwwards */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+    --color-bg-primary: #0B0F19;
+    --color-bg-alt: #FAF8F5;
+    --color-surface: rgba(255,255,255,0.08);
+    --color-border: rgba(255,255,255,0.12);
+    --color-accent: #FF4E50;
+    --color-accent-alt: #00C9A7;
+    --font-heading: 'Syne', sans-serif;
+    --font-subhead: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-micro: 'DM Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+}
+
+/* Transiciones suaves */
+.transition-all {
+    transition: all 0.28s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #FF4E50;
+}
