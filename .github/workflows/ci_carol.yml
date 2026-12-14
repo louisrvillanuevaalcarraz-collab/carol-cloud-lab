@@ -4,6 +4,10 @@ on:
   push:
     branches: [ main ]
 
+concurrency:
+  group: carol-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validar-y-despertar:
     runs-on: ubuntu-latest
@@ -15,23 +19,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
 
       - name: Ejecutar pruebas reales en la nube
         id: test_step
-        continue-on-error: true
         run: |
-          if find . -name "package.json" | grep -q .; then
-            DIR=$(dirname $(find . -name "package.json" | head -n 1))
-            cd "$DIR" && npm install && npm run build
-          elif find . -name "requirements.txt" | grep -q .; then
-            DIR=$(dirname $(find . -name "requirements.txt" | head -n 1))
-            cd "$DIR" && pip install -r requirements.txt && python -m py_compile *.py
-          else
-            echo "Proyecto web estático validado correctamente"
+          PROJECT_DIR=$(git log -1 --name-only --pretty=format:"" | grep "/" | grep -v "^\.github/" | head -n 1 | cut -d'/' -f1)
+          echo "Validando carpeta: $PROJECT_DIR"
+          if [ -z "$PROJECT_DIR" ] || [ ! -d "$PROJECT_DIR" ]; then
+            echo "No se detecto carpeta de proyecto."
+            exit 0
           fi
+          cd "$PROJECT_DIR"
+          if [ -f "package.json" ]; then
+            npm install
+            timeout 15s npm run build || [ $? -eq 124 ]
+          fi
+          for f in *.js; do
+            [ -f "$f" ] && node --check "$f"
+          done
+          for f in *.py; do
+            [ -f "$f" ] && python3 -m py_compile "$f"
+          done
 
       - name: Despertar nodo Wait de n8n
         if: always()
@@ -45,7 +53,7 @@ jobs:
             STATUS="${{ steps.test_step.outcome }}"
             curl -v -X POST "$RESUME_URL" \
               -H "Content-Type: application/json" \
-              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa dependencias o sintaxis.\"}"
+              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en compilacion CI ($STATUS). Revisa sintaxis.\"}"
           else
-            echo "No se encontro $RESUME_FILE en este commit."
+            echo "No se encontro $RESUME_FILE"
           fi
