@@ -1,0 +1,48 @@
+/* Estilos personalizados y ajustes finos para Verde & Grano */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0B0F19;
+    color: #FAF8F5;
+    overflow-x: hidden;
+}
+
+/* Configurador de suscripción chips activos */
+.config-chip.active,
+.config-chip-grind.active,
+.config-chip-weight.active,
+.config-chip-freq.active {
+    border-color: #E67E22 !important;
+    background-color: rgba(230, 126, 34, 0.15) !important;
+    box-shadow: 0 0 15px rgba(230, 126, 34, 0.25);
+}
+
+/* Scrollbar personalizado para el carrito y vistas */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E67E22;
+}
+
+/* Transiciones suaves para cartas y filtros */
+.product-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ajustes responsivos adicionales */
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: 3rem;
+        line-height: 1.1;
+    }
+}
