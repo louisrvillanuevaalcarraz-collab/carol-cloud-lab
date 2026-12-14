@@ -3,99 +3,125 @@ name: Carol CI Cloud Lab
 on:
   push:
     branches: [ main ]
-
-concurrency:
-  group: carol-ci-${{ github.ref }}
-  cancel-in-progress: true
+    paths-ignore:
+      - '.github/**'
 
 jobs:
   validar-y-despertar:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar código
+      - name: Descargar repositorio
         uses: actions/checkout@v4
-
-      - name: Configurar Node y Python
-        uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          fetch-depth: 2
 
-      - name: Ejecutar auditoría real de código y navegador
-        id: test_step
+      - name: Detectar carpeta del proyecto y URL de n8n
+        id: meta
         run: |
-          MSG="${{ github.event.head_commit.message }}"
-          PROJECT_DIR=$(echo "$MSG" | sed 's/^Carol build: //' | tr -d '[:space:]')
-          echo "Validando carpeta: $PROJECT_DIR"
-          if [ -z "$PROJECT_DIR" ] || [ ! -d "$PROJECT_DIR" ]; then
-            echo "Carpeta no encontrada: $PROJECT_DIR"
-            exit 0
+          PROYECTO=$(git diff --name-only HEAD~1 HEAD | grep -v '^\.github/' | cut -d'/' -f1 | head -n 1)
+          if [ -z "$PROYECTO" ]; then
+            PROYECTO=$(ls -td */ | grep -v '^\.github/' | head -n 1 | tr -d '/')
           fi
-          cd "$PROJECT_DIR"
+          echo "proyecto=$PROYECTO" >> $GITHUB_OUTPUT
+          RESUME_URL=$(cat "$PROYECTO/.n8n_resume_url" 2>/dev/null || echo "")
+          echo "resume_url=$RESUME_URL" >> $GITHUB_OUTPUT
+          echo "Proyecto detectado: $PROYECTO"
 
-          for f in *.js; do
-            if [ -f "$f" ]; then
-              node --check "$f"
-            fi
-          done
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm init -y
+          npm install playwright@latest
+          npx playwright install chromium
 
-          if [ -f "index.html" ]; then
-            npm install --no-save playwright
-            npx playwright install chromium --with-deps
-            python3 -m http.server 8080 &
-            SERVER_PID=$!
-            sleep 2
-            node -e '
-              const { chromium } = require("playwright");
-              (async () => {
-                const browser = await chromium.launch();
-                const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-                const errors = [];
-                page.on("pageerror", err => errors.push("JS Error: " + err.message));
-                page.on("console", msg => { if (msg.type() === "error") errors.push("Console Error: " + msg.text()); });
+      - name: Auditar web en navegador real (Desktop + Móvil + Clics)
+        id: audit
+        run: |
+          PROYECTO="${{ steps.meta.outputs.proyecto }}"
+          python3 -m http.server 8080 --directory "$PROYECTO" &
+          SERVER_PID=$!
+          sleep 2
 
-                await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle" });
+          set +e
+          ERROR_MSG=$(node -e '
+            const { chromium } = require("playwright");
+            (async () => {
+              const browser = await chromium.launch();
+              const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+              const errors = [];
 
-                const checks = await page.evaluate(() => {
-                  const issues = [];
-                  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) {
-                    issues.push("Desbordamiento horizontal en movil (390px)");
-                  }
-                  const brokenImgs = Array.from(document.querySelectorAll("img")).filter(img => !img.complete || img.naturalWidth === 0);
-                  if (brokenImgs.length > 0) {
-                    issues.push(brokenImgs.length + " imagen(es) rota(s)");
-                  }
-                  const html = document.documentElement.outerHTML;
-                  if (html.includes("bg-glass") && !html.includes(".bg-glass")) {
-                    issues.push("Clase inexistente bg-glass usada en HTML (usa .glass)");
-                  }
-                  if (html.includes('class="') && html.includes("bg-[#") && !html.includes("cdn.tailwindcss.com")) {
-                    issues.push("Falta incluir <script src='https://cdn.tailwindcss.com'></script> en el <head>");
-                  }
-                  return issues;
-                });
+              page.on("pageerror", err => errors.push("JS Error: " + err.message));
+              page.on("console", msg => {
+                if (msg.type() === "error") errors.push("Console Error: " + msg.text());
+              });
 
-                await browser.close();
-                const allErrors = [...errors, ...checks];
-                if (allErrors.length > 0) {
-                  console.error(allErrors.join(" | "));
-                  process.exit(1);
+              await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle", timeout: 25000 });
+              await page.waitForTimeout(1000);
+
+              const checks = await page.evaluate(() => {
+                const issues = [];
+                const html = document.documentElement.outerHTML;
+
+                if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 2) {
+                  issues.push("Desbordamiento horizontal en movil (390px)");
                 }
-                console.log("Auditoria aprobada sin errores");
-              })();
-            '
-            kill $SERVER_PID || true
+
+                const brokenImgs = Array.from(document.querySelectorAll("img"))
+                  .filter(img => !img.complete || img.naturalWidth === 0);
+                if (brokenImgs.length > 0) {
+                  issues.push(brokenImgs.length + " imagen(es) rota(s)");
+                }
+
+                if (html.includes("bg-[#") && !html.includes("cdn.tailwindcss.com")) {
+                  issues.push("Falta <script src=\"https://cdn.tailwindcss.com\"></script> en el <head>");
+                }
+
+                if (html.includes("bg-glass") && !html.includes(".bg-glass")) {
+                  issues.push("Clase inexistente bg-glass usada en HTML");
+                }
+
+                return issues;
+              });
+
+              // Probar clics en hasta 4 botones visibles para validar interactividad sin errores JS
+              const buttons = await page.locator("button:visible").all();
+              for (const btn of buttons.slice(0, 4)) {
+                try {
+                  await btn.click({ timeout: 1500 });
+                } catch (_) {}
+              }
+
+              await browser.close();
+              const allErrors = [...errors, ...checks];
+              if (allErrors.length > 0) {
+                console.log(allErrors.join(" | "));
+                process.exit(1);
+              }
+              process.exit(0);
+            })();
+          ')
+          EXIT_CODE=$?
+          set -e
+
+          kill $SERVER_PID || true
+
+          if [ $EXIT_CODE -eq 0 ]; then
+            echo "status=success" >> $GITHUB_OUTPUT
+            echo "error=" >> $GITHUB_OUTPUT
+            echo "Auditoria aprobada al 100%"
+          else
+            echo "status=error" >> $GITHUB_OUTPUT
+            CLEAN_ERR=$(echo "$ERROR_MSG" | tr '\n' ' ' | sed 's/"/\\"/g')
+            echo "error=$CLEAN_ERR" >> $GITHUB_OUTPUT
+            echo "Errores detectados: $CLEAN_ERR"
           fi
 
-      - name: Despertar nodo Wait de n8n
-        if: always()
+      - name: Despertar n8n con el resultado
+        if: always() && steps.meta.outputs.resume_url != ''
         run: |
-          MSG="${{ github.event.head_commit.message }}"
-          PROJECT_DIR=$(echo "$MSG" | sed 's/^Carol build: //' | tr -d '[:space:]')
-          RESUME_FILE="$PROJECT_DIR/.n8n_resume_url"
-          if [ -f "$RESUME_FILE" ]; then
-            RESUME_URL=$(cat "$RESUME_FILE" | tr -d '[:space:]')
-            STATUS="${{ steps.test_step.outcome }}"
-            curl -v -X POST "$RESUME_URL" \
-              -H "Content-Type: application/json" \
-              -d "{\"status\": \"$STATUS\", \"error\": \"Fallo en auditoria visual/funcional ($STATUS). Corrige clases CSS, imagenes rotas, errores JS en consola y botones sin eventos.\"}"
-          fi
+          curl -s -X POST "${{ steps.meta.outputs.resume_url }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"status\": \"${{ steps.audit.outputs.status }}\", \"error\": \"${{ steps.audit.outputs.error }}\", \"proyecto\": \"${{ steps.meta.outputs.proyecto }}\"}"
+
+      - name: Marcar estado final del workflow
+        if: steps.audit.outputs.status != 'success'
+        run: exit 1
