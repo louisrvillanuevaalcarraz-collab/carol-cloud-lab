@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALKIRA STUDIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <div id="hero" class="hero h-screen flex items-center justify-center relative">
+        <img src="hero-bg.jpg" alt="Background" class="bg-black h-full w-full absolute inset-0 object-cover opacity-50">
+        <div class="content-hero absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <h1 class="text-4xl font-light text-white uppercase">VALKIRA STUDIO</h1>
+            <h2 class="text-2xl font-bold text-white">Arquitectura brutalista y diseño de interiores de lujo</h2>
+        </div>
+    </div>
+    <nav id="navigation" class="navigation bg-black fixed top-0 w-full z-50">
+        <ul class="flex justify-center">
+            <li class="mx-4"><a href="#about-us">Sobre Nosotros</a></li>
+            <li class="mx-4"><a href="#projects">Proyectos</a></li>
+            <li class="mx-4"><a href="#contact">Contacto</a></li>
+        </ul>
+    </nav>
+    <div id="bento-grid" class="bento-grid grid gap-6 mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:px-8">
+        <!-- Tarjetas de proyectos -->
+    </div>
+    <div id="interactive-simulator" class="interactive-simulator flex justify-center items-center h-64">
+        <!-- Elementos interactivos -->
+    </div>
+    <div id="catalogue" class="catalogue grid gap-6 mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:px-8">
+        <!-- Tarjetas de proyectos -->
+    </div>
+    <div id="drawer" class="drawer hidden translate-x-full pointer-events-none fixed inset-y-0 right-0 z-50">
+        <!-- Menú lateral -->
+    </div>
+    <form id="form" class="form flex justify-center items-center h-64">
+        <div class="form-container">
+            <input type="text" id="form-name" class="form-input" placeholder="Nombre">
+            <input type="email" id="form-email" class="form-input" placeholder="Correo Electrónico">
+            <textarea id="form-message" class="form-input" placeholder="Mensaje"></textarea>
+            <button type="submit" class="form-btn">Enviar</button>
+        </div>
+    </form>
+</body>
+</html>
