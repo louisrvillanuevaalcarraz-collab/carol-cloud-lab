@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Mobility</title>
+    <meta name="description" content="Estudio de bicicletas eléctricas personalizadas y movilidad urbana sostenible en Miraflores, Lima.">
+    <meta name="keywords" content="bicicletas eléctricas, personalizadas, movilidad urbana, sostenible, Miraflores, Lima">
+    <meta name="author" content="Aura Mobility">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B0F19">
+    <meta property="og:title" content="Aura Mobility">
+    <meta property="og:description" content="Estudio de bicicletas eléctricas personalizadas y movilidad urbana sostenible en Miraflores, Lima.">
+    <meta property="og:image" content="https://example.com/aura-mobility-logo.png">
+    <meta property="og:url" content="https://example.com/aura-mobility">
+    <meta property="og:site_name" content="Aura Mobility">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aura Mobility">
+    <meta name="twitter:description" content="Estudio de bicicletas eléctricas personalizadas y movilidad urbana sostenible en Miraflores, Lima.">
+    <meta name="twitter:image" content="https://example.com/aura-mobility-logo.png">
+    <meta name="twitter:site" content="@AuraMobility">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #0B0F19;
+            color: white;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0B0F19 0%, #121B27 100%);
+        }
+        .hero svg {
+            width: 100%;
+            height: auto;
+            max-width: 800px;
+        }
+        .hero h1 {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00FFD5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .simulator {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .simulator select, .simulator input {
+            margin: 0.5rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+            background: #121B27;
+            border: 1px solid #00FFD5;
+            border-radius: 5px;
+        }
+        .simulator span {
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00FFD5;
+        }
+        .catalog {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .catalog select {
+            margin: 0.5rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+            background: #121B27;
+            border: 1px solid #00FFD5;
+            border-radius: 5px;
+        }
+        .catalog-items {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .catalog-item {
+            margin: 0.5rem;
+            padding: 1rem;
+            width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .catalog-item:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .catalog-item img {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: cover;
+        }
+        .catalog-item h2 {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00FFD5;
+        }
+        .catalog-item p {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #121B27;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+        .cart-items {
+            margin-top: 1rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .cart-item {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .cart-item img {
+            width: 100px;
+            height: auto;
+            max-height: 100px;
+            object-fit: cover;
+        }
+        .cart-item h3 {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #00FFD5;
+        }
+        .cart-item p {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #121B27;
+        }
+        .cart-checkout {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+            background: #00FFD5;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cart-checkout:hover {
+            background: #00D2AE;
+        }
+        .test-ride-form {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .test-ride-form input, .test-ride-form select {
+            margin: 0.5rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+            background: #121B27;
+            border: 1px solid #00FFD5;
+            border-radius: 5px;
+        }
+        .test-ride-form button {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: #121B27;
+            background: #00FFD5;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .test-ride-form button:hover {
+            background: #00D2AE;
+        }
+    </style>
+</head>
+<body>
+    <div id="hero" class="hero">
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- SVG details go here -->
+            <rect x="50" y="50" width="500" height="400" fill="url(#gradient1)" />
+            <text x="400" y="300" font-family="Roboto Mono" font-size="24" fill="#00FFD5">E-Bike Future</text>
+        </svg>
+        <h1>Aura Mobility</h1>
+    </div>
+    <div id="simulator" class="simulator">
+        <select id="sim-model" class="sim-model">
+            <option value="Urban Lite">Urban Lite</option>
+            <option value="Terra Gravel">Terra Gravel</option>
+            <option value="Carbon Pro">Carbon Pro</option>
+        </select>
+        <input id="sim-range" type="range" min="40" max="140" value="80" step="10">
+        <span id="sim-total">S/.</span>
+    </div>
+    <div id="catalog" class="catalog">
+        <select id="catalog-filter" class="catalog-filter">
+            <option value="all">All</option>
+            <option value="e-bikes">E-Bikes</option>
+            <option value="helmets">Helmets</option>
+            <option value="batteries">Batteries</option>
+            <option value="accessories">Accessories</option>
+        </select>
+        <div id="catalog-items" class="catalog-items">
+            <div class="catalog-item" data-type="e-bikes">
+                <img src="https://example.com/e-bike.jpg" alt="E-Bike">
+                <h2>Urban Lite</h2>
+                <p>Autonomía: 80km</p>
+                <p>Accesorios: Frente LED, Retro LED</p>
+                <p>Precio: S/. 1000</p>
+            </div>
+            <!-- More catalog items -->
+        </div>
+    </div>
+    <div id="cart-drawer" class="cart-drawer">
+        <ul id="cart-items" class="cart-items"></ul>
+        <button id="cart-checkout" class="cart-checkout">Checkout</button>
+    </div>
+    <form id="test-ride-form" class="test-ride-form">
+        <input id="test-date" type="date" required>
+        <select id="test-time" required>
+            <option value="9am">9am</option>
+            <option value="10am">10am</option>
+            <option value="11am">11am</option>
+            <option value="12pm">12pm</option>
+            <option value="1pm">1pm</option>
+            <option value="2pm">2pm</option>
+            <option value="3pm">3pm</option>
+        </select>
+        <button id="test-ride-submit" type="submit">Submit</button>
+    </form>
+    <script src="app.js"></script>
+</body>
+</html>
