@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALKIRA STUDIO</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-dark-architectural-luxury text-white">
+    <header id="header" class="sticky top-0 z-50 backdrop-blur-xl">
+        <svg id="logo" class="w-16 h-16 fill-bronze-dorado" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M24 24h-8v-8h8v8zm-8-8h-4v4h4v-4zm-4 4h-4v4h4v-4zm-8 0h-8v8h8v-8zm-4-4h-4v4h4v-4z"/>
+        </svg>
+        <nav id="nav-links" class="flex items-center space-x-4">
+            <a href="#hero" class="text-md font-medium">Inicio</a>
+            <a href="#services" class="text-md font-medium">Servicios</a>
+            <a href="#about" class="text-md font-medium">Sobre Nosotros</a>
+            <a href="#contact" class="text-md font-medium">Contacto</a>
+            <button id="quote-btn" class="bg-white rounded-full px-4 py-2 text-dark-architectural-luxury font-bold">Cotizar</button>
+        </nav>
+    </header>
+
+    <div id="hero" class="relative h-screen bg-dark-architectural-luxury text-white flex flex-col justify-center items-center">
+        <h1 id="editorial-title" class="text-5xl font-bold mb-4">VALKIRA STUDIO</h1>
+        <p id="manifesto" class="text-xl font-medium mb-10">Firma de arquitectura brutalista y diseño de interiores de lujo en Lima</p>
+        <button id="cta-button-1" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold mb-4">Obra Estrella</button>
+        <button id="cta-button-2" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold mb-4">Premios Internacionales</button>
+        <div id="bento-grid" class="flex flex-wrap justify-center items-center w-full">
+            <div class="bento-item bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">48+ Obras Ejecutadas</h2>
+            </div>
+            <div class="bento-item bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">14 Premios Internacionales</h2>
+            </div>
+            <div class="bento-item bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-2">Certificación LEED Platinum</h2>
+            </div>
+        </div>
+        <svg id="architectural-illustration" class="w-1/2 h-1/2 mt-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+            <path d="M200 100C100 100 100 300 200 300C300 300 300 100 200 100Z" fill="rgba(255, 255, 255, 0.1)" />
+            <path d="M200 200C200 200 100 300 200 300C300 300 300 200 200 200Z" fill="rgba(255, 255, 255, 0.3)" />
+            <path d="M200 300C200 300 100 200 200 200C300 200 300 300 200 300Z" fill="rgba(255, 255, 255, 0.5)" />
+            <path d="M200 400C200 400 100 300 200 300C300 300 300 400 200 400Z" fill="rgba(255, 255, 255, 0.7)" />
+            <path d="M200 100C100 100 200 200 200 200C300 200 300 100 200 100Z" fill="rgba(255, 255, 255, 0.9)" />
+        </svg>
+    </div>
+
+    <section id="services" class="bg-dark-architectural-luxury text-white py-24">
+        <h2 class="text-4xl font-bold text-center mb-10">Nuestros Servicios</h2>
+        <div class="grid grid-cols-3 gap-8">
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-2">Arquitectura Bruta</h3>
+                <p class="text-lg font-medium mb-4">Arquitectura moderna y brutalista con diseño práctico y funcional.</p>
+                <a href="#" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Ver más</a>
+            </div>
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-2">Diseño Interiores</h3>
+                <p class="text-lg font-medium mb-4">Interiores con lujo y sofisticación, diseñados con estilo moderno y funcional.</p>
+                <a href="#" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Ver más</a>
+            </div>
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-bold mb-2">Presupuesto de Obra</h3>
+                <p class="text-lg font-medium mb-4">Simulador interativo para el presupuesto de obra, con selección de tipología, acabados y área.</p>
+                <a href="#" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Ver más</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-dark-architectural-luxury text-white py-24">
+        <h2 class="text-4xl font-bold text-center mb-10">Sobre Nosotros</h2>
+        <p class="text-lg font-medium text-center mb-10">VALKIRA STUDIO es una firma de arquitectura brutalista y diseño de interiores de lujo en Lima, con más de 20 años de experiencia en el sector. Nuestra misión es crear proyectos únicos y estéticamente impresionantes, con una atención personalizada y una calidad inigualable.</p>
+        <img src="about-image.jpg" alt="VALKIRA STUDIO About" class="w-3/4 mx-auto rounded-lg shadow-lg mb-10">
+        <a href="#" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Ver más</a>
+    </section>
+
+    <section id="catalog" class="bg-dark-architectural-luxury text-white py-24">
+        <h2 class="text-4xl font-bold text-center mb-10">Nuestro Catálogo</h2>
+        <div class="grid grid-cols-3 gap-8">
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg" data-type="residential">
+                <img src="obra-1.jpg" alt="Obra 1" class="w-full h-64 object-cover mb-4">
+                <h3 class="text-2xl font-bold mb-2">Residencial</h3>
+                <p class="text-lg font-medium mb-4">$5,000,000</p>
+                <button class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold" data-card-id="1">Añadir a Cotización</button>
+            </div>
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg" data-type="commercial">
+                <img src="obra-2.jpg" alt="Obra 2" class="w-full h-64 object-cover mb-4">
+                <h3 class="text-2xl font-bold mb-2">Comercial</h3>
+                <p class="text-lg font-medium mb-4">$10,000,000</p>
+                <button class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold" data-card-id="2">Añadir a Cotización</button>
+            </div>
+            <div class="card bg-zinc-900/60 p-4 rounded-lg shadow-lg" data-type="furniture">
+                <img src="obra-3.jpg" alt="Obra 3" class="w-full h-64 object-cover mb-4">
+                <h3 class="text-2xl font-bold mb-2">Mobiliario</h3>
+                <p class="text-lg font-medium mb-4">$2,000,000</p>
+                <button class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold" data-card-id="3">Añadir a Cotización</button>
+            </div>
+        </div>
+        <button id="all-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Todos</button>
+        <button id="residential-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Residencial</button>
+        <button id="commercial-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Comercial</button>
+        <button id="furniture-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Mobiliario</button>
+    </section>
+
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 hidden translate-x-full pointer-events-none fixed inset-y-0 right-0 z-50">
+        <div class="bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-2">Carrito de Cotización</h2>
+            <div id="cart-items" class="space-y-4">
+                <!-- Items will be added here dynamically -->
+            </div>
+            <span id="cart-total" class="text-2xl font-bold mb-4">Total: $0</span>
+            <button id="whatsapp-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Enviar a WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="agenda-form" class="fixed inset-y-0 right-0 z-50 hidden translate-x-full pointer-events-none fixed inset-y-0 right-0 z-50">
+        <div class="bg-zinc-900/60 p-4 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-4">Agendar Reunión</h2>
+            <form id="agenda-form" class="space-y-4">
+                <div class="space-y-2">
+                    <label for="name">Nombre</label>
+                    <input id="name" type="text" required class="w-full bg-white rounded-lg p-2 text-black focus:outline-none focus:ring-2 focus:ring-bronze-dorado">
+                </div>
+                <div class="space-y-2">
+                    <label for="project-type">Tipo de Proyecto</label>
+                    <select id="project-type" class="w-full bg-white rounded-lg p-2 text-black focus:outline-none focus:ring-2 focus:ring-bronze-dorado">
+                        <option value="">Seleccionar</option>
+                        <option value="residential">Residencial</option>
+                        <option value="commercial">Comercial</option>
+                        <option value="furniture">Mobiliario</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label for="date">Fecha</label>
+                    <input id="date" type="date" required class="w-full bg-white rounded-lg p-2 text-black focus:outline-none focus:ring-2 focus:ring-bronze-dorado">
+                </div>
+                <div class="space-y-2">
+                    <label for="time-slot">Turno</label>
+                    <select id="time-slot" class="w-full bg-white rounded-lg p-2 text-black focus:outline-none focus:ring-2 focus:ring-bronze-dorado">
+                        <option value="">Seleccionar</option>
+                        <option value="morning">Mañana</option>
+                        <option value="afternoon">Tarde</option>
+                        <option value="evening">Noche</option>
+                    </select>
+                </div>
+                <button id="submit-btn" class="bg-bronze-dorado rounded-full px-4 py-2 text-white font-bold">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
