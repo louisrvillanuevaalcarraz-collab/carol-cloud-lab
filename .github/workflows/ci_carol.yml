@@ -3,8 +3,8 @@ name: Carol CI Cloud Lab
 on:
   push:
     branches: [ main ]
-    paths-ignore:
-      - '.github/**'
+    paths:
+      - '**/.n8n_resume_url'
 
 jobs:
   validar-y-despertar:
@@ -18,7 +18,7 @@ jobs:
       - name: Detectar carpeta del proyecto y URL de n8n
         id: meta
         run: |
-          PROYECTO=$(git diff --name-only HEAD~1 HEAD | grep -v '^\.github/' | cut -d'/' -f1 | head -n 1)
+          PROYECTO=$(git diff --name-only HEAD~1 HEAD | grep '\.n8n_resume_url$' | cut -d'/' -f1 | head -n 1)
           if [ -z "$PROYECTO" ]; then
             PROYECTO=$(ls -td */ | grep -v '^\.github/' | head -n 1 | tr -d '/')
           fi
@@ -36,7 +36,7 @@ jobs:
       - name: Auditar web en navegador real (Desktop + Móvil + Clics)
         id: audit
         run: |
-          PROYECTO="${{ steps.meta.outputs.proyecto }}"
+          export PROYECTO="${{ steps.meta.outputs.proyecto }}"
           python3 -m http.server 8080 --directory "$PROYECTO" &
           SERVER_PID=$!
           sleep 2
@@ -47,7 +47,12 @@ jobs:
             const { chromium } = require("playwright");
             (async () => {
               const errors = [];
-              const html = fs.readFileSync(process.env.PROYECTO + "/index.html", "utf8");
+              const htmlPath = process.env.PROYECTO + "/index.html";
+              if (!fs.existsSync(htmlPath)) {
+                console.log("No existe index.html en la carpeta del proyecto");
+                process.exit(1);
+              }
+              const html = fs.readFileSync(htmlPath, "utf8");
               const js = fs.existsSync(process.env.PROYECTO + "/app.js") ? fs.readFileSync(process.env.PROYECTO + "/app.js", "utf8") : "";
 
               // 1. Verificar que todo getElementById("...") en app.js exista en index.html
@@ -73,6 +78,12 @@ jobs:
 
               await page.goto("http://localhost:8080/index.html", { waitUntil: "networkidle", timeout: 25000 });
               await page.waitForTimeout(800);
+
+              // Verificar que la página no esté vacía
+              const visibleText = await page.evaluate(() => document.body ? document.body.innerText.trim() : "");
+              if (visibleText.length < 30) {
+                errors.push("index.html esta vacio o sin contenido visible");
+              }
 
               // 2. Probar sliders (simulador de precios)
               const sliders = await page.locator("input[type=\"range\"]:visible").all();
