@@ -1,0 +1,122 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+header {
+    transition: background-color 0.3s ease;
+}
+
+header:hover {
+    background-color: #181D23;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lato', sans-serif;
+}
+
+.card {
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.bento-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #181D23;
+    color: white;
+    border-radius: 8px;
+    margin: 10px;
+}
+
+.bento-item span {
+    font-size: 1.2rem;
+}
+
+.bento-item h2 {
+    font-size: 1rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    justify-items: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-group select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-group button {
+    padding: 10px 20px;
+    background-color: #181D23;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-group button:hover {
+    background-color: #0A0A0C;
+}
+
+.cart-drawer {
+    transition: transform 0.3s ease;
+}
+
+.cart-drawer-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #181D23;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.cart-drawer-toggle:hover {
+    background-color: #0A0A0C;
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 90%;
+        margin: 10px;
+    }
+
+    .bento-item {
+        width: 100%;
+        margin: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 80%;
+    }
+}
