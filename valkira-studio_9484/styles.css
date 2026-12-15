@@ -1,0 +1,78 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #0A0A0C;
+    color: white;
+}
+
+.logo {
+    fill: url(#logoGradient);
+}
+
+.header {
+    padding: 0 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #D4AF37;
+}
+
+.cta {
+    transition: background-color 0.3s;
+}
+
+.cta:hover {
+    background-color: #D4AF37;
+}
+
+.hero {
+    background-color: #0B0F19;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.grid-item {
+    background-color: #293241;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta {
+    background-color: #293241;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+.tarjeta:hover {
+    background-color: #293241;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.form-agenda {
+    background-color: #293241;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
