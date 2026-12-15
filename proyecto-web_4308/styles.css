@@ -1,0 +1,55 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.bg-gray-800 {
+    background-color: #0B0F19;
+}
+
+.bg-white {
+    background-color: #FFFFFF;
+}
+
+.bg-aqua-500 {
+    background-color: #00B7A2;
+}
+
+.bg-gray-900 {
+    background-color: #0B0F19;
+}
+
+.text-white {
+    color: #FFFFFF;
+}
+
+.text-aqua-500 {
+    color: #00B7A2;
+}
+
+.shadow-lg {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-select {
+    appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #ECECF5;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    width: 100%;
+}
+
+.form-input {
+    appearance: none;
+    background-color: #FFFFFF;
+    border: 1px solid #ECECF5;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    width: 100%;
+}
