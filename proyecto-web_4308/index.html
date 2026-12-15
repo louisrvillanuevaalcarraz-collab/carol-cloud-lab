@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA MOBILITY</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="hero-editorial" class="bg-gray-800 text-white text-center p-16">
+        <svg class="w-32 h-32 mx-auto" viewBox="0 0 300 300" fill="none">
+            <defs>
+                <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00B7A2" />
+                    <stop offset="100%" stop-color="#0B0F19" />
+                </linearGradient>
+            </defs>
+            <circle cx="150" cy="150" r="120" fill="url(#gradient)" />
+            <text x="150" y="160" font-family="Montserrat, sans-serif" font-size="48" text-anchor="middle" fill="#ECECF5">AURA MOBILITY</text>
+            <text x="150" y="200" font-family="Montserrat, sans-serif" font-size="24" text-anchor="middle" fill="#ECECF5">Estudio de bicicletas eléctricas personalizadas</text>
+            <text x="150" y="240" font-family="Montserrat, sans-serif" font-size="24" text-anchor="middle" fill="#ECECF5">Movilidad urbana sostenible en Miraflores, Lima</text>
+            <button class="bg-aqua-500 text-white px-6 py-2 rounded-md hover:bg-aqua-600" onclick="openConfigurator()">Iniciar Configurador</button>
+            <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="openCatalogue()">Ver Catálogo</button>
+            <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="openReservationDrawer()">Reservar Test Ride</button>
+        </svg>
+    </div>
+
+    <div id="configurator" class="bg-white p-16 shadow-lg hidden">
+        <h2 class="font-bold text-2xl">Configurador de E-Bike</h2>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label for="config-model">Modelo Base:</label>
+                <select id="config-model" class="form-select">
+                    <option value="Urban Lite">Urban Lite</option>
+                    <option value="Terra Gravel">Terra Gravel</option>
+                    <option value="Carbon Pro">Carbon Pro</option>
+                </select>
+            </div>
+            <div>
+                <label for="sim-range">Autonomía de Batería (km):</label>
+                <input type="range" id="sim-range" min="40" max="140" value="100" class="w-full">
+                <span id="sim-total">S/. 30,000</span>
+            </div>
+            <div>
+                <label for="config-frame">Acabado de Cuadro:</label>
+                <select id="config-frame" class="form-select">
+                    <option value="Aluminio">Aluminio</option>
+                    <option value="Titanio">Titanio</option>
+                    <option value="Carbono">Carbono</option>
+                </select>
+            </div>
+            <div>
+                <label for="config-accessories">Accesorios Inteligentes:</label>
+                <select id="config-accessories" class="form-select">
+                    <option value="Sensor de Presión">Sensor de Presión</option>
+                    <option value="Sensor de Temperatura">Sensor de Temperatura</option>
+                    <option value="Cámara de Vuelo">Cámara de Vuelo</option>
+                </select>
+            </div>
+            <div>
+                <button class="bg-aqua-500 text-white px-6 py-2 rounded-md hover:bg-aqua-600" onclick="updatePrice()">Actualizar Precio</button>
+            </div>
+        </div>
+        <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="closeConfigurator()">Cerrar Configurador</button>
+    </div>
+
+    <div id="catalogue" class="bg-white p-16 shadow-lg hidden">
+        <h2 class="font-bold text-2xl">Catálogo de E-Bikes</h2>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <h3 class="font-bold">E-Bikes</h3>
+                <ul>
+                    <li>Urban Lite - S/. 30,000</li>
+                    <li>Terra Gravel - S/. 35,000</li>
+                    <li>Carbon Pro - S/. 40,000</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold">Cascos Smart</h3>
+                <ul>
+                    <li>Smart Helmet - S/. 15,000</li>
+                    <li>Sport Helmet - S/. 20,000</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold">Baterías</h3>
+                <ul>
+                    <li>Bateria 18v - S/. 10,000</li>
+                    <li>Bateria 24v - S/. 15,000</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold">Accesorios</h3>
+                <ul>
+                    <li>Clavos de Bicicleta - S/. 5,000</li>
+                    <li>Manivela de Bicicleta - S/. 7,000</li>
+                </ul>
+            </div>
+        </div>
+        <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="closeCatalogue()">Cerrar Catálogo</button>
+    </div>
+
+    <div id="cart-drawer" class="fixed bottom-0 left-0 w-full h-full bg-gray-900 text-white p-16 shadow-lg flex items-center justify-center hidden">
+        <div class="bg-white p-16 shadow-lg max-w-3xl">
+            <h2 class="font-bold text-2xl">Carrito de Compras</h2>
+            <ul id="cart-items" class="flex flex-col gap-4">
+                <!-- Items will be added here -->
+            </ul>
+            <span id="cart-total">Total: S/. 0</span>
+            <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="openCart()">Ir al Carrito</button>
+            <button class="bg-white text-aqua-500 px-6 py-2 rounded-md hover:bg-gray-200" onclick="clearCart()">Vaciar Carrito</button>
+        </div>
+    </div>
+
+    <div id="reservation-drawer" class="fixed bottom-0 left-0 w-full h-full bg-gray-900 text-white p-16 shadow-lg flex items-center justify-center hidden">
+        <div class="bg-white p-16 shadow-lg max-w-3xl">
+            <h2 class="font-bold text-2xl">Reservar Test Ride</h2>
+            <form id="reservation-form" onsubmit="submitReservation()">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="name">Nombre:</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="date">Fecha:</label>
+                        <input type="date" id="date" name="date" class="form-input" required>
+                    </div>
+                    <div>
+                        <label for="time">Turno:</label>
+                        <select id="time" name="time" class="form-select" required>
+                            <option value="09:00">09:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="whatsapp">Enviar automático a WhatsApp:</label>
+                    <input type="checkbox" id="whatsapp" name="whatsapp" class="form-checkbox">
+                </div>
+                <button type="submit" class="bg-aqua-500 text-white px-6 py-2 rounded-md hover:bg-aqua-600">Reservar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
