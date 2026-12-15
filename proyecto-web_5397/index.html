@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VALKIRA STUDIO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <header id="header">
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h1>VALKIRA STUDIO</h1>
+    <p>Desarrollo de proyectos de alta calidad</p>
+  </section>
+
+  <section id="simulator">
+    <h2>Simulador de Presupuesto</h2>
+    <form id="simulator-form">
+      <label for="tipologia">Tipología:</label>
+      <select id="tipologia">
+        <option value="residencial">Residencial</option>
+        <option value="comercial">Comercial</option>
+      </select>
+
+      <label for="acabados">Acabados:</label>
+      <select id="acabados">
+        <option value="madera">Madera</option>
+        <option value="cerámica">Cerámica</option>
+        <option value="plástico">Plástico</option>
+      </select>
+
+      <label for="slider">Presupuesto:</label>
+      <input type="range" id="slider" min="0" max="100000" value="0">
+      <p id="slider-value">0</p>
+
+      <button type="submit">Calcular</button>
+    </form>
+  </section>
+
+  <section id="catalog">
+    <h2>Catálogo de Proyectos</h2>
+    <ul id="catalog-list">
+      <!-- Tarjetas de proyectos se añadirán aquí -->
+    </ul>
+  </section>
+
+  <section id="agenda-form">
+    <h2>Agenda de Reunión</h2>
+    <form id="agenda-form">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" required>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
